@@ -84,9 +84,12 @@ function OpenGraph() {
 		if (sources.length === 0) return;
 		let isActive = true;
 		void Promise.all(
-			sources.map(async (slug) =>
-				loadOpenGraphImage(getSvgDataUri(await getSvg(version, slug))),
-			),
+			sources.map(async (slug) => {
+				const svg = await getSvg(version, slug);
+				// Firefox 162 draws dimensionless SVGs into a 300×150 viewport (Mozilla bug 2104482).
+				const sizedSvg = svg.replace('<svg ', '<svg width="24" height="24" ');
+				return loadOpenGraphImage(getSvgDataUri(sizedSvg));
+			}),
 		)
 			.then((images) => {
 				if (isActive) setAssets({sources, images});
