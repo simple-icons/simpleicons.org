@@ -1,10 +1,12 @@
 import {useTransition} from 'react';
 import {
+	IconArrowUpRight,
 	IconCaretDownFilled,
 	IconEyeglass,
 	IconGrid4x4,
 	IconLoader2,
 	IconMagnet,
+	IconVectorBezier,
 	IconWorld,
 } from '@tabler/icons-react';
 import {useLocation, useNavigate} from 'react-router';
@@ -60,6 +62,21 @@ export default function Apps() {
 					onClick() {
 						openPage('/og');
 					},
+				},
+				{
+					key: 'singlepath',
+					icon: <IconVectorBezier />,
+					label: (
+						<span className="inline-flex items-center gap-0.5">
+							Singlepath Converter
+							<IconArrowUpRight
+								aria-hidden
+								className="translate-y-px"
+								size={14}
+							/>
+						</span>
+					),
+					href: 'https://litomore.github.io/singlepath/',
 				},
 			]}
 		>
