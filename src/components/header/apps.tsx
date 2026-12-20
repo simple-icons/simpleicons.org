@@ -1,4 +1,4 @@
-import {useTransition} from 'react';
+import {useState} from 'react';
 import {
 	IconArrowUpRight,
 	IconCaretDownFilled,
@@ -6,76 +6,91 @@ import {
 	IconGrid4x4,
 	IconLoader2,
 	IconMagnet,
+	IconRobot,
 	IconVectorBezier,
 	IconWorld,
 } from '@tabler/icons-react';
-import {useLocation, useNavigate} from 'react-router';
+import {Link, useLocation} from 'react-router';
 import BrandIcon from '#components/common/brand-icon.js';
 import {Dropdown} from '#components/ui/dropdown.js';
 import {useColorScheme, useI18n} from '#hooks';
 import {PageLayout} from '#types';
 
+function ExternalLinkLabel({children}: {readonly children: string}) {
+	return (
+		<span className="inline-flex items-center gap-0.5">
+			{children}
+			<IconArrowUpRight aria-hidden className="translate-y-px" size={14} />
+		</span>
+	);
+}
+
 export default function Apps() {
-	const navigate = useNavigate();
-	const {search} = useLocation();
-	const [isPending, startTransition] = useTransition();
-	const openPage = (path: string) => {
-		startTransition(() => {
-			void navigate(path, {state: {gallerySearch: search}});
-		});
-	};
+	const location = useLocation();
+	const [pendingFrom, setPendingFrom] = useState<typeof location>();
+	const isPending = pendingFrom === location;
+	const pageLink = (to: string) => (
+		<Link
+			state={{gallerySearch: location.search}}
+			to={to}
+			onClick={(event) => {
+				if (
+					event.defaultPrevented ||
+					event.button !== 0 ||
+					event.metaKey ||
+					event.ctrlKey ||
+					event.shiftKey ||
+					event.altKey
+				) {
+					return;
+				}
+
+				setPendingFrom(location);
+			}}
+		/>
+	);
 
 	const {iconFg} = useColorScheme();
 	const {i18n} = useI18n();
 
 	return (
 		<Dropdown
+			isAlwaysMounted
 			items={[
 				{
 					key: PageLayout.Cdn,
 					icon: <IconWorld />,
 					label: <span>Simple Icons CDN</span>,
-					onClick() {
-						openPage('/cdn');
-					},
+					link: pageLink('/cdn'),
 				},
 				{
 					key: PageLayout.Previewer,
 					icon: <IconEyeglass />,
 					label: <span>{i18n.header.iconPreviewer}</span>,
-					onClick() {
-						openPage('/preview');
-					},
+					link: pageLink('/preview'),
 				},
 				{
 					key: PageLayout.Magnets,
 					icon: <IconMagnet />,
 					label: <span>{i18n.header.magnetGenerator}</span>,
-					onClick() {
-						openPage('/3d');
-					},
+					link: pageLink('/3d'),
 				},
 				{
 					key: PageLayout.OpenGraph,
 					icon: <IconGrid4x4 />,
 					label: <span>{i18n.header.openGraphGenerator}</span>,
-					onClick() {
-						openPage('/og');
-					},
+					link: pageLink('/og'),
+				},
+				{
+					key: 'skills',
+					icon: <IconRobot />,
+					label: <ExternalLinkLabel>Agent Skills</ExternalLinkLabel>,
+					href: 'https://github.com/simple-icons/skills',
 				},
 				{
 					key: 'singlepath',
 					icon: <IconVectorBezier />,
-					label: (
-						<span className="inline-flex items-center gap-0.5">
-							Singlepath Converter
-							<IconArrowUpRight
-								aria-hidden
-								className="translate-y-px"
-								size={14}
-							/>
-						</span>
-					),
+					label: <ExternalLinkLabel>Singlepath Converter</ExternalLinkLabel>,
 					href: 'https://litomore.github.io/singlepath/',
 				},
 			]}

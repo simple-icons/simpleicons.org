@@ -7,6 +7,7 @@ import {
 } from '@tabler/icons-react';
 import {useIcons} from '#atom';
 import {CopyText} from '#components/ui/copy-text.js';
+import {ExternalLink} from '#components/ui/external-link.js';
 import {SegmentedControl} from '#components/ui/form.js';
 import {simpleIconsCdnRepository} from '#constants';
 import {useColorScheme, useSearcher} from '#hooks';
@@ -204,16 +205,14 @@ export default function Cdn() {
 				</div>
 				<p className="cdn-tagline">{labels.description}</p>
 				<p className="cdn-intro">{labels.intro}</p>
-				<a
+				<ExternalLink
 					className="cdn-repository"
 					href={simpleIconsCdnRepository}
-					rel="noreferrer"
-					target="_blank"
 				>
 					<IconBrandGithub aria-hidden size={18} />
 					{labels.github}
 					<IconArrowUpRight aria-hidden size={15} />
-				</a>
+				</ExternalLink>
 			</div>
 			<section
 				ref={builderRef}
@@ -361,14 +360,9 @@ export default function Cdn() {
 							<CopyText text={snippets[format]}>
 								<code>{snippets[format]}</code>
 							</CopyText>
-							<a
-								aria-label={labels.open}
-								href={url}
-								rel="noreferrer"
-								target="_blank"
-							>
+							<ExternalLink aria-label={labels.open} href={url}>
 								<IconArrowUpRight aria-hidden size={18} />
-							</a>
+							</ExternalLink>
 						</div>
 					) : (
 						<p className="cdn-invalid" role="alert">
@@ -446,21 +440,13 @@ export default function Cdn() {
 			</section>
 			<OtherUsages />
 			<footer className="cdn-footer">
-				<a
-					href="https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md"
-					rel="noreferrer"
-					target="_blank"
-				>
+				<ExternalLink href="https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md">
 					{labels.legal}
-				</a>
-				<a
-					href={`${simpleIconsCdnRepository}#readme`}
-					rel="noreferrer"
-					target="_blank"
-				>
+				</ExternalLink>
+				<ExternalLink href={`${simpleIconsCdnRepository}#readme`}>
 					{labels.readme}
 					<IconArrowUpRight aria-hidden size={14} />
-				</a>
+				</ExternalLink>
 			</footer>
 		</>
 	);

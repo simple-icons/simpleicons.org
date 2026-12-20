@@ -1,7 +1,8 @@
 import {IconWorld} from '@tabler/icons-react';
 import BrandIcon from '#components/common/brand-icon.js';
 import {Dropdown} from '#components/ui/dropdown.js';
-import {linkRel, simpleIconsCdnRepository} from '#constants';
+import {ExternalLink} from '#components/ui/external-link.js';
+import {simpleIconsCdnRepository} from '#constants';
 import {useColorScheme, useI18n} from '#hooks';
 
 const socialClassName =
@@ -40,16 +41,13 @@ export default function Socials() {
 					<BrandIcon className="h-full w-full" color={color} slug="github" />
 				</button>
 			</Dropdown>
-			{/* eslint-disable-next-line react/jsx-no-target-blank */}
-			<a
+			<ExternalLink
 				aria-label="Discord"
 				className={socialClassName}
 				href="https://discord.gg/vUXFa7t5xJ"
-				rel={linkRel}
-				target="_blank"
 			>
 				<BrandIcon className="h-full w-full" color={color} slug="discord" />
-			</a>
+			</ExternalLink>
 		</div>
 	);
 }

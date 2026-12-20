@@ -1,5 +1,6 @@
 import {type CSSProperties, type ReactElement, type ReactNode} from 'react';
 import {Menu} from '@base-ui/react/menu';
+import {ExternalLink} from './external-link.js';
 import {useSurfaceTheme} from './theme.js';
 
 export type MenuItem = {
@@ -8,6 +9,7 @@ export type MenuItem = {
 	readonly icon?: ReactNode;
 	readonly extra?: ReactNode;
 	readonly href?: string;
+	readonly link?: ReactElement;
 	readonly children?: MenuItem[];
 	readonly onClick?: () => void;
 };
@@ -21,13 +23,12 @@ function Items({items}: {readonly items: MenuItem[]}) {
 				</Menu.GroupLabel>
 				<Items items={item.children} />
 			</Menu.Group>
-		) : item.href ? (
+		) : (item.link ?? item.href) ? (
 			<Menu.LinkItem
 				key={item.key}
 				className="ui-menu-item"
-				href={item.href}
-				rel="noopener nofollow noreferrer"
-				target="_blank"
+				closeOnClick={Boolean(item.link)}
+				render={item.link ?? <ExternalLink href={item.href} />}
 			>
 				{item.icon}
 				<span className="ui-menu-text">{item.label}</span>
@@ -51,6 +52,7 @@ export function Dropdown({
 	items,
 	children,
 	isHoverEnabled = true,
+	isAlwaysMounted = false,
 	align = 'end',
 	popupClassName,
 	style,
@@ -58,6 +60,7 @@ export function Dropdown({
 	readonly items: MenuItem[];
 	readonly children: ReactElement;
 	readonly isHoverEnabled?: boolean;
+	readonly isAlwaysMounted?: boolean;
 	readonly align?: 'start' | 'center' | 'end';
 	readonly popupClassName?: string;
 	readonly style?: CSSProperties;
@@ -70,7 +73,7 @@ export function Dropdown({
 				openOnHover={isHoverEnabled}
 				render={children}
 			/>
-			<Menu.Portal>
+			<Menu.Portal keepMounted={isAlwaysMounted}>
 				<Menu.Positioner align={align} className="ui-positioner" sideOffset={4}>
 					<Menu.Popup
 						className={popupClassName ? `ui-menu ${popupClassName}` : 'ui-menu'}

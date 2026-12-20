@@ -5,6 +5,7 @@ import {QRCodeSVG} from 'qrcode.react';
 import Draggable from 'react-draggable';
 import {useIcons, useLanguageCode} from '#atom';
 import BrandIcon from '#components/common/brand-icon.js';
+import {ExternalLink} from '#components/ui/external-link.js';
 import {Tooltip} from '#components/ui/popover.js';
 import {actionIntentUrl} from '#constants';
 import {useColorScheme, useI18n, useSizes} from '#hooks';
@@ -43,15 +44,14 @@ function ShareButton({
 		</span>
 	);
 	return href ? (
-		<a
+		<ExternalLink
+			isNoFollow
 			aria-label={label}
 			className="ui-share-item"
 			href={href}
-			rel="noopener nofollow noreferrer"
-			target="_blank"
 		>
 			{content}
-		</a>
+		</ExternalLink>
 	) : (
 		<button
 			aria-label={label}
@@ -125,19 +125,18 @@ function MastodonButton({
 								setInstance(event.target.value);
 							}}
 						/>
-						<a
+						<ExternalLink
+							isNoFollow
 							aria-disabled={!href}
 							className="ui-button"
 							data-variant="primary"
 							href={href || undefined}
-							rel="noopener nofollow noreferrer"
-							target="_blank"
 							onClick={(event) => {
 								if (!href) event.preventDefault();
 							}}
 						>
 							{i18n.share.share}
-						</a>
+						</ExternalLink>
 					</BasePopover.Popup>
 				</BasePopover.Positioner>
 			</BasePopover.Portal>

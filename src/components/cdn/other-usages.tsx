@@ -1,5 +1,6 @@
 import {IconArrowUpRight, IconChevronDown} from '@tabler/icons-react';
 import {CopyText} from '#components/ui/copy-text.js';
+import {ExternalLink} from '#components/ui/external-link.js';
 import {useColorScheme} from '#hooks';
 import {getSimpleIconsCdnUrl} from '#utils';
 import {useCdnI18n} from './i18n.js';
@@ -137,22 +138,15 @@ export default function OtherUsages() {
 											</div>
 										)}
 										<p className="cdn-usage-tip">{copy.tip}</p>
-										<a
-											className="cdn-usage-link"
-											href={guide.href}
-											rel="noreferrer"
-											target="_blank"
-										>
+										<ExternalLink className="cdn-usage-link" href={guide.href}>
 											{copy.link}
 											<IconArrowUpRight aria-hidden size={15} />
-										</a>
+										</ExternalLink>
 									</div>
 									<figure className="cdn-usage-figure">
-										<a
+										<ExternalLink
 											aria-label={`${labels.openScreenshot}: ${guide.title}`}
 											href={guide.image}
-											rel="noreferrer"
-											target="_blank"
 										>
 											<img
 												alt={copy.imageAlt}
@@ -162,7 +156,7 @@ export default function OtherUsages() {
 												src={guide.image}
 												width={guide.width}
 											/>
-										</a>
+										</ExternalLink>
 									</figure>
 								</article>
 							);

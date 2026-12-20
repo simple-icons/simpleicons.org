@@ -1,7 +1,5 @@
 import {type OpenGraphImage} from '#types';
 
-export const linkRel = 'noopener nofollow noreferrer';
-
 export const simpleIconsCdnRepository =
 	'https://github.com/LitoMore/simple-icons-cdn';
 

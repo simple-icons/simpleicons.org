@@ -1,6 +1,7 @@
 import {useMediaQuery} from '@uidotdev/usehooks';
 import {useColorMode} from '#atom';
 import {CopyText} from '#components/ui/copy-text.js';
+import {ExternalLink} from '#components/ui/external-link.js';
 import {getContrastingIconColor} from '#components/ui/icon-color.js';
 import {useSurfaceTheme} from '#components/ui/theme.js';
 import {useI18n} from '#hooks';
@@ -16,16 +17,15 @@ function DetailLink({
 }) {
 	return (
 		<CopyText text={url}>
-			<a
+			<ExternalLink
+				isNoFollow
 				className="ui-link"
 				dir="ltr"
 				href={url}
-				rel="noopener nofollow noreferrer"
-				target="_blank"
 				title={url}
 			>
 				{label ?? url.replace(/^https?:\/\//, '').replace(/^www\./, '')}
-			</a>
+			</ExternalLink>
 		</CopyText>
 	);
 }

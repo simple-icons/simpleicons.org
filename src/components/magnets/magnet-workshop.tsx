@@ -15,6 +15,7 @@ import {
 	X,
 } from 'lucide-react';
 import Loading from '#components/gallery/loading.js';
+import {ExternalLink} from '#components/ui/external-link.js';
 import {useSurfaceTheme} from '#components/ui/theme.js';
 import {useColorScheme, useSearcher} from '#hooks';
 import {type Icon, LanguageCode} from '#types';
@@ -709,13 +710,9 @@ function PackageCredits() {
 			<p className="maintainer-credit">
 				{gettext(labels.maintainerCredit, [
 					() => (
-						<a
-							href="https://github.com/LitoMore"
-							rel="noreferrer"
-							target="_blank"
-						>
+						<ExternalLink href="https://github.com/LitoMore">
 							<bdi>LitoMore</bdi>
-						</a>
+						</ExternalLink>
 					),
 				])}
 			</p>
@@ -723,26 +720,18 @@ function PackageCredits() {
 				<span>
 					{gettext(labels.exportCredit, [
 						() => (
-							<a
-								href="https://www.npmjs.com/package/three-3mf-exporter"
-								rel="noreferrer"
-								target="_blank"
-							>
+							<ExternalLink href="https://www.npmjs.com/package/three-3mf-exporter">
 								<bdi>three-3mf-exporter</bdi>
-							</a>
+							</ExternalLink>
 						),
 					])}
 				</span>
 				<span>
 					{gettext(labels.pathCredit, [
 						() => (
-							<a
-								href="https://github.com/cscnk52/svg-path-areas-splitter"
-								rel="noreferrer"
-								target="_blank"
-							>
+							<ExternalLink href="https://github.com/cscnk52/svg-path-areas-splitter">
 								<bdi>svg-path-areas-splitter</bdi>
-							</a>
+							</ExternalLink>
 						),
 					])}
 				</span>

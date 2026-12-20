@@ -1,16 +1,12 @@
 import {IconInbox} from '@tabler/icons-react';
+import {ExternalLink} from '#components/ui/external-link.js';
 import {useColorScheme, useI18n, useSizes} from '#hooks';
 
 const linkRenderer = (text: string, href: string) =>
 	href ? (
-		<a
-			className="ui-link"
-			href={href}
-			rel="noopener nofollow noreferrer"
-			target="_blank"
-		>
+		<ExternalLink className="ui-link" href={href}>
 			{text}
-		</a>
+		</ExternalLink>
 	) : (
 		text
 	);
@@ -32,26 +28,22 @@ export default function EmptyView() {
 			<div className="flex flex-wrap justify-center gap-5">
 				<div className="flex flex-col items-center justify-center">
 					<strong style={{color: emptyFg}}>{i18n.footer.iconMissing}</strong>
-					<a
+					<ExternalLink
 						className="ui-link"
 						href="https://github.com/simple-icons/simple-icons/issues/new?assignees=&labels=new+icon&template=icon_request.yml"
-						rel="noopener nofollow noreferrer"
-						target="_blank"
 					>
 						{i18n.footer.submitRequest}
-					</a>
+					</ExternalLink>
 				</div>
 
 				<div className="flex flex-col items-center justify-center">
 					<strong style={{color: emptyFg}}>{i18n.footer.iconOutdated}</strong>
-					<a
+					<ExternalLink
 						className="ui-link"
 						href="https://github.com/simple-icons/simple-icons/issues/new?assignees=&labels=icon+outdated&template=icon_update.yml"
-						rel="noopener nofollow noreferrer"
-						target="_blank"
 					>
 						{i18n.footer.reportOutdated}
-					</a>
+					</ExternalLink>
 				</div>
 			</div>
 			<div className="flex max-w-200 flex-col items-center justify-center p-5">
@@ -61,18 +53,16 @@ export default function EmptyView() {
 					<div>{gettext(i18n.footer.line3, [linkRenderer])}</div>
 				</div>
 				<div className="mt-10 flex">
-					<a
+					<ExternalLink
 						className={
 							isLight
 								? 'ui-link not-hover:text-[#878787]!'
 								: 'ui-link not-hover:text-[#737373]!'
 						}
 						href="https://github.com/simple-icons/simpleicons.org"
-						rel="noopener nofollow noreferrer"
-						target="_blank"
 					>
 						{i18n.footer.madeWithLove}
-					</a>
+					</ExternalLink>
 				</div>
 			</div>
 		</div>
