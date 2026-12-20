@@ -66,25 +66,25 @@ export default function Apps() {
 				{
 					key: PageLayout.Previewer,
 					icon: <IconEyeglass />,
-					label: <span>{i18n.header.iconPreviewer}</span>,
+					label: <span>Simple Icons Previewer</span>,
 					link: pageLink('/preview'),
 				},
 				{
 					key: PageLayout.Magnets,
 					icon: <IconMagnet />,
-					label: <span>{i18n.header.magnetGenerator}</span>,
+					label: <span>Simple Icons 3D</span>,
 					link: pageLink('/3d'),
 				},
 				{
 					key: PageLayout.OpenGraph,
 					icon: <IconGrid4x4 />,
-					label: <span>{i18n.header.openGraphGenerator}</span>,
+					label: <span>Simple Icons OG</span>,
 					link: pageLink('/og'),
 				},
 				{
 					key: 'skills',
 					icon: <IconRobot />,
-					label: <ExternalLinkLabel>Agent Skills</ExternalLinkLabel>,
+					label: <ExternalLinkLabel>Simple Icons Skills</ExternalLinkLabel>,
 					href: 'https://github.com/simple-icons/skills',
 				},
 				{

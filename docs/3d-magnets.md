@@ -1,7 +1,7 @@
 # 3D Magnets
 
-The fridge magnet workshop lives at `/3d`. Open it from the application menu,
-next to Icon Previewer. The shared BackHome button returns to the gallery through the site
+The fridge magnet workshop lives at `/3d`. Choose **Simple Icons 3D** from
+the Apps menu. The shared BackHome button returns to the gallery through the site
 router, including deployments with a base path. `/3d?slug=figma` selects an icon
 from the URL; the default icon and the fallback for an unknown slug are
 Simple Icons (`simpleicons`). Selecting an icon updates the `slug` query
@@ -12,7 +12,7 @@ update the selection without resetting model settings or color presets.
 The workshop uses the site’s shared Light, Dark and Auto theme preference and
 all 25 site languages. Its CSS is scoped to `.magnet-workshop`, and its layout owns a scroll area
 because the gallery locks body scrolling. Its navigation reuses the same
-BackHome and Controls components as Icon Previewer and Open Graph Generator.
+BackHome and Controls components as Simple Icons Previewer and Simple Icons OG.
 Controls, export hints, errors and help follow the same language preference.
 Arabic uses a right-to-left layout. Gallery-specific settings are hidden here.
 Desktop uses the available viewport height with compact shape and join controls;

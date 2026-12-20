@@ -12,21 +12,21 @@ export const pages = [
 	},
 	{
 		path: '/preview',
-		title: 'SVG Icon Previewer | Simple Icons',
+		title: 'Simple Icons Previewer | Preview SVG Icons at Multiple Sizes',
 		description:
-			'Choose a brand icon or upload your own SVG. Preview it at different sizes, adjust its color, and download the SVG or a PNG preview.',
+			'Use Simple Icons Previewer to compare a brand icon or your own SVG at different sizes. Adjust its color and download the SVG or a PNG preview.',
 		image: '/social/preview.jpg',
 		imageAlt:
-			'Icon Previewer: three sizes of the GitHub icon on an alignment grid.',
+			'Simple Icons Previewer shows the GitHub icon at three sizes on an alignment grid.',
 	},
 	{
 		path: '/3d',
-		title: '3D Magnet Generator | Simple Icons',
+		title: 'Simple Icons 3D | Fridge Magnet Generator',
 		description:
-			'Design a 3D-printable magnet from a brand icon. Adjust the size and colors, preview the model, and export it as an STL or 3MF file.',
+			'Turn a brand icon into a 3D-printable fridge magnet with Simple Icons 3D. Adjust the size and colors, preview the model, and export an STL or 3MF file.',
 		image: '/social/3d.jpg',
 		imageAlt:
-			'3D Magnet Generator: a blue Octocat print beside a round silver magnet.',
+			'Simple Icons 3D cover showing a blue Octocat print beside a round silver magnet.',
 	},
 	{
 		path: '/cdn',
@@ -39,12 +39,12 @@ export const pages = [
 	},
 	{
 		path: '/og',
-		title: 'Open Graph Image Generator | Simple Icons',
+		title: 'Simple Icons OG | Open Graph Image Generator',
 		description:
-			'Create an Open Graph image with a grid of brand icons. Set the canvas dimensions, icon size, and spacing, then download the image for your link previews.',
+			'Create an Open Graph image with a grid of brand icons in Simple Icons OG. Adjust the canvas size, icon size, and spacing, then download your image.',
 		image: '/social/og.jpg',
 		imageAlt:
-			'Open Graph Generator: a stack of sharing cards with a colorful grid of brand icons.',
+			'Simple Icons OG cover showing a stack of sharing cards with a colorful grid of brand icons.',
 	},
 ];
 
