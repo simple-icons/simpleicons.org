@@ -2,19 +2,14 @@ import {useState} from 'react';
 import {
 	IconArrowUpRight,
 	IconCaretDownFilled,
-	IconEyeglass,
-	IconGrid4x4,
 	IconLoader2,
-	IconMagnet,
-	IconRobot,
-	IconVectorBezier,
-	IconWorld,
 } from '@tabler/icons-react';
 import {Link, useLocation} from 'react-router';
 import BrandIcon from '#components/common/brand-icon.js';
 import {Dropdown} from '#components/ui/dropdown.js';
 import {useColorScheme, useI18n} from '#hooks';
 import {PageLayout} from '#types';
+import AppIcon from './app-icon.js';
 
 function ExternalLinkLabel({children}: {readonly children: string}) {
 	return (
@@ -59,37 +54,43 @@ export default function Apps() {
 			items={[
 				{
 					key: PageLayout.Cdn,
-					icon: <IconWorld />,
+					icon: <BrandIcon color="currentColor" slug="simpleiconscdn" />,
 					label: <span>Simple Icons CDN</span>,
 					link: pageLink('/cdn'),
 				},
 				{
 					key: PageLayout.Previewer,
-					icon: <IconEyeglass />,
+					icon: <AppIcon name="previewer" />,
 					label: <span>Simple Icons Previewer</span>,
 					link: pageLink('/preview'),
 				},
 				{
 					key: PageLayout.Magnets,
-					icon: <IconMagnet />,
+					icon: <AppIcon name="magnets" />,
 					label: <span>Simple Icons 3D</span>,
 					link: pageLink('/3d'),
 				},
 				{
 					key: PageLayout.OpenGraph,
-					icon: <IconGrid4x4 />,
+					icon: <AppIcon name="openGraph" />,
 					label: <span>Simple Icons OG</span>,
 					link: pageLink('/og'),
 				},
 				{
+					key: 'standard',
+					icon: <AppIcon name="standard" />,
+					label: <ExternalLinkLabel>Simple Icons Standard</ExternalLinkLabel>,
+					href: 'https://standard.simpleicons.org',
+				},
+				{
 					key: 'skills',
-					icon: <IconRobot />,
+					icon: <AppIcon name="skills" />,
 					label: <ExternalLinkLabel>Simple Icons Skills</ExternalLinkLabel>,
 					href: 'https://github.com/simple-icons/skills',
 				},
 				{
 					key: 'singlepath',
-					icon: <IconVectorBezier />,
+					icon: <AppIcon name="singlepath" />,
 					label: <ExternalLinkLabel>Singlepath Converter</ExternalLinkLabel>,
 					href: 'https://litomore.github.io/singlepath/',
 				},
