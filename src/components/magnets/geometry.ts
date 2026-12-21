@@ -127,8 +127,8 @@ export type PreparedIcon = {
 export async function prepareIcon(path: string): Promise<PreparedIcon> {
 	let areas: string[];
 	try {
-		const {splitAreas} = await import('singlepath/browser');
-		areas = splitAreas(path);
+		const {splitAreasCanvas} = await import('singlepath');
+		areas = splitAreasCanvas(path);
 	} catch {
 		// Singlepath rejects splits that change the silhouette. Let Manifold
 		// separate the original fill into connected components instead.

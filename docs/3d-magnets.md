@@ -72,14 +72,18 @@ lit walls. Changing preview orientation does not change exported geometry.
 - SVG preserves true dimensions and the base and icon paths.
 - PNG has a transparent background and a 2048 px longest side.
 
-The workshop loads `singlepath/browser` on demand and reuses the current path's
-split when geometry settings change. Each printable region becomes a 3MF
-`Logo part` in the automatic order returned by `splitAreas`. Regular rings run
-clockwise from the top. Other groups follow reading order. Holes stay with
-their surrounding region and nested islands follow it in the part list.
-If splitting fails the silhouette check, Manifold separates the original
-nonzero fill into connected components in its own order. Every region uses
-the same icon transform.
+The workshop loads `splitAreasCanvas` from `singlepath` on demand and reuses
+the current path's split when geometry settings change. PathKit WebAssembly
+handles geometry. The browser's Canvas API checks the silhouette, so the
+browser bundle omits resvg.
+
+Each printable region becomes a 3MF `Logo part` in Singlepath's automatic
+order. Regular rings run clockwise from the top. Other groups follow reading
+order. Holes stay with their surrounding region and nested islands follow it
+in the part list. Browser antialiasing can affect which icons pass the
+silhouette check. If the check fails, Manifold separates the original nonzero
+fill into connected components in its own order. Every region uses the same
+icon transform.
 
 ## Maintenance
 
