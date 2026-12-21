@@ -729,8 +729,8 @@ function PackageCredits() {
 				<span>
 					{gettext(labels.pathCredit, [
 						() => (
-							<ExternalLink href="https://github.com/cscnk52/svg-path-areas-splitter">
-								<bdi>svg-path-areas-splitter</bdi>
+							<ExternalLink href="https://github.com/LitoMore/singlepath">
+								<bdi>Singlepath</bdi>
 							</ExternalLink>
 						),
 					])}

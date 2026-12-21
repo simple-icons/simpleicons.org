@@ -2,15 +2,15 @@ import {
 	type MagnetGeometrySettings,
 	type MagnetMesh,
 	type MagnetModel,
+	type PreparedIcon,
 	createModel,
 	fuseModel,
-	type prepareIcon,
 } from './geometry.js';
 
 export type GeometryTask =
 	| {
 			kind: 'build';
-			icon: ReturnType<typeof prepareIcon>;
+			icon: PreparedIcon;
 			settings: MagnetGeometrySettings;
 	  }
 	| {kind: 'fuse'; base: MagnetMesh; logo: MagnetMesh};

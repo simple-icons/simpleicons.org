@@ -6,7 +6,6 @@ import createManifold, {
 	type Vec2,
 } from 'manifold-3d';
 import wasmUrl from 'manifold-3d/manifold.wasm?url';
-import {split} from 'svg-path-areas-splitter';
 import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
 import {bevelBorder} from './bevel-border.js';
 
@@ -108,31 +107,43 @@ function pathPolygons(path: string) {
 	const svg = new SVGLoader().parse(
 		`<svg xmlns="http://www.w3.org/2000/svg"><path d="${path}"/></svg>`,
 	);
+	// Keep SVG winding intact so the nonzero fill rule resolves nested holes.
 	const polygons: Vec2[][] = [];
-	for (const shape of svg.paths.flatMap((svgPath) => svgPath.toShapes())) {
-		const points = shape.extractPoints(48);
-		for (const [index, ring] of [points.shape, ...points.holes].entries()) {
-			const contour: Vec2[] = ring.map((point) => [point.x, -point.y]);
-			if (signedArea(contour) > 0 !== (index === 0)) {
-				contour.reverse();
-			}
-
-			polygons.push(contour);
+	for (const ring of svg.paths.flatMap((svgPath) => svgPath.subPaths)) {
+		const points = ring.getPoints(48);
+		if (points.length >= 3) {
+			polygons.push(points.map((point) => [point.x, -point.y]));
 		}
 	}
 
 	return polygons;
 }
 
-export function prepareIcon(path: string) {
-	return {
-		polygons: pathPolygons(path),
-		regions: split(path, 'nonzero').map((area) => pathPolygons(area)),
-	};
+export type PreparedIcon = {
+	polygons: Vec2[][];
+	regions?: Vec2[][][];
+};
+
+export async function prepareIcon(path: string): Promise<PreparedIcon> {
+	let areas: string[];
+	try {
+		const {splitAreas} = await import('singlepath/browser');
+		areas = splitAreas(path);
+	} catch {
+		// Singlepath rejects splits that change the silhouette. Let Manifold
+		// separate the original fill into connected components instead.
+		return {polygons: pathPolygons(path)};
+	}
+
+	// Preserve Singlepath's automatic order and keep holes with their area.
+	const regions = areas
+		.map((area) => pathPolygons(area))
+		.filter((region) => region.length > 0);
+	return {polygons: regions.flat(), regions};
 }
 
 export async function createModel(
-	icon: ReturnType<typeof prepareIcon>,
+	icon: PreparedIcon,
 	settings: MagnetGeometrySettings,
 ): Promise<MagnetModel> {
 	const kernelModule = await getKernel();
@@ -143,7 +154,9 @@ export async function createModel(
 	}
 
 	try {
-		const original = keep(new kernelModule.CrossSection(icon.polygons));
+		const original = keep(
+			new kernelModule.CrossSection(icon.polygons, 'NonZero'),
+		);
 		if (original.isEmpty()) {
 			throw new Error('The icon has no closed contours to build.');
 		}
@@ -228,41 +241,18 @@ export async function createModel(
 		const baseSolid = keep(base.extrude(settings.baseHeight));
 		const relief = keep(logo.extrude(settings.reliefHeight));
 		const raised = keep(relief.translate([0, 0, settings.baseHeight]));
+		const regions = icon.regions
+			? icon.regions.map((polygons) =>
+					keep(new kernelModule.CrossSection(polygons, 'NonZero')),
+				)
+			: original.decompose().map((section) => keep(section));
 		const logoParts: MagnetMesh[] = [];
-		function addLogoRegion(region: CrossSection) {
-			if (region.isEmpty()) {
-				return;
-			}
-
-			// One colorable object per library area, including multiple shells if
-			// neighboring areas divide its outline. Use the full icon's transform.
+		for (const region of regions) {
+			if (region.isEmpty()) continue;
 			const section = transformLogo(region);
 			const solid = keep(section.extrude(settings.reliefHeight));
 			const part = keep(solid.translate([0, 0, settings.baseHeight]));
 			logoParts.push(meshData(part.getMesh()));
-		}
-
-		const candidates = icon.regions.map((polygons) =>
-			keep(new kernelModule.CrossSection(polygons)),
-		);
-		let remaining = original;
-		// Assign nested small areas first so a surrounding fill cannot swallow
-		// an independently colorable inner region. Source-order breaks area ties.
-		for (const candidate of candidates.toSorted(
-			(a, b) => a.area() - b.area(),
-		)) {
-			// The splitter returns fill-area outlines without their counters.
-			// Clip against the original fill to restore holes and avoid overlaps.
-			const region = keep(candidate.intersect(remaining));
-			addLogoRegion(region);
-			remaining = keep(remaining.subtract(region));
-		}
-
-		// Winding-dependent omissions in the splitter must never drop source
-		// geometry; recover any uncovered fill as separately selectable islands.
-		for (const component of remaining.decompose()) {
-			keep(component);
-			addLogoRegion(component);
 		}
 
 		const parts = base.decompose();

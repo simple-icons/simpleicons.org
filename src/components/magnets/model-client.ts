@@ -71,6 +71,9 @@ async function runTask(task: GeometryTask) {
 	});
 }
 
+// Geometry sliders reuse the same path and its validated area order.
+let prepared: {path: string; icon: ReturnType<typeof prepareIcon>} | undefined;
+
 const models = new Map<string, Promise<MagnetModel>>();
 
 export async function buildModel(
@@ -86,9 +89,13 @@ export async function buildModel(
 	}
 
 	const pending = (async () => {
+		if (prepared?.path !== path) {
+			prepared = {path, icon: prepareIcon(path)};
+		}
+
 		const result = await runTask({
 			kind: 'build',
-			icon: prepareIcon(path),
+			icon: await prepared.icon,
 			settings,
 		});
 		if (!('base' in result)) throw new Error('Invalid model response.');
