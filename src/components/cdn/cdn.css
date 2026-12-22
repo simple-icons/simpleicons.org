@@ -127,6 +127,43 @@
 .cdn-field input[aria-invalid='true'] {
 	border-color: #dc4446;
 }
+.cdn-slug-input {
+	position: relative;
+}
+.cdn-slug-input > svg {
+	position: absolute;
+	top: 50%;
+	left: 11px;
+	transform: translateY(-50%);
+	width: 20px;
+	height: 20px;
+	pointer-events: none;
+}
+.cdn-slug-input > svg ~ input {
+	padding-left: 39px;
+}
+.cdn-slug-suggestions {
+	width: var(--anchor-width);
+	max-height: min(312px, var(--available-height));
+}
+.cdn-slug-suggestions[data-empty] {
+	display: none;
+}
+.cdn-slug-suggestions .ui-menu-item {
+	cursor: pointer;
+	padding: 8px;
+}
+.cdn-slug-suggestions bdi,
+.cdn-slug-suggestions code {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.cdn-slug-suggestions code {
+	margin-left: auto;
+	color: var(--ui-muted);
+	font-size: 12px;
+}
 .cdn-field p,
 .cdn-field-hint,
 .cdn-preview-hint {

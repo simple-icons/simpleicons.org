@@ -1,16 +1,20 @@
 import {useEffect, useRef, useState} from 'react';
+import {Autocomplete} from '@base-ui/react/autocomplete';
 import {
 	IconArrowUpRight,
 	IconBrandGithub,
 	IconMoon,
 	IconSun,
 } from '@tabler/icons-react';
-import {useIcons} from '#atom';
+import {useIconBySlug} from '#atom';
+import BrandIcon from '#components/common/brand-icon.js';
 import {CopyText} from '#components/ui/copy-text.js';
 import {ExternalLink} from '#components/ui/external-link.js';
 import {SegmentedControl} from '#components/ui/form.js';
+import {useSurfaceTheme} from '#components/ui/theme.js';
 import {simpleIconsCdnRepository} from '#constants';
 import {useColorScheme, useSearcher} from '#hooks';
+import {type Icon} from '#types';
 import {getSimpleIconsCdnUrl} from '#utils';
 import {useCdnI18n} from './i18n.js';
 import OtherUsages from './other-usages.js';
@@ -52,6 +56,38 @@ function escapeHtml(value: string) {
 		.replaceAll('"', '&quot;')
 		.replaceAll('<', '&lt;')
 		.replaceAll('>', '&gt;');
+}
+
+function SlugSuggestions() {
+	const theme = useSurfaceTheme();
+	return (
+		<Autocomplete.Portal>
+			<Autocomplete.Positioner className="ui-positioner" sideOffset={4}>
+				<Autocomplete.Popup
+					className="ui-menu cdn-slug-suggestions"
+					data-ui-overlay="autocomplete"
+					data-ui-theme={theme}
+					dir="ltr"
+				>
+					<Autocomplete.List>
+						{(icon: Icon) => (
+							<Autocomplete.Item
+								key={icon.slug}
+								className="ui-menu-item"
+								value={icon}
+							>
+								<BrandIcon color="currentColor" slug={icon.slug} />
+								<bdi>{icon.title}</bdi>
+								{icon.title.toLowerCase() !== icon.slug && (
+									<code>{icon.slug}</code>
+								)}
+							</Autocomplete.Item>
+						)}
+					</Autocomplete.List>
+				</Autocomplete.Popup>
+			</Autocomplete.Positioner>
+		</Autocomplete.Portal>
+	);
 }
 
 function RemoteIcon({
@@ -112,7 +148,6 @@ function RemoteIcon({
 export default function Cdn() {
 	const {labels} = useCdnI18n();
 	const {isDark} = useColorScheme();
-	const [icons] = useIcons();
 	const searcher = useSearcher();
 	const [options, setOptions] = useState(defaults);
 	const [previewOptions, setPreviewOptions] = useState(defaults);
@@ -125,9 +160,8 @@ export default function Cdn() {
 		(Number.isSafeInteger(Number(options.size)) && Number(options.size) > 0);
 	const isValid = isValidSlug && isValidSize;
 	const url = isValid ? iconUrl(options) : '';
-	const title =
-		icons.data.find((icon) => icon.slug === options.slug)?.title ??
-		options.slug;
+	const selectedIcon = useIconBySlug(options.slug);
+	const title = selectedIcon?.title ?? options.slug;
 	const suggestions = searcher.search(options.slug).slice(0, 10);
 	const snippets: Record<Format, string> = {
 		url,
@@ -227,31 +261,31 @@ export default function Cdn() {
 					<div className="cdn-fields">
 						<div className="cdn-field">
 							<label htmlFor="cdn-slug">{labels.slug}</label>
-							<input
-								aria-describedby="cdn-slug-hint"
-								aria-invalid={!isValidSlug}
-								autoComplete="off"
-								dir="ltr"
-								id="cdn-slug"
-								list="cdn-slugs"
-								spellCheck={false}
+							<Autocomplete.Root
+								autoHighlight
+								openOnInputClick
+								filter={null}
+								itemToStringValue={(icon) => icon.slug}
+								items={suggestions}
 								value={options.slug}
-								onChange={(event) => {
-									setOptions({
-										...options,
-										slug: event.target.value.trim().toLowerCase(),
-									});
+								onValueChange={(value) => {
+									setOptions({...options, slug: value.trim().toLowerCase()});
 								}}
-							/>
-							<datalist id="cdn-slugs">
-								{suggestions.map((icon) => (
-									<option
-										key={icon.slug}
-										label={icon.title}
-										value={icon.slug}
+							>
+								<div className="cdn-slug-input" dir="ltr">
+									{selectedIcon ? (
+										<BrandIcon color="currentColor" slug={selectedIcon.slug} />
+									) : null}
+									<Autocomplete.Input
+										aria-describedby="cdn-slug-hint"
+										aria-invalid={!isValidSlug}
+										autoComplete="off"
+										id="cdn-slug"
+										spellCheck={false}
 									/>
-								))}
-							</datalist>
+								</div>
+								<SlugSuggestions />
+							</Autocomplete.Root>
 							<p id="cdn-slug-hint">{labels.slugHint}</p>
 						</div>
 						<div className="cdn-color-fields">
