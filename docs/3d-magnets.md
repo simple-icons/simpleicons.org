@@ -60,8 +60,9 @@ share horizontal and vertical offsets, in 0.1 mm increments. Positive X moves
 right; positive Y moves up. Recenter resets both. Outline mode retains but
 ignores these offsets. Unsupported overhangs block export until corrected.
 
-The preview retains the Badge3D lighting rig, unlit colored faces and softly
-lit walls. Changing preview orientation does not change exported geometry.
+The preview uses Badge3D's light positions with white lights to shade the
+walls. The faces stay unlit to preserve the selected colors. Changing preview
+orientation does not change exported geometry.
 
 ## Exports
 
