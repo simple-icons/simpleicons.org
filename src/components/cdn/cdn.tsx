@@ -18,6 +18,7 @@ import {type Icon} from '#types';
 import {getSimpleIconsCdnUrl} from '#utils';
 import {useCdnI18n} from './i18n.js';
 import OtherUsages from './other-usages.js';
+import Traffic from './traffic.js';
 
 const endpoint =
 	'https://cdn.simpleicons.org/:icon_slug/:color?/:dark_mode_color?';
@@ -239,6 +240,7 @@ export default function Cdn() {
 				</div>
 				<p className="cdn-tagline">{labels.description}</p>
 				<p className="cdn-intro">{labels.intro}</p>
+				<Traffic />
 				<ExternalLink
 					className="cdn-repository"
 					href={simpleIconsCdnRepository}

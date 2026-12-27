@@ -6,6 +6,12 @@ const en = {
 	intro:
 		'Use Simple Icons anywhere with a URL. Customize colors, adapt to dark mode, and find the right size. No installation needed.',
 	github: 'View on GitHub',
+	traffic: {
+		period: 'Last 30 days',
+		requests: 'requests',
+		uniqueVisitors: 'unique visitors',
+		dataServed: 'data served',
+	},
 	build: 'Build your icon URL',
 	buildHint: 'Make it yours, then copy it into your project.',
 	slug: 'Icon slug',
@@ -121,6 +127,12 @@ const zh: typeof en = {
 	intro:
 		'通过 URL 随处使用 Simple Icons。自定义颜色、适配深色模式、调整尺寸，无需安装。',
 	github: '在 GitHub 上查看',
+	traffic: {
+		period: '近 30 天',
+		requests: '请求量',
+		uniqueVisitors: '独立访客',
+		dataServed: '传输量',
+	},
 	build: '生成图标链接',
 	buildHint: '调整到喜欢的效果，复制到你的项目中。',
 	slug: '图标标识（slug）',
@@ -230,6 +242,12 @@ const zhHant: typeof en = {
 	intro:
 		'透過 URL 隨處使用 Simple Icons。自訂顏色、適配深色模式、調整尺寸，無需安裝。',
 	github: '在 GitHub 上檢視',
+	traffic: {
+		period: '近 30 天',
+		requests: '請求量',
+		uniqueVisitors: '不重複訪客',
+		dataServed: '傳輸量',
+	},
 	build: '產生圖示連結',
 	buildHint: '調整到喜歡的效果，複製到你的專案中。',
 	slug: '圖示識別碼（slug）',
