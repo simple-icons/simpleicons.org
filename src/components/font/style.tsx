@@ -9,9 +9,12 @@ import {
 	defaultSettings,
 	iconMetrics,
 	layoutGlyph,
+	osc66MaxCells,
 	parseMaxCells,
 } from './engine.js';
 import {useLabels} from './labels.js';
+
+const osc66Limit = String(osc66MaxCells);
 
 const variants = [
 	{value: 'regular', name: 'Regular', help: 'regularHelp'},
@@ -25,7 +28,9 @@ export function useFontStyle(layouts: Record<Variant, Settings>) {
 	const layout =
 		layouts[style === 'fit' || style === 'code' ? style : 'regular'];
 	// Keep keystrokes synchronous while the router transitions to the share URL.
-	const [limit, setLimit] = useState(() => parameters.get('maxCells') ?? '');
+	const [limit, setLimit] = useState(
+		() => parameters.get('maxCells') ?? String(layouts.code.maxCells),
+	);
 	const settings = useMemo(
 		() =>
 			layout.style === 'code'
@@ -38,11 +43,15 @@ export function useFontStyle(layouts: Record<Variant, Settings>) {
 		const next = new URLSearchParams(parameters);
 		if (key === 'maxCells') setLimit(value);
 		else if (key === 'style') {
-			if (value === 'code' && limit) next.set('maxCells', limit);
+			if (value === 'code') next.set('maxCells', limit);
 			else next.delete('maxCells');
 		}
 
-		if (value && !(key === 'style' && value === 'regular'))
+		// An empty maxCells parameter explicitly selects Unlimited.
+		if (
+			key === 'maxCells' ||
+			(value && !(key === 'style' && value === 'regular'))
+		)
 			next.set(key, value);
 		else next.delete(key);
 		setParameters(next, {replace: true});
@@ -53,8 +62,8 @@ export function useFontStyle(layouts: Record<Variant, Settings>) {
 		next.set('style', variant);
 		next.set('slug', 'go');
 		if (variant === 'code') {
-			setLimit('7');
-			next.set('maxCells', '7');
+			setLimit(osc66Limit);
+			next.set('maxCells', osc66Limit);
 		} else {
 			next.delete('maxCells');
 		}
@@ -215,10 +224,10 @@ export function CodeControls({
 					{t.unlimited}
 				</button>
 				<button
-					aria-pressed={limit === '7'}
+					aria-pressed={limit === osc66Limit}
 					type="button"
 					onClick={() => {
-						onChange('7');
+						onChange(osc66Limit);
 					}}
 				>
 					OSC 66 · {t.seven}

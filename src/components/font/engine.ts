@@ -41,6 +41,8 @@ export const iconMetrics: Metrics = {
 	xHeight: 600,
 };
 
+export const osc66MaxCells = 7;
+
 export function defaultSettings(
 	metrics: Metrics,
 	style: Variant = 'regular',
@@ -57,7 +59,7 @@ export function defaultSettings(
 		...layout[style],
 		x: 0,
 		y: 0,
-		maxCells: Infinity,
+		maxCells: style === 'code' ? osc66MaxCells : Infinity,
 	};
 }
 

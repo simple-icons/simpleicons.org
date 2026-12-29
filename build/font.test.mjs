@@ -429,6 +429,12 @@ for (const [align, top] of [
 	});
 }
 
+test('Code defaults to 7 cells for single-row OSC 66', () => {
+	const defaults = defaultSettings(iconMetrics, 'code');
+	assert.equal(defaults.maxCells, 7);
+	assert.equal(layoutGlyph(siAmg, defaults).advance, 7 * iconMetrics.cell);
+});
+
 test('Code accepts unlimited or a positive integer limit and rejects invalid input', async () => {
 	assert.equal(parseMaxCells(''), Infinity);
 	assert.equal(parseMaxCells('123'), 123);

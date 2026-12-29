@@ -306,8 +306,10 @@ function Workshop({
 						}}
 						onReset={() => {
 							const {style} = settings;
-							setLayouts({...layouts, [style]: initialLayouts(font)[style]});
-							if (style === 'code') update('maxCells', '');
+							const defaults = initialLayouts(font)[style];
+							setLayouts({...layouts, [style]: defaults});
+							if (style === 'code')
+								update('maxCells', String(defaults.maxCells));
 						}}
 					/>
 				</div>

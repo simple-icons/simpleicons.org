@@ -76,7 +76,7 @@ const english = {
 	fitHelp:
 		'Width follows the icon’s shape. Wide logos keep their height alongside text.',
 	codeHelp:
-		'Width rounds to the nearest whole cell for terminal grids. Set a maximum to shrink wide logos.',
+		'Width rounds to the nearest whole cell for terminal grids. Wide logos shrink to fit 7 cells by default.',
 	maxCells: 'Max cells per icon',
 	unlimited: 'Unlimited',
 	seven: '7 cells',
@@ -241,7 +241,7 @@ const chinese: typeof english = {
 	regularHelp: '所有图标都占两格，适合在列表里把图标和文字排整齐。',
 	fitHelp: '字宽随图标的比例变化，较宽的标志也能在文字旁保持原有高度。',
 	codeHelp:
-		'字宽取最接近的整数格，适合终端网格。可设置格数上限，超宽的标志会等比缩小。',
+		'字宽取最接近的整数格，适合终端网格。默认最多占 7 格，超宽的标志会等比缩小。',
 	maxCells: '每个图标的最大格数',
 	unlimited: '不限',
 	seven: '7 格',
