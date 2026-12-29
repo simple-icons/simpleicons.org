@@ -131,26 +131,29 @@ function fontFamily(style: Variant, name: string, isMerged: boolean) {
 }
 
 function ExportSummary({
-	build: {family, icons, start, version},
-	iconCount,
+	build: {family, start, version},
+	included,
 	isNarrow,
 }: {
 	readonly build: Build;
-	readonly iconCount: number;
+	readonly included: Icon[];
 	readonly isNarrow: boolean;
 }) {
 	const t = useLabels();
+	const first = included[0];
+	const last = included.at(-1);
 	// Keeping a conflicting text character leaves the other icon codes in place.
 	const details = (
 		<>
-			{Number.isFinite(start) && (
+			{first && last && Number.isFinite(start) ? (
 				<span>
 					<span className="min-[741px]:max-[981px]:sr-only">{t.range}</span>{' '}
 					<code dir="ltr">
-						{formatCode(start)}–{formatCode(start + icons.length - 1)}
+						{formatCode(codePoint(first, start))}–
+						{formatCode(codePoint(last, start))}
 					</code>
 				</span>
-			)}
+			) : null}
 			<span className="fg-family">
 				<span className="whitespace-nowrap">{t.fontFamily}</span>
 				<CopyText key={family} text={family}>
@@ -162,7 +165,7 @@ function ExportSummary({
 	return (
 		<footer className="fg-footer">
 			<span>
-				v{version} · {iconCount.toLocaleString()} {t.icons}
+				v{version} · {included.length.toLocaleString()} {t.icons}
 			</span>
 			{isNarrow ? (
 				<details>
@@ -221,14 +224,25 @@ function Workshop({
 		const used = new Set(font.codes);
 		return icons.filter((icon) => used.has(codePoint(icon, start)));
 	}, [font, icons, start]);
-	const iconCount =
-		icons.length - (merged && !preferIcons ? conflicts.length : 0);
+	const included = useMemo(() => {
+		if (!merged || preferIcons || conflicts.length === 0) return icons;
+		const excluded = new Set(conflicts);
+		return icons.filter((icon) => !excluded.has(icon));
+	}, [conflicts, icons, merged, preferIcons]);
+	const github = icons.find(({slug}) => slug === 'github');
 	const range = (
 		<UnicodeRange
 			choice={choice}
 			codes={font.codes}
 			conflicts={conflicts.length}
 			count={icons.length}
+			github={
+				!github || !Number.isFinite(start)
+					? undefined
+					: included.includes(github)
+						? formatCode(codePoint(github, start))
+						: t.omitted
+			}
 			hasReference={Boolean(font.face)}
 			start={start}
 			onChange={setChoice}
@@ -307,7 +321,7 @@ function Workshop({
 					}}
 				/>
 			</div>
-			<ExportSummary build={build} iconCount={iconCount} isNarrow={isNarrow} />
+			<ExportSummary build={build} included={included} isNarrow={isNarrow} />
 			{conflicts.length > 0 && (
 				<details className="fg-conflicts">
 					<summary>

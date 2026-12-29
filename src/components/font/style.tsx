@@ -229,7 +229,7 @@ export function CodeControls({
 				<summary id="fg-cell-note">{t.terminalHelp}</summary>
 				<p>{t.codeNote}</p>
 				<p>{t.terminalNote}</p>
-				<code>cells = advanceWidth / cellWidth</code>
+				<code>cells = advanceWidth / SIFM.cellWidth</code>
 				<a
 					href="https://sw.kovidgoyal.net/kitty/text-sizing-protocol/"
 					rel="noreferrer"

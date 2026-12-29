@@ -11,7 +11,7 @@ import {useLabels} from './labels.js';
 const presets = [defaultStart, ...privateAreas.map(([start]) => start)];
 const areaNames = ['SPUA-B', 'SPUA-A', 'BMP'];
 
-function RangeGuide() {
+function RangeGuide({github}: {readonly github: string | undefined}) {
 	const t = useLabels();
 	const [isOpen, setIsOpen] = useState(false);
 	const descriptions = [t.planeB, t.planeA, t.bmp];
@@ -51,6 +51,14 @@ function RangeGuide() {
 					))}
 				</dl>
 				<p>{t.customHelp}</p>
+				<h3>{t.metadataTitle}</h3>
+				<p>{t.metadataHelp}</p>
+				{github !== undefined && (
+					<code className="my-1 block break-words" dir="ltr">
+						SIFM.icons.github → {github}
+					</code>
+				)}
+				<p>{t.metadataMerge}</p>
 				<h3>{t.releases}</h3>
 				<p>{t.releaseHelp}</p>
 				<a
@@ -74,6 +82,7 @@ export default function UnicodeRange({
 	count,
 	codes,
 	conflicts,
+	github,
 	hasReference,
 	onChange,
 }: {
@@ -82,6 +91,7 @@ export default function UnicodeRange({
 	readonly count: number;
 	readonly codes: number[];
 	readonly conflicts: number;
+	readonly github: string | undefined;
 	readonly hasReference: boolean;
 	readonly onChange: (choice: RangeChoice) => void;
 }) {
@@ -92,7 +102,7 @@ export default function UnicodeRange({
 	const isValid = Number.isFinite(start);
 	return (
 		<section className="fg-unicode">
-			<RangeGuide />
+			<RangeGuide github={github} />
 			<select
 				aria-describedby="fg-version-notice"
 				aria-label={t.range}

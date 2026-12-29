@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {inflateSync} from 'node:zlib';
 import editor from 'fonteditor-core';
+import opentype from 'opentype.js';
 import {siAmg, siGithub, siGo, siUdotsdotnews} from 'simple-icons';
 import {svgPathBbox} from 'svg-path-bbox';
 import {decompress} from 'woff2-encoder';
@@ -192,8 +193,7 @@ async function referenceBytes() {
 	return new editor.TTFWriter().write(source);
 }
 
-async function readOutput(bytes, format) {
-	if (format === 'otf') return new editor.OTFReader().read(bytes);
+async function unpack(bytes, format) {
 	if (format === 'woff2')
 		bytes = Uint8Array.from(await decompress(bytes)).buffer;
 	else if (format === 'woff') {
@@ -202,7 +202,22 @@ async function readOutput(bytes, format) {
 		});
 	}
 
-	return new editor.TTFReader().read(bytes);
+	return bytes;
+}
+
+async function readOutput(bytes, format) {
+	return format === 'otf'
+		? new editor.OTFReader().read(bytes)
+		: new editor.TTFReader().read(await unpack(bytes, format));
+}
+
+async function readSifm(bytes, format) {
+	const font = opentype.parse(await unpack(bytes, format));
+	return JSON.parse(font.tables.meta.SIFM);
+}
+
+async function download(spec, options) {
+	return exportFont(await generateFont(spec), spec, options);
 }
 
 const signatures = {
@@ -213,8 +228,18 @@ const signatures = {
 };
 for (const [format, signature] of Object.entries(signatures)) {
 	test(`${format} exports only the requested icons`, async () => {
-		const result = await exportFont(await generateFont(build), build.family, {
-			format,
+		const result = await download(build, {format});
+		assert.deepEqual(await readSifm(result, format), {
+			schemaVersion: 1,
+			version: build.version,
+			variant: 'regular',
+			unitsPerEm: 1950,
+			cellWidth: 1200,
+			maxCells: null,
+			iconCount: 2,
+			unicodeStart: 'U+EA01',
+			unicodeEnd: 'U+EE00',
+			icons: {square: 'U+EA01', wide: 'U+EE00'},
 		});
 		assert.equal(new DataView(result).getUint32(0), signature);
 		const font = await readOutput(result, format);
@@ -230,11 +255,14 @@ for (const [format, signature] of Object.entries(signatures)) {
 
 	test(`${format} merges text with icons, keeping source characters at shared codes`, async () => {
 		const merge = {bytes: await referenceBytes(), metrics, preferIcons: false};
-		const result = await exportFont(
-			await generateFont(build),
-			'Test Combined',
+		const result = await download(
+			{...build, family: 'Test Combined'},
 			{format, merge},
 		);
+		const record = await readSifm(result, format);
+		assert.deepEqual(record.icons, {wide: 'U+EE00'});
+		assert.equal(record.iconCount, 1);
+		assert.equal(record.unicodeStart, 'U+EE00');
 		assert.equal(new DataView(result).getUint32(0), signature);
 		const font = await readOutput(result, format);
 		assert.equal(font.name.fontFamily, 'Test Combined');
@@ -246,12 +274,24 @@ for (const [format, signature] of Object.entries(signatures)) {
 }
 
 test('icon priority changes only the overlapping mapping, including for CFF sources', async () => {
-	const bytes = await exportFont(await referenceBytes(), build.family, {
-		format: 'otf',
-	});
-	const result = await exportFont(await generateFont(build), 'Test Combined', {
-		format: 'ttf',
-		merge: {bytes, metrics, preferIcons: true},
+	const bytes = await exportFont(
+		await referenceBytes(),
+		{...build, icons: [square]},
+		{
+			format: 'otf',
+		},
+	);
+	const result = await download(
+		{...build, family: 'Test Combined'},
+		{
+			format: 'ttf',
+			merge: {bytes, metrics, preferIcons: true},
+		},
+	);
+	const record = await readSifm(result, 'ttf');
+	assert.deepEqual(record.icons, {
+		square: 'U+EA01',
+		wide: 'U+EE00',
 	});
 	const font = await readOutput(result, 'ttf');
 	assert.equal(font.cmap[48], 1);
@@ -295,7 +335,12 @@ for (const format of Object.keys(signatures)) {
 	test(`${format} supports supplementary private-use characters in both export modes`, async () => {
 		const start = 0x10_00_00;
 		const glyphs = await generateFont({...build, start});
-		const solo = await exportFont(glyphs, build.family, {format});
+		const solo = await exportFont(glyphs, {...build, start}, {format});
+		const record = await readSifm(solo, format);
+		assert.deepEqual(record.icons, {
+			square: 'U+100000',
+			wide: 'U+1003FF',
+		});
 		const font = await readOutput(solo, format);
 		assert.deepEqual(Object.keys(font.cmap).map(Number), [
 			start,
@@ -306,7 +351,12 @@ for (const format of Object.keys(signatures)) {
 		assert.equal(font['OS/2'].ulUnicodeRange2, 2 ** 25);
 		assert.equal(font['OS/2'].ulUnicodeRange3, 2 ** 26);
 		const merge = {bytes: await referenceBytes(), metrics, preferIcons: false};
-		const merged = await exportFont(glyphs, 'Test Combined', {format, merge});
+		const merged = await exportFont(
+			glyphs,
+			{...build, start, family: 'Test Combined'},
+			{format, merge},
+		);
+		assert.deepEqual(await readSifm(merged, format), record);
 		const combined = await readOutput(merged, format);
 		assert.equal(combined.cmap[48], 1);
 		assert.equal(combined.cmap[codePoint(square)], 1);
@@ -321,10 +371,14 @@ test('reference fonts report occupied codes across private-use areas', async () 
 	const start = 0xf_12_34;
 	const icons = await generateFont({...build, start});
 	const merge = {bytes: await referenceBytes(), metrics, preferIcons: false};
-	const combined = await exportFont(icons, 'Test Combined', {
-		format: 'ttf',
-		merge,
-	});
+	const combined = await exportFont(
+		icons,
+		{...build, start, family: 'Test Combined'},
+		{
+			format: 'ttf',
+			merge,
+		},
+	);
 	const reference = await readReference(combined);
 	assert.deepEqual(reference.codes, [defaultStart, start, start + wide.index]);
 });
@@ -430,16 +484,23 @@ for (const format of Object.keys(signatures)) {
 	test(`${format} stores Code widths in hmtx with an optional limit`, async () => {
 		async function readCode(limit) {
 			const family = 'Simple Icons Code';
-			const input = await generateFont({
+			const spec = {
 				...build,
 				icons: examples,
 				family,
 				settings: variantSettings('code', limit),
+			};
+			const result = await download(spec, {format});
+			const record = await readSifm(result, format);
+			assert.equal(record.variant, 'code');
+			assert.equal(record.cellWidth, 600);
+			assert.equal(record.maxCells, limit ? Number(limit) : null);
+			assert.deepEqual(record.icons, {
+				github: 'U+EA01',
+				go: 'U+EA02',
+				amg: 'U+EA03',
 			});
-			const font = await readOutput(
-				await exportFont(input, family, {format}),
-				format,
-			);
+			const font = await readOutput(result, format);
 			assert.equal(font.head.unitsPerEm, 1200);
 			assert.equal(font.name.fontFamily, family);
 			assert.equal(font.hhea.ascent, 1200);
@@ -463,16 +524,17 @@ test('merging Code preserves text metrics and scales half-em widths to the origi
 		metrics,
 		preferIcons: true,
 	};
-	const input = await generateFont({
+	const spec = {
 		...build,
+		family: 'Merged Code',
 		icons: examples,
 		settings: {
 			...defaultSettings({...metrics, cell: metrics.unitsPerEm / 2}, 'code'),
 			maxCells: 7,
 		},
-	});
+	};
 	const font = await readOutput(
-		await exportFont(input, 'Merged Code', {format: 'ttf', merge}),
+		await download(spec, {format: 'ttf', merge}),
 		'ttf',
 	);
 	assert.equal(font.hhea.ascent, metrics.ascent);
@@ -486,6 +548,46 @@ test('merging Code preserves text metrics and scales half-em widths to the origi
 		),
 		[2, 5, 7],
 	);
+});
+
+test('Code scales the cell once before computing the merged advance', async () => {
+	const spec = {
+		...build,
+		icons: examples,
+		settings: defaultSettings({...iconMetrics, cell: 601}, 'code'),
+	};
+	const bytes = await download(spec, {
+		format: 'ttf',
+		merge: {bytes: await referenceBytes(), metrics, preferIcons: true},
+	});
+	const record = await readSifm(bytes, 'ttf');
+	assert.equal(record.unitsPerEm, 1950);
+	assert.equal(record.cellWidth, 977);
+	const font = await readOutput(bytes, 'ttf');
+	assert.equal(
+		font.glyf[font.cmap[defaultStart + 1]].advanceWidth,
+		5 * record.cellWidth,
+	);
+});
+
+test('a merge that keeps all text records an empty icon map and preserves other metadata', async () => {
+	const source = opentype.parse(await referenceBytes());
+	source.glyphs.get(0).name = '.notdef';
+	source.glyphs.get(1).name = 'square';
+	source.metas = {TEST: 'preserve me', SIFM: 'stale'};
+	const bytes = await download(
+		{...build, icons: [square]},
+		{
+			format: 'ttf',
+			merge: {bytes: source.toArrayBuffer(), metrics, preferIcons: false},
+		},
+	);
+	const record = await readSifm(bytes, 'ttf');
+	assert.deepEqual(record.icons, {});
+	assert.equal(record.iconCount, 0);
+	assert.equal(record.unicodeStart, null);
+	assert.equal(record.unicodeEnd, null);
+	assert.equal(opentype.parse(bytes).tables.meta.TEST, 'preserve me');
 });
 
 test('Code keeps relative curves inside a capped wordmark when writing TrueType outlines', async () => {
@@ -530,10 +632,16 @@ for (const style of ['fit', 'code']) {
 			cell: advance,
 		});
 		assert.equal(font.post.isFixedPitch, 1);
-		const merged = await exportFont(input, 'Merged', {
-			format: 'ttf',
-			merge: {bytes: await referenceBytes(), metrics, preferIcons: true},
-		});
+		const merged = await exportFont(
+			input,
+			{...build, settings: adjusted, family: 'Merged'},
+			{
+				format: 'ttf',
+				merge: {bytes: await referenceBytes(), metrics, preferIcons: true},
+			},
+		);
+		const record = await readSifm(merged, 'ttf');
+		assert.equal(record.variant, style);
 		const result = await readOutput(merged, 'ttf');
 		assert.equal(result.hhea.lineGap, 100);
 		assert.equal(result['OS/2'].sTypoLineGap, 100);

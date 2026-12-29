@@ -16,7 +16,7 @@ const english = {
 	aware:
 		'The Kitty prototype measures each glyph against the terminal grid. Try Fit to see how much room a wide logo needs at its natural proportions.',
 	provided:
-		'Over SSH, an app may have no access to the local font. Code suggests a cell count that the app can bundle and request with OSC 66. The single-row demo caps icons at seven cells.',
+		'An app running over SSH may have no access to the local font. It can read the icon codes and cell width from the font’s SIFM record at build time, then request the right number of cells with OSC 66. The single-row demo caps icons at seven cells.',
 	tryFit: 'Preview Fit',
 	tryCode: 'Preview Code · 7 cells',
 	awareDemo: 'Ratatui demo',
@@ -49,6 +49,12 @@ const english = {
 	customHelp:
 		'Enter a hexadecimal start within one area. The last code follows from the icon count. Select a font to check for conflicts.',
 	releases: 'What happens on upgrade?',
+	metadataTitle: 'Look up icons by slug',
+	metadataHelp:
+		'Each download includes Simple Icons Font Metadata (SIFM), a JSON record in the OpenType meta table. Its icons map gives the Unicode code point for each slug in this file, even with a custom range.',
+	metadataMerge:
+		'When you keep a conflicting character from the reference font, its icon is omitted from the map.',
+	omitted: 'Omitted from this export',
 	releaseHelp:
 		'Each code is the start plus the icon’s position in the catalog. Adding or removing icons can shift later codes, even with a custom start. We plan to revise the range and assign stable codes so the same character keeps its icon. Until then, keep your font and icon catalog on the same version.',
 	learn: 'Unicode private-use FAQ',
@@ -81,7 +87,7 @@ const english = {
 	fitNote: 'Terminals may round or clip icons with fractional widths.',
 	terminalHelp: 'How to use Code in a terminal',
 	terminalNote:
-		'Read each advance from the font’s hmtx table. For single-row OSC 66, cap widths at 7 cells. Count each icon’s cells in your layout and request the same width with w.',
+		'Find the slug in SIFM.icons and look up its glyph in cmap. Divide the advance from hmtx by the cellWidth in SIFM. For single-row OSC 66, cap icons at 7 cells and use the same count for layout and w.',
 	protocol: 'OSC 66 documentation',
 	halfGrid: '½ em grid',
 	cells: 'cells',
@@ -178,7 +184,7 @@ const chinese: typeof english = {
 	aware:
 		'Kitty 原型根据实际字形和终端网格计算所需格数。用 Fit 保留宽标志的自然比例，就能观察它需要多少空间。',
 	provided:
-		'通过 SSH 运行的程序可能读不到本机字体。程序可以预先从 Code 字体中读取建议格数，用它来排版，再通过 OSC 66 请求终端预留相同的格数。单行演示的上限是七格。',
+		'通过 SSH 运行的程序可能读不到本机字体。应用可以在构建时从字体的 SIFM 记录中读取图标码位和单格宽度，算出排版所需的格数，再通过 OSC 66 请求相同的格数。单行演示的上限是七格。',
 	tryFit: '预览 Fit',
 	tryCode: '预览 Code · 上限 7 格',
 	awareDemo: 'Ratatui 演示',
@@ -211,6 +217,12 @@ const chinese: typeof english = {
 	customHelp:
 		'在任一私用区内输入十六进制起点，终点会按图标数量自动计算。选择参考字体后可检查冲突。',
 	releases: '升级后为什么会变？',
+	metadataTitle: '按 slug 查询图标',
+	metadataHelp:
+		'每个下载的字体都在 OpenType 的 meta 表中包含一条 JSON 记录，名为 Simple Icons Font Metadata（SIFM）。即使自定义了码位范围，也能用图标的 slug 在 icons 中查到它在这份字体里的 Unicode 码位。',
+	metadataMerge:
+		'合并字体时，如果冲突码位保留了参考字体的字符，对应图标就不会出现在映射中。',
+	omitted: '本次导出不包含此图标',
 	releaseHelp:
 		'目前的码位等于起点加上图标在目录中的序号。增删图标可能让后续序号发生变化，自定义起点也会受影响。我们计划调整 Unicode 范围并为图标分配稳定码位，让同一字符在升级后仍显示原来的图标。在此之前，请搭配使用同一版本的字体和图标目录。',
 	learn: 'Unicode 私用区常见问题',
@@ -239,7 +251,7 @@ const chinese: typeof english = {
 	fitNote: '字宽不是整格时，终端可能会将宽度取整或裁切图标。',
 	terminalHelp: '如何在终端使用 Code',
 	terminalNote:
-		'从字体的 hmtx 表读取每个图标的字宽。使用单行 OSC 66 时，将上限设为 7 格。应用排版时按每个图标的实际格数计算位置，再用 w 请求相同的格数。',
+		'用 slug 在 SIFM.icons 中查码位，再通过 cmap 找到字形。将 hmtx 中的字宽除以 SIFM 中的 cellWidth，就得到图标的格数。单行 OSC 66 最多支持 7 格，排版和发送 w 参数时要使用相同的格数。',
 	protocol: 'OSC 66 协议文档',
 	halfGrid: '半 em 网格',
 	cells: '格',

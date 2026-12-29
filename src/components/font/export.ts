@@ -1,5 +1,5 @@
 import type {TTF} from 'fonteditor-core';
-import type {Metrics} from './engine.js';
+import type {Build, Metrics} from './engine.js';
 
 export type FontFormat = 'ttf' | 'otf' | 'woff' | 'woff2';
 export type Merge = {
@@ -11,6 +11,96 @@ export type ExportOptions = {
 	format: FontFormat;
 	merge?: Merge;
 };
+
+const sifmTag = 0x53_49_46_4d; // SIFM
+
+// Keep other OpenType metadata (including binary records) intact on merge.
+function metadataTable(payload: Uint8Array, source?: Uint8Array) {
+	const records = [{tag: sifmTag, data: payload}];
+	if (source) {
+		const view = new DataView(source.buffer, source.byteOffset, source.length);
+		const count = view.getUint32(12);
+		if (view.getUint32(0) !== 1 || 16 + 12 * count > source.length)
+			throw new Error('Invalid metadata table');
+		for (let i = 0; i < count; i++) {
+			const entry = 16 + 12 * i;
+			const tag = view.getUint32(entry);
+			if (tag === sifmTag) continue;
+			const start = view.getUint32(entry + 4);
+			const end = start + view.getUint32(entry + 8);
+			if (start < 16 + 12 * count || end > source.length)
+				throw new Error('Invalid metadata record');
+			records.push({tag, data: source.subarray(start, end)});
+		}
+	}
+
+	let offset = 16 + 12 * records.length;
+	const size = records.reduce((sum, {data}) => sum + data.length, offset);
+	const result = new Uint8Array(size);
+	const view = new DataView(result.buffer);
+	view.setUint32(0, 1);
+	view.setUint32(12, records.length);
+	let entry = 16;
+	for (const {tag, data} of records.toSorted((a, b) => a.tag - b.tag)) {
+		view.setUint32(entry, tag);
+		view.setUint32(entry + 4, offset);
+		view.setUint32(entry + 8, data.length);
+		result.set(data, offset);
+		offset += data.length;
+		entry += 12;
+	}
+
+	return result;
+}
+
+function cellWidth(build: Build, unitsPerEm: number) {
+	const {metrics} = build.settings;
+	return Math.max(
+		1,
+		Math.round((metrics.cell * unitsPerEm) / metrics.unitsPerEm),
+	);
+}
+
+function addMetadata(
+	tables: ReturnType<typeof tablesOf>,
+	build: Build,
+	skipped = new Set<number>(),
+	source?: Uint8Array,
+) {
+	const head = tables.get('head')!;
+	const unitsPerEm = new DataView(
+		head.buffer,
+		head.byteOffset,
+		head.length,
+	).getUint16(18);
+	const {style, maxCells} = build.settings;
+	const codes = new Map<string, string>();
+	let first = Infinity;
+	let last = -Infinity;
+	const format = (cp: number) => 'U+' + cp.toString(16).toUpperCase();
+	for (const {index, slug} of build.icons) {
+		const cp = build.start + index;
+		if (skipped.has(cp)) continue;
+		codes.set(slug, format(cp));
+		first = Math.min(first, cp);
+		last = Math.max(last, cp);
+	}
+
+	const record = {
+		schemaVersion: 1,
+		version: build.version,
+		variant: style,
+		unitsPerEm,
+		cellWidth: cellWidth(build, unitsPerEm),
+		maxCells: style === 'code' && Number.isFinite(maxCells) ? maxCells : null,
+		iconCount: codes.size,
+		unicodeStart: codes.size > 0 ? format(first) : null,
+		unicodeEnd: codes.size > 0 ? format(last) : null,
+		icons: Object.fromEntries(codes),
+	};
+	const payload = new TextEncoder().encode(JSON.stringify(record));
+	tables.set('meta', metadataTable(payload, source));
+}
 
 // The source glyph IDs stay in place. Keep the original layout tables verbatim
 // since the outline writers don't serialize e.g. contextual substitutions.
@@ -122,18 +212,37 @@ function resize(glyph: TTF.Glyph, ratio: number) {
 	}
 }
 
-function appendIcons(base: TTF.TTFObject, icons: TTF.TTFObject, merge: Merge) {
+function appendIcons(
+	base: TTF.TTFObject,
+	icons: TTF.TTFObject,
+	merge: Merge,
+	build: Build,
+) {
 	const ratio = base.head['unitsPerEm']! / icons.head['unitsPerEm']!;
+	const step = cellWidth(build, base.head['unitsPerEm']!);
+	const skipped = new Set<number>();
 	for (const glyph of icons.glyf.slice(1)) {
 		const code = glyph.unicode[0]!;
 		const id = base.cmap[code];
 		if (id) {
-			if (!merge.preferIcons) continue;
+			if (!merge.preferIcons) {
+				skipped.add(code);
+				continue;
+			}
+
 			const original = base.glyf[id]!;
 			original.unicode = original.unicode.filter((value) => value !== code);
 		}
 
+		const advance = glyph.advanceWidth;
 		resize(glyph, ratio);
+		// Round one cell before scaling the span so Code still divides exactly.
+		if (ratio !== 1 && build.settings.style === 'code') {
+			glyph.advanceWidth = (advance / build.settings.metrics.cell) * step;
+			if (glyph.advanceWidth > 32_767)
+				throw new RangeError('Glyph exceeds font bounds');
+		}
+
 		base.glyf.push(glyph);
 	}
 
@@ -145,6 +254,7 @@ function appendIcons(base: TTF.TTFObject, icons: TTF.TTFObject, merge: Merge) {
 			(g) => !g.advanceWidth || g.advanceWidth === merge.metrics.cell,
 		),
 	);
+	return skipped;
 }
 
 function updateMetrics(
@@ -250,8 +360,9 @@ function preserveMaxima(original: Uint8Array, output: Uint8Array) {
 
 // Icon fonts cover a single private-use area. The writer uses a BMP-only
 // OS/2 range even when it emits a full Unicode (Windows UCS-4) cmap.
-function prepareIcons(bytes: ArrayBuffer) {
+function prepareIcons(bytes: ArrayBuffer, build: Build) {
 	const tables = tablesOf(bytes);
+	addMetadata(tables, build);
 	const cmap = tables.get('cmap')!;
 	const view = new DataView(cmap.buffer, cmap.byteOffset, cmap.length);
 	for (let i = 0; i < view.getUint16(2); i++) {
@@ -261,13 +372,13 @@ function prepareIcons(bytes: ArrayBuffer) {
 		os[46] = 0x02; // Non-BMP, bit 57.
 		os[50] = 0x04; // Supplementary private use, bit 90.
 		os.fill(255, 64, 68);
-		return pack(tables);
+		break;
 	}
 
-	return bytes;
+	return pack(tables);
 }
 
-async function mergeFont(bytes: ArrayBuffer, merge: Merge, family: string) {
+async function mergeFont(bytes: ArrayBuffer, merge: Merge, build: Build) {
 	if (!supportsMerge(merge.bytes)) throw new Error('Unsupported font');
 	const core = await import('fonteditor-core');
 	const editor = core.default.default ?? core.default;
@@ -279,12 +390,13 @@ async function mergeFont(bytes: ArrayBuffer, merge: Merge, family: string) {
 	const codes = Object.keys(base.cmap);
 	if (codes.length === 0) throw new Error('Missing character map');
 	const icons = new editor.TTFReader().read(bytes);
-	appendIcons(base, icons, merge);
+	const skipped = appendIcons(base, icons, merge, build);
 	const tables = tablesOf(
 		new editor.TTFWriter({hinting: isHinting}).write(base),
 	);
 	if (isHinting) preserveMaxima(original.get('maxp')!, tables.get('maxp')!);
-	tables.set('name', renamed(original.get('name')!, family));
+	tables.set('name', renamed(original.get('name')!, build.family));
+	addMetadata(tables, build, skipped, original.get('meta'));
 	for (const tag of [
 		'GSUB',
 		'GPOS',
@@ -349,19 +461,19 @@ async function toCff(bytes: ArrayBuffer, family: string) {
 
 export async function exportFont(
 	icons: ArrayBuffer,
-	family: string,
+	build: Build,
 	{format, merge}: ExportOptions,
 ) {
 	const bytes = merge
-		? await mergeFont(icons, merge, family)
-		: prepareIcons(icons);
+		? await mergeFont(icons, merge, build)
+		: prepareIcons(icons, build);
 	switch (format) {
 		case 'ttf': {
 			return bytes;
 		}
 
 		case 'otf': {
-			return toCff(bytes, family);
+			return toCff(bytes, build.family);
 		}
 
 		case 'woff': {
