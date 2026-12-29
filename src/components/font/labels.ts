@@ -22,7 +22,17 @@ const english = {
 	awareDemo: 'Ratatui demo',
 	providedDemo: 'OSC 66 demo',
 	terminalSupport:
-		'Installing a font alone won’t change cursor movement. The app and terminal need to agree on the width.',
+		'To check whether your terminal can reserve extra cells, open “Terminal support” next to “In context”.',
+	terminalCheck: 'Test OSC 66 support',
+	terminalCompatibility: 'Terminal support',
+	terminalWidths:
+		'The browser uses the widths in the font. Many terminals still reserve just one or two cells per icon. Compare the same Go logo fitted into two cells and five at the same font size.',
+	terminalProtocol:
+		'Apps can request more cells with OSC 66. kitty and Contour support this protocol. foot supports width requests only. In tests, Rex (server 1.0.1), iTerm2 3.7.11beta2 and Ghostty 1.4.0 ignored the entire sequence, including the icon.',
+	terminalTest:
+		'Try this in Bash or Zsh to reserve five cells for X. No icon font is needed.',
+	terminalResult:
+		'If B lines up under 7, the width request worked. If the second line reads AB, the sequence was ignored. Use a text label as a fallback.',
 	versionNotice: 'Updates may change which icon a code displays.',
 	download: 'Download',
 	range: 'Unicode range',
@@ -68,10 +78,10 @@ const english = {
 		'Enter a positive whole number or clear the field for no limit.',
 	codeNote:
 		'Code uses whole cells. Each cell defaults to half an em. Adjust the cell width in Font metrics to match your terminal.',
-	fitNote: 'Width follows the icon’s proportions and size.',
+	fitNote: 'Terminals may round or clip icons with fractional widths.',
 	terminalHelp: 'How to use Code in a terminal',
 	terminalNote:
-		'Read the advance from the font’s hmtx table. For single-row OSC 66, limit icons to 7 cells and request that width with w. Installing the font alone does not move the cursor by that width.',
+		'Read each advance from the font’s hmtx table. For single-row OSC 66, cap widths at 7 cells. Count each icon’s cells in your layout and request the same width with w.',
 	protocol: 'OSC 66 documentation',
 	halfGrid: '½ em grid',
 	cells: 'cells',
@@ -151,7 +161,7 @@ const english = {
 		'System Monospace metrics are estimates. Open a font file for exact metrics.',
 	restore: 'Use system default',
 	loading: 'Reading font…',
-	doubleNote: 'In terminals, set ambiguous characters to double width.',
+	doubleNote: 'Some terminals let you set ambiguous characters to two cells.',
 	widthNote: 'Terminals may still treat each icon as one column.',
 };
 const chinese: typeof english = {
@@ -174,7 +184,17 @@ const chinese: typeof english = {
 	awareDemo: 'Ratatui 演示',
 	providedDemo: 'OSC 66 演示',
 	terminalSupport:
-		'仅安装字体不会改变光标移动的距离。应用和终端需要对图标占用的格数达成一致。',
+		'打开「混排效果」旁的「终端兼容性」，可以测试你的终端能否为图标预留更多格子。',
+	terminalCheck: '测试 OSC 66 支持情况',
+	terminalCompatibility: '终端兼容性',
+	terminalWidths:
+		'浏览器按字体记录的字宽排版，许多终端却只给一个图标留一到两格。下面用相同的字号，对比 Go 标志分别放进两格和五格时的效果。',
+	terminalProtocol:
+		'应用可以通过 OSC 66 指定图标占几格。kitty 和 Contour 支持该协议，foot 仅支持指定宽度。测试时，Rex（服务端 1.0.1）、iTerm2 3.7.11beta2 和 Ghostty 1.4.0 都忽略了整段控制序列，连其中的图标也没有显示。',
+	terminalTest:
+		'在 Bash 或 Zsh 中运行下面的命令，尝试为 X 预留五格。无需安装图标字体。',
+	terminalResult:
+		'如果 B 在数字 7 正下方，说明指定的宽度生效了。如果第二行只显示 AB，说明控制序列被忽略了，建议改用文字标签。',
 	versionNotice: '版本更新后，同一码位可能显示不同图标。',
 	download: '下载',
 	range: 'Unicode 范围',
@@ -216,10 +236,10 @@ const chinese: typeof english = {
 	invalidCells: '请输入正整数，留空表示不限。',
 	codeNote:
 		'Code 按整格定宽，每格默认为半个 em。可在字体参数中修改单格宽度以匹配终端。',
-	fitNote: '字宽随图标的比例和大小变化。',
+	fitNote: '字宽不是整格时，终端可能会将宽度取整或裁切图标。',
 	terminalHelp: '如何在终端使用 Code',
 	terminalNote:
-		'从字体的 hmtx 表读取字宽。使用单行 OSC 66 时，将上限设为 7 格，再用 w 请求图标所需的格数。仅安装字体不会改变终端光标的移动距离。',
+		'从字体的 hmtx 表读取每个图标的字宽。使用单行 OSC 66 时，将上限设为 7 格。应用排版时按每个图标的实际格数计算位置，再用 w 请求相同的格数。',
 	protocol: 'OSC 66 协议文档',
 	halfGrid: '半 em 网格',
 	cells: '格',
@@ -293,7 +313,7 @@ const chinese: typeof english = {
 	measurement: '系统默认等宽字体的参数为估算值。选择字体文件可读取精确参数。',
 	restore: '恢复系统默认',
 	loading: '正在读取字体…',
-	doubleNote: '请将终端中的模糊宽度字符（Ambiguous）设为双格。',
+	doubleNote: '部分终端可将宽度不确定的字符（Ambiguous）设为双格。',
 	widthNote: '终端仍可能将每个图标按一列处理。',
 };
 export function useLabels() {

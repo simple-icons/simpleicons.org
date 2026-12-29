@@ -333,8 +333,7 @@
 .fg-panel {
 	position: relative;
 }
-.fg-panel .fg-reset,
-.fg-panel .fg-sizes {
+.fg-panel .fg-reset {
 	position: absolute;
 	top: calc(var(--fg-pad) + 11px);
 	transform: translateY(-50%);
@@ -400,9 +399,44 @@
 .fg-footer .ui-copy-button:hover {
 	color: var(--fg-accent);
 }
-.fg-sizes {
+.fg-context-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+}
+.fg-context-bar h2 button {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	cursor: pointer;
+}
+.fg-context-bar h2 button::before {
+	border-inline-start: 0.52em solid currentColor;
+	border-block: 0.32em solid transparent;
+	content: '';
+}
+.fg-context-bar h2 button[aria-expanded='true']::before {
+	transform: rotate(90deg);
+}
+.fg-terminal-info {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	cursor: pointer;
+	min-height: 26px;
+	color: var(--fg-muted);
+	font-size: 13px;
+}
+.fg-terminal-info:is(:hover, :focus-visible) {
+	color: var(--ui-fg);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.fg-sizes:not([hidden]) {
 	display: flex;
 	gap: 2px;
+	margin-inline-start: auto;
 }
 .fg-sizes button {
 	border-radius: 5px;
@@ -428,6 +462,20 @@
 }
 .fg-code .fg-comment {
 	color: var(--fg-muted);
+}
+.fg-terminal h3 {
+	font-weight: 600;
+}
+.fg-terminal .ui-copy-text {
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 8px;
+	border-radius: 6px;
+	background: var(--fg-stage);
+	padding: 8px 12px;
+	width: 100%;
+	font-size: 13px;
+	overflow-wrap: anywhere;
 }
 .fg-footer {
 	row-gap: 2px;

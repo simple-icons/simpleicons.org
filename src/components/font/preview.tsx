@@ -1,9 +1,10 @@
 import {useEffect, useState} from 'react';
-import {IconChevronDown, IconSearch} from '@tabler/icons-react';
+import {IconChevronDown, IconInfoCircle, IconSearch} from '@tabler/icons-react';
 import {useMediaQuery} from '@uidotdev/usehooks';
 import {CopyText} from '#components/ui/copy-text.js';
 import {Dialog} from '#components/ui/dialog.js';
 import {type Icon} from '#types';
+import {PromptExample} from './about.js';
 import {runFontTask} from './client.js';
 import {
 	type Build,
@@ -174,6 +175,59 @@ function usePreview(build: Build, selected: Icon) {
 	return {family: face?.family, failed};
 }
 
+const widthTest = String.raw`printf '1234567\nA\033]66;w=5;X\007B\n'`;
+
+function TerminalSupport({icons}: {readonly icons: Icon[]}) {
+	const t = useLabels();
+	const [isOpen, setIsOpen] = useState(false);
+	const go = isOpen && icons.find(({slug}) => slug === 'go');
+	return (
+		<>
+			<button
+				aria-haspopup="dialog"
+				className="fg-terminal-info"
+				type="button"
+				onClick={() => {
+					setIsOpen(true);
+				}}
+			>
+				<IconInfoCircle aria-hidden size={15} />
+				{t.terminalCompatibility}
+			</button>
+			<Dialog
+				isCloseVisible
+				closeLabel={t.close}
+				footer={null}
+				isOpen={isOpen}
+				title={t.terminalCompatibility}
+				onOpenChange={setIsOpen}
+			>
+				<div className="fg-about fg-terminal" dir="ltr">
+					<h2 aria-hidden>{t.terminalCompatibility}</h2>
+					<p>{t.terminalWidths}</p>
+					{go ? <PromptExample icon={go} /> : null}
+					<p>{t.terminalProtocol}</p>
+					<section>
+						<h3>{t.terminalCheck}</h3>
+						<p>{t.terminalTest}</p>
+						<CopyText text={widthTest}>
+							<code>{widthTest}</code>
+						</CopyText>
+						<p>{t.terminalResult}</p>
+					</section>
+					<a
+						href="https://sw.kovidgoyal.net/kitty/text-sizing-protocol/#detecting-if-the-terminal-supports-this-protocol"
+						rel="noreferrer"
+						target="_blank"
+					>
+						{t.protocol}
+					</a>
+				</div>
+			</Dialog>
+		</>
+	);
+}
+
 function WidthReadout({
 	advance,
 	settings,
@@ -210,6 +264,8 @@ export default function Preview({
 }) {
 	const t = useLabels();
 	const isCompact = useMediaQuery('(max-width: 740px), (max-height: 680px)');
+	const [contextOverride, setContextOverride] = useState<boolean>();
+	const isContextOpen = contextOverride ?? !isCompact;
 	const [guides, setGuides] = useState(true);
 	const [grid, setGrid] = useState(true);
 	const [size, setSize] = useState(18);
@@ -396,25 +452,41 @@ export default function Preview({
 				)}
 			</div>
 			{failed ? <p role="alert">{t.fontError}</p> : null}
-			<details className="fg-context fg-panel" open={!isCompact}>
-				<summary>{t.example}</summary>
-				<div className="fg-sizes">
-					{[14, 18, 24, 32].map((value) => (
+			<section className="fg-context">
+				<div className="fg-context-bar">
+					<h2>
 						<button
-							key={value}
-							aria-pressed={size === value}
+							aria-controls="fg-context-example"
+							aria-expanded={isContextOpen}
 							type="button"
 							onClick={() => {
-								setSize(value);
+								setContextOverride(!isContextOpen);
 							}}
 						>
-							{value}px
+							{t.example}
 						</button>
-					))}
+					</h2>
+					<TerminalSupport icons={icons} />
+					<div className="fg-sizes" hidden={!isContextOpen}>
+						{[14, 18, 24, 32].map((value) => (
+							<button
+								key={value}
+								aria-pressed={size === value}
+								type="button"
+								onClick={() => {
+									setSize(value);
+								}}
+							>
+								{value}px
+							</button>
+						))}
+					</div>
 				</div>
 				<div
 					className="fg-code"
 					dir="ltr"
+					hidden={!isContextOpen}
+					id="fg-context-example"
 					style={{fontFamily: reference, fontSize: size}}
 				>
 					{family && glyph && Number.isFinite(build.start) ? (
@@ -431,7 +503,7 @@ export default function Preview({
 						</>
 					) : null}
 				</div>
-			</details>
+			</section>
 		</div>
 	);
 }

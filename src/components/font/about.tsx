@@ -10,7 +10,7 @@ import {
 } from './engine.js';
 import {useLabels} from './labels.js';
 
-function PromptExample({icon}: {readonly icon: Glyph}) {
+export function PromptExample({icon}: {readonly icon: Glyph}) {
 	const t = useLabels();
 	return (
 		<div
