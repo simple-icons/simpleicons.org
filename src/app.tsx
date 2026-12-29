@@ -19,6 +19,7 @@ const OpenGraphLayout = lazy(
 );
 const PreviewLayout = lazy(async () => import('./layouts/preview-layout.js'));
 const MagnetsLayout = lazy(async () => import('./layouts/magnets-layout.js'));
+const FontLayout = lazy(async () => import('./layouts/font-layout.js'));
 const CdnLayout = lazy(async () => import('./layouts/cdn-layout.js'));
 const FloatButtons = lazy(
 	async () => import('#components/common/floatbuttons.js'),
@@ -26,6 +27,7 @@ const FloatButtons = lazy(
 
 function App() {
 	const isMagnetPage = Boolean(useMatch('/3d'));
+	const isFontPage = Boolean(useMatch('/font'));
 	const {pathname} = useLocation();
 	const {colorScheme} = useColorScheme();
 	const [brightnessMode] = useBrightnessMode();
@@ -93,9 +95,10 @@ function App() {
 					<Route element={<OpenGraphLayout />} path="og" />
 					<Route element={<PreviewLayout />} path="preview" />
 					<Route element={<MagnetsLayout />} path="3d" />
+					<Route element={<FontLayout />} path="font" />
 					<Route element={<CdnLayout />} path="cdn" />
 				</Routes>
-				{isMobileSize || isMagnetPage ? null : <FloatButtons />}
+				{isMobileSize || isMagnetPage || isFontPage ? null : <FloatButtons />}
 			</MessageProvider>
 		</UiProvider>
 	);

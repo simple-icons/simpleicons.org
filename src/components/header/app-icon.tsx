@@ -1,8 +1,9 @@
-// The four app marks share the lower part of the Simple Icons logo.
+// The app marks share the lower part of the Simple Icons logo.
 const base =
 	'M7.5 2.031A6 6 0 0 0 12 12a6 6 0 0 1 5.196 9h1.678A7.5 7.5 0 0 0 12 10.5a4.5 4.5 0 0 1-3.375-7.477ZM7.5 15v1.5H9v6H4.5V24h15v-1.5H15v-6h1.5V15Zm3 1.5h3v6h-3ZM4.5 18a7.5 7.5 0 0 0 .7 3h1.5a6 6 0 0 1-.7-3Z';
 
 const paths = {
+	font: base + 'M10.5 0H21v3h-1.5V1.5h-3v6H18V9h-4.5V7.5H15v-6h-3V3h-1.5Z',
 	previewer:
 		base +
 		'M9.5 4.5Q15.5-4 21.5 4.5Q15.5 13 9.5 4.5ZM11.3 4.5Q15.5 10.1 19.7 4.5Q15.5-1.1 11.3 4.5ZM14 4.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',

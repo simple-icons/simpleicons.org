@@ -29,6 +29,15 @@ export const pages = [
 			'Simple Icons 3D cover showing a blue Octocat print beside a round silver magnet.',
 	},
 	{
+		path: '/font',
+		title: 'Simple Icons Font | Icon Font Generator and Merger',
+		description:
+			'Generate a custom Simple Icons font or merge icons into your existing font. Adjust alignment, size, and Unicode ranges. Export TTF, OTF, WOFF, or WOFF2.',
+		image: '/social/font.jpg',
+		imageAlt:
+			'Icon Font Generator shows a blue GitHub icon aligned with the letters H, x, and g on a shared baseline.',
+	},
+	{
 		path: '/cdn',
 		title: 'Simple Icons CDN | SVG Embed Code Generator',
 		description:

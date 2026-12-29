@@ -65,6 +65,12 @@ export default function Apps() {
 					link: pageLink('/preview'),
 				},
 				{
+					key: PageLayout.Font,
+					icon: <AppIcon name="font" />,
+					label: <span>Simple Icons Font</span>,
+					link: pageLink('/font'),
+				},
+				{
 					key: PageLayout.Magnets,
 					icon: <AppIcon name="magnets" />,
 					label: <span>Simple Icons 3D</span>,

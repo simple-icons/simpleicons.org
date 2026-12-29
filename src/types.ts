@@ -9,6 +9,7 @@ export enum PageLayout {
 	Magnets = '3d',
 	OpenGraph = 'og',
 	Cdn = 'cdn',
+	Font = 'font',
 }
 
 export enum CardSize {
