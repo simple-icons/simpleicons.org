@@ -284,6 +284,7 @@ const translation: Internationalization = {
 		size: 'Tamaño del icono',
 		start: 'Inicio (hexadecimal)',
 		status: 'Todas las funciones en esta página son experimentales.',
+		storyCredit: 'Historia contada por {}',
 		style: 'Variante de fuente',
 		suggest: 'Uso propuesto',
 		system: 'Fuentes del sistema',

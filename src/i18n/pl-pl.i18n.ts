@@ -281,6 +281,7 @@ const translation: Internationalization = {
 		size: 'Rozmiar ikon',
 		start: 'Start (szesnastkowy)',
 		status: 'Wszystkie funkcje na tej stronie są eksperymentalne.',
+		storyCredit: 'Historię opowiada {}',
 		style: 'Wariant fontu',
 		suggest: 'Zasugerowany start',
 		system: 'Czcionki systemowe',

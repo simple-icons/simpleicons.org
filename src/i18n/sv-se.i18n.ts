@@ -284,6 +284,7 @@ const translation: Internationalization = {
 		size: 'Ikonstorlek',
 		start: 'Börja (hexadecimal)',
 		status: 'Alla funktioner på denna sida är experimentella.',
+		storyCredit: 'Berättat av {}',
 		style: 'Typsnittsvariant',
 		suggest: 'Använd föreslagen start',
 		system: 'Systemfonter',

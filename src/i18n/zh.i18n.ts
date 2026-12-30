@@ -257,6 +257,7 @@ const translation: Internationalization = {
 		size: '图标大小',
 		start: '起点（十六进制）',
 		status: '本页所有功能均处于实验阶段。',
+		storyCredit: '由 {} 讲述',
 		style: '字体变体',
 		suggest: '使用推荐起点',
 		system: '系统字体',

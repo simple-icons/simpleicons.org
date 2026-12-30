@@ -283,6 +283,7 @@ const translation: Internationalization = {
 		size: 'Kuvakkeen koko',
 		start: 'Alku (heksadesimaali)',
 		status: 'Kaikki toiminnot tällä sivulla ovat kokeellisia.',
+		storyCredit: 'Tarinan kertoo {}',
 		style: 'Fonttiversio',
 		suggest: 'Käyttö ehdotettu aloitus',
 		system: 'Järjestelmän kirjasimet',

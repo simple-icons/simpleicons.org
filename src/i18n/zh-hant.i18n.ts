@@ -259,6 +259,7 @@ const translation: Internationalization = {
 		size: '圖示大小',
 		start: '起點（十六進位）',
 		status: '本頁所有功能均處於實驗階段。',
+		storyCredit: '由 {} 講述',
 		style: '字型變體',
 		suggest: '使用推薦起點',
 		system: '系統字型',

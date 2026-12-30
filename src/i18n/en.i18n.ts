@@ -273,6 +273,7 @@ const translation = {
 		size: 'Icon size',
 		start: 'Start (hex)',
 		status: 'All features on this page are experimental.',
+		storyCredit: 'Story by {}',
 		style: 'Font variant',
 		suggest: 'Use suggested start',
 		system: 'System fonts',

@@ -262,6 +262,7 @@ const translation: Internationalization = {
 		size: 'حجم الأيقونة',
 		start: 'البداية (ست عشري)',
 		status: 'جميع وظائف هذه الصفحة تجريبية.',
+		storyCredit: 'يروي القصة {}',
 		style: 'نمط الخط',
 		suggest: 'استخدام البداية المقترحة',
 		system: 'خطوط النظام',

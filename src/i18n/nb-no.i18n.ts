@@ -280,6 +280,7 @@ const translation: Internationalization = {
 		size: 'Ikonstørrelse',
 		start: 'Start (heksadecimal)',
 		status: 'Alle funksjonene på denne siden er eksperimentelle.',
+		storyCredit: 'Fortalt av {}',
 		style: 'Skriftvariant',
 		suggest: 'Bruk foreslått start',
 		system: 'Systemfonter',

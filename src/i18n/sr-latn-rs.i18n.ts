@@ -276,6 +276,7 @@ const translation: Internationalization = {
 		size: 'Veličina ikone',
 		start: 'Početak (heks.)',
 		status: 'Sve funkcije na ovoj stranici su eksperimentalne.',
+		storyCredit: 'Priču je ispričao {}',
 		style: 'Varijanta fonta',
 		suggest: 'Koristi predloženi početak',
 		system: 'Sistemski fontovi',

@@ -158,19 +158,13 @@ function Background({icons, onPreview}: AboutProps) {
 		},
 	] as const;
 	return (
-		<div className="fg-about">
+		<div className="fg-about fg-story">
 			<h2 aria-hidden>{t.aboutTitle}</h2>
-			<a
-				className="fg-author"
-				href="https://github.com/LitoMore"
-				rel="noreferrer"
-				target="_blank"
-			>
-				@LitoMore
-			</a>
-			<p>{t.origin}</p>
-			{go ? <PromptExample icon={go} /> : null}
-			<p>{t.purpose}</p>
+			<div className="fg-intro">
+				<p>{t.origin}</p>
+				{go ? <PromptExample icon={go} /> : null}
+				<p>{t.purpose}</p>
+			</div>
 			{projects.map((project) => (
 				<section key={project.repo}>
 					<h3>
@@ -238,7 +232,7 @@ function Background({icons, onPreview}: AboutProps) {
 }
 
 export default function About({icons, onPreview}: AboutProps) {
-	const {i18n} = useI18n();
+	const {i18n, gettext} = useI18n();
 	const t = i18n.font;
 	const [isOpen, setIsOpen] = useState(false);
 	return (
@@ -256,7 +250,21 @@ export default function About({icons, onPreview}: AboutProps) {
 			<Dialog
 				isCloseVisible
 				closeLabel={i18n.global.close}
-				footer={null}
+				footer={
+					<p className="fg-author">
+						{gettext(t.storyCredit, [
+							() => (
+								<a
+									href="https://github.com/LitoMore"
+									rel="author noreferrer"
+									target="_blank"
+								>
+									<bdi>LitoMore</bdi>
+								</a>
+							),
+						])}
+					</p>
+				}
 				isOpen={isOpen}
 				title={t.aboutTitle}
 				onOpenChange={setIsOpen}

@@ -278,6 +278,7 @@ const translation: Internationalization = {
 		size: '아이콘 크기',
 		start: '시작(16진수)',
 		status: '이 페이지의 모든 기능은 실험 단계입니다.',
+		storyCredit: '{}의 개발 이야기',
 		style: '글꼴 유형',
 		suggest: '추천 시작점 사용',
 		system: '시스템 글꼴',

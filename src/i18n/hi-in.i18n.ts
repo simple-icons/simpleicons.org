@@ -284,6 +284,7 @@ const translation: Internationalization = {
 		size: 'आइकन का आकार',
 		start: 'प्रारंभ (हेक्साडेसिमल)',
 		status: 'इस पृष्ठ पर सभी कार्य प्रयोगात्मक हैं।',
+		storyCredit: '{} की ज़ुबानी',
 		style: 'फ़ॉन्ट प्रकार',
 		suggest: 'सुझाए गए स्टार्ट का उपयोग करें',
 		system: 'सिस्टम फोंट',

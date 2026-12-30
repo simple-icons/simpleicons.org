@@ -287,6 +287,7 @@ const translation: Internationalization = {
 		size: 'Dimensione icona',
 		start: 'Inizio (esadecimale)',
 		status: 'Tutte le funzioni di questa pagina sono sperimentali.',
+		storyCredit: 'Storia raccontata da {}',
 		style: 'Variante del font',
 		suggest: "Utilizzare l'inizio suggerito",
 		system: 'Fonti di sistema',

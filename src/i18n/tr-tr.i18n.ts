@@ -278,6 +278,7 @@ const translation: Internationalization = {
 		size: 'Simge boyutu',
 		start: 'Başlangıç (onaltılık)',
 		status: 'Bu sayfadaki tüm özellikler deneyseldir.',
+		storyCredit: 'Anlatan {}',
 		style: 'Yazı tipi çeşidi',
 		suggest: 'Önerilen başlangıcı kullan',
 		system: 'Sistem yazı tipleri',

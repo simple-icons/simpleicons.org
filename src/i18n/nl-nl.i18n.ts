@@ -287,6 +287,7 @@ const translation: Internationalization = {
 		size: 'Pictogramgrootte',
 		start: 'Begin (hexadecimaal)',
 		status: 'Alle functies op deze pagina zijn experimenteel.',
+		storyCredit: 'Verteld door {}',
 		style: 'Lettertypevariant',
 		suggest: 'Voorgestelde start gebruiken',
 		system: 'Systeemlettertypen',

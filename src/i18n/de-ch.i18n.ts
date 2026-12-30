@@ -288,6 +288,7 @@ const translation: Internationalization = {
 		size: 'Icon Grösse',
 		start: 'Start (hexadezimal)',
 		status: 'Alle Funktionen auf dieser Seite sind experimentell.',
+		storyCredit: 'Erzählt von {}',
 		style: 'Schriftvariante',
 		suggest: 'Vorgeschlagene Verwendung',
 		system: 'Systemschriften',

@@ -287,6 +287,7 @@ const translation: Internationalization = {
 		size: 'Dimensiunea pictogramă',
 		start: 'Start (hexazecimal)',
 		status: 'Toate funcţiile de pe această pagină sunt experimentale.',
+		storyCredit: 'Poveste relatată de {}',
 		style: 'Variantă de font',
 		suggest: 'Folosește startul sugerat',
 		system: 'Fonturi de sistem',

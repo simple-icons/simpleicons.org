@@ -279,6 +279,7 @@ const translation: Internationalization = {
 		size: 'アイコンサイズ',
 		start: '開始(16進数)',
 		status: 'このページの全ての機能は実験的です。',
+		storyCredit: '{} が語る開発の経緯',
 		style: 'フォントの種類',
 		suggest: '提案された開始の使用',
 		system: 'システムフォント',
