@@ -150,7 +150,7 @@ const translation: Internationalization = {
 		ascent: 'Overlengde',
 		auto: 'Automatisk bredde',
 		aware:
-			'Kitty prototypen måler hver glyf på terminalnettet. Prøv Fit for å se hvor mye plass en bred logo trenger på sine naturlige proporsjoner.',
+			'Jeg endret kitty slik at den målte tegnformene i Simple Icons Fit. Utvikleren av kitty pekte på et problem. Via SSH ser ikke skallet den lokale skrifttypen min. Hvis skallet teller én celle og kitty bruker fem, hvor skal skallet tegne versjonsnummeret på nytt?',
 		awareDemo: 'Ratatui demo',
 		baseline: 'Grunnlinje',
 		bmp: 'Det grunnleggende flerspråklige flyet inneholder 6400 private kodepunkter. Bruk det for programmer som bare støtter fire heksadesimale siffer.',
@@ -218,6 +218,10 @@ const translation: Internationalization = {
 		line: 'Senter for linjen',
 		lineGap: 'Linjeavstand',
 		loading: 'Lese skriften...',
+		lookupExample: 'Simple Icons Code med standardområdet for Unicode',
+		lookupTitle: 'Hva om det var nok med en slug?',
+		lookupVision:
+			'De eksperimentelle SIFM-metadataene i hver eksporterte skrift kobler allerede hver slug til et Unicode-kodepunkt. Jeg ønsker at en app skal kunne spørre terminalen om «go» og få kodepunktet og anbefalt bredde fra den installerte skrifttypen. Da slipper brukeren å skrive et eget skallskript for å lese filen.',
 		maxCells: 'Maks celler per ikon',
 		measurement:
 			'Systemmonokrom metrikk er estimater. Åpne en fontfil for eksakte metrikk.',
@@ -242,7 +246,7 @@ const translation: Internationalization = {
 		one: 'Enkelt bredde (1 celle)',
 		oneCell: '1 celle',
 		origin:
-			'Go-logoen så veldig liten ut ved siden av versjonsnummeret i terminalen. Det var lettere å lese med fem kolonner i stedet for to. Hvordan kan terminalen bestemme posisjonen til neste tegn?',
+			'Jeg ville at Go-logoen i ledeteksten skulle være like lett å lese som versjonsnummeret ved siden av. I to celler var den knøttliten. Fem passet perfekt.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Bruk gjeldende startverdi av Simple Icons Font for kompatibilitet med samme versjon.',
@@ -255,10 +259,10 @@ const translation: Internationalization = {
 			'Det samme Go-tegnet i en skallprompt, ved hjelp av to og fem kolonner.',
 		protocol: 'OSC 66 dokumentasjon',
 		provided:
-			'Et program som kjører over SSH har kanskje ikke tilgang til lokale skrifter. Under samlingen kan den lese ikonkoder og cellebredde fra SIFM. Det kan så be om de nødvendige cellene via OSC 66. Eksemplet på én rad bruker i det meste syv celler per ikon.',
+			'Han foreslo at skrifttypen kunne anbefale en bredde. Når appen bygges, kan den lese bredden fra Simple Icons Code, sette av fem celler til Go og be om dem med OSC 66. Det fungerer i uendret kitty. Få terminaler støtter dette, og grensen på én linje er sju celler.',
 		providedDemo: 'OSC 66 demo',
 		purpose:
-			'Bruk denne generatoren til å justere ikoner med teksten din, eksportere en reserveskrift eller slå sammen begge skriftene. Terminalutviklere kan også bygge testskrifter for to eksperimenter av LitoMore.',
+			'Jeg laget dette verktøyet for at flere terminaler skal kunne gi hvert ikon all plassen det trenger. Når du kopierer ikonet, er det fortsatt ett tegn.',
 		range: 'Unicode rekkevidde',
 		reference: 'Referanseskrift',
 		regularHelp:
@@ -272,6 +276,7 @@ const translation: Internationalization = {
 		sample: 'Prøveikon',
 		search: 'Søk installerte skrifttyper',
 		seven: '7 celler',
+		shareFeedback: 'Del resultater eller ideer',
 		size: 'Ikonstørrelse',
 		start: 'Start (heksadecimal)',
 		status: 'Alle funksjonene på denne siden er eksperimentelle.',
@@ -290,7 +295,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Hvis B vises rett under 7, er bredden riktig. Hvis den andre linjen viser AB, ignorerer terminalen sekvensen. I dette tilfellet bruker du en tekstetikett.',
 		terminalSupport:
-			'Åpne terminalkompatibilitetstesten ved siden av eksemplet for å kontrollere om terminalen kan reservere ekstra celler.',
+			'Test bredden og fortell hvilken terminal og versjon du bruker, og hvilken kolonne B havner i. Utvikler du en terminal eller et skall? Hvordan ville du gjort oppslaget via SSH?',
 		terminalTest:
 			'Kjør denne kommandoen i Bash eller Zsh for å reservere fem celler til X. Du trenger ikke en ikonskrift.',
 		terminalWidths:

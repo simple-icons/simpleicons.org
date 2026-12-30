@@ -156,7 +156,7 @@ const translation: Internationalization = {
 		ascent: 'Ascendentă',
 		auto: 'Lăţime automată',
 		aware:
-			'Prototipul Kitty măsoară fiecare glifă de pe reţeaua terminală. Încercați Fit pentru a vedea cât de mult spațiu are nevoie un logo larg la proporțiile sale naturale.',
+			'Am modificat kitty pentru a măsura fiecare glif din Simple Icons Fit. Autorul kitty mi-a semnalat o problemă. Prin SSH, shell-ul nu vede fontul meu local. Dacă numără o celulă și kitty folosește cinci, unde va redesena versiunea?',
 		awareDemo: 'Ratatui demo',
 		baseline: 'Linia de bază',
 		bmp: 'Planul multilingv de bază conține 6400 puncte de cod private. Utilizați-l pentru aplicații care suportă doar patru cifre hexazecimale.',
@@ -225,6 +225,10 @@ const translation: Internationalization = {
 		line: 'Centrul liniei',
 		lineGap: 'Spațiere între rânduri',
 		loading: 'Citind fontul...',
+		lookupExample: 'Simple Icons Code cu intervalul Unicode implicit',
+		lookupTitle: 'Dacă ar fi suficient un slug?',
+		lookupVision:
+			'Metadatele experimentale SIFM din fiecare font exportat asociază deja identificatorii cu puncte de cod Unicode. Mi-aș dori ca aplicația să poată cere „go” terminalului și să primească punctul de cod și lățimea recomandată din fontul instalat. Astfel nimeni nu ar mai scrie un script shell pentru a citi fontul.',
 		maxCells: 'Celule Max per pictogramă',
 		measurement:
 			'Calculele monospaţiale ale sistemului sunt estimări. Deschideți un fișier de fonturi pentru măsurători exacte.',
@@ -249,7 +253,7 @@ const translation: Internationalization = {
 		one: 'Lăţime unică (1 celulă)',
 		oneCell: '1 celulă',
 		origin:
-			'Sigla Go părea foarte mică lângă numărul versiunii din terminal. Era mai uşor de citit cu cinci coloane în loc de două. Cum poate terminalul să determine poziţia următorului personaj?',
+			'Voiam ca sigla Go din linia de comandă să fie la fel de lizibilă ca versiunea de lângă ea. În două celule era minusculă. Cinci erau ideale.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Utilizați valoarea curentă de pornire a Simple Icons Font pentru compatibilitate cu aceeași versiune.',
@@ -262,10 +266,10 @@ const translation: Internationalization = {
 			'Același caracter Go într-o coajă prompt, folosind două și cinci coloane.',
 		protocol: 'Documentație OSC 66',
 		provided:
-			'Este posibil ca o aplicație care rulează peste SSH să nu aibă acces la fonturi locale. În timpul compilării se pot citi coduri de pictogramă și lățimea celulei de la SIFM. Apoi poate solicita celulele necesare prin intermediul OSC 66. Exemplul unui singur rând folosește cel mult șapte celule pe pictogramă.',
+			'El a propus ca fontul să recomande o lățime. La compilare, aplicația o poate citi din Simple Icons Code, poate rezerva cinci celule pentru Go și le poate cere prin OSC 66. Funcționează în kitty fără modificări. Puține terminale acceptă acest protocol, iar limita pe un rând este de șapte celule.',
 		providedDemo: 'OSC 66 demo',
 		purpose:
-			'Utilizați acest generator pentru a alinia pictogramele cu textul dvs., exportați un font de rezervă sau uniți ambele fonturi. Dezvoltatorii terminali pot construi, de asemenea, fonturi de testare pentru două experimente de LitoMore.',
+			'Am creat acest instrument pentru ca terminalele să poată oferi fiecărei pictograme tot spațiul necesar, iar la copiere să rămână un singur caracter.',
 		range: 'Gama Unicode',
 		reference: 'Font de referință',
 		regularHelp:
@@ -279,6 +283,7 @@ const translation: Internationalization = {
 		sample: 'Pictograma eșantionului',
 		search: 'Caută fonturi instalate',
 		seven: '7 celule',
+		shareFeedback: 'Trimite rezultate sau idei',
 		size: 'Dimensiunea pictogramă',
 		start: 'Start (hexazecimal)',
 		status: 'Toate funcţiile de pe această pagină sunt experimentale.',
@@ -297,7 +302,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Dacă B apare direct sub 7, lățimea este corectă. Dacă a doua linie afișează AB, terminalul a ignorat secvența. În acest caz, utilizați o etichetă de text.',
 		terminalSupport:
-			'Deschideți testul de compatibilitate terminală lângă exemplul pentru a verifica dacă terminalul poate rezerva celule suplimentare.',
+			'Testează lățimea și spune-ne ce terminal și versiune folosești și în ce coloană apare B. Dacă dezvolți un terminal sau un shell, cum ai implementa căutarea prin SSH?',
 		terminalTest:
 			'Rulați această comandă în Bash sau Zsh pentru a rezerva cinci celule pentru X. Nu aveți nevoie de un font pictogramă.',
 		terminalWidths:

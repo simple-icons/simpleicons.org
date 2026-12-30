@@ -156,7 +156,7 @@ const translation: Internationalization = {
 		ascent: 'Stokhoogte',
 		auto: 'Automatische breedte',
 		aware:
-			'Het Kitty prototype meet elke glyph op het terminalraster. Probeer Fit om te zien hoeveel ruimte een breed logo nodig heeft in zijn natuurlijke verhoudingen.',
+			'Ik paste kitty aan om de symbolen van Simple Icons Fit te meten. De maker van kitty wees me op een probleem. Via SSH ziet de shell mijn lokale lettertype niet. Als de shell één cel telt en kitty er vijf gebruikt, waar tekent de shell het versienummer dan opnieuw?',
 		awareDemo: 'Ratatui demo',
 		baseline: 'Basislijn',
 		bmp: 'Het meertalige basisvlak bevat 6400 privécodepunten. Gebruik het voor toepassingen die slechts vier hexadecimale cijfers ondersteunen.',
@@ -225,6 +225,10 @@ const translation: Internationalization = {
 		line: 'Midden van de lijn',
 		lineGap: 'Regelafstand',
 		loading: 'Lettertype wordt gelezen...',
+		lookupExample: 'Simple Icons Code met het standaard Unicode-bereik',
+		lookupTitle: 'Wat als de slug genoeg was?',
+		lookupVision:
+			'De experimentele SIFM-metadata van elk geëxporteerd lettertype koppelen slugs al aan Unicode-codepunten. Ik zou graag zien dat een app de terminal om ‘go’ kan vragen en het codepunt en de aanbevolen breedte uit het geïnstalleerde lettertype terugkrijgt. Dan hoeft niemand zelf een shellscript te schrijven om het lettertype uit te lezen.',
 		maxCells: 'Max. cellen per pictogram',
 		measurement:
 			'Systeem Monospace metrics zijn schattingen. Open een lettertypebestand voor exacte metrics.',
@@ -249,7 +253,7 @@ const translation: Internationalization = {
 		one: 'Enkele breedte (1 cel)',
 		oneCell: '1 cel',
 		origin:
-			'Het Go logo zag er erg klein uit naast het versienummer in de terminal. Het was makkelijker om te lezen met vijf kolommen in plaats van twee. Hoe kan de terminal de positie van het volgende teken bepalen?',
+			'Ik wilde dat het Go-logo in mijn shellprompt net zo goed leesbaar was als het versienummer ernaast. In twee cellen was het piepklein. Vijf was precies goed.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Gebruik de huidige startwaarde van Simple Icons Font voor compatibiliteit met dezelfde versie.',
@@ -262,10 +266,10 @@ const translation: Internationalization = {
 			'Dezelfde Go karakter in een shell prompt, met behulp van twee en vijf kolommen.',
 		protocol: 'OSC 66 documentatie',
 		provided:
-			'Een toepassing die meer dan SSH draait heeft mogelijk geen toegang tot lokale lettertypen. Tijdens de compilatie kan het pictogramcodes en celbreedte van SIFM lezen. Het kan dan de vereiste cellen aanvragen via OSC 66. Het voorbeeld van één rij gebruikt maximaal zeven cellen per pictogram.',
+			'Hij stelde voor om het lettertype een breedte te laten aanbevelen. Een app kan die bij het bouwen uit Simple Icons Code lezen, vijf cellen voor Go inplannen en die met OSC 66 aanvragen. Dat werkt in de gewone versie van kitty. Nog maar weinig terminals ondersteunen dit en op één regel geldt een limiet van zeven cellen.',
 		providedDemo: 'OSC 66 demo',
 		purpose:
-			'Gebruik deze generator om pictogrammen uit te stemmen met uw tekst, een fallback-lettertype te exporteren of beide lettertypen samen te voegen. Terminalontwikkelaars kunnen ook testlettertypen bouwen voor twee experimenten van LitoMore.',
+			'Met dit hulpmiddel wil ik terminals elk pictogram de ruimte laten geven die het nodig heeft. Bij het kopiëren blijft het één teken.',
 		range: 'Unicode-bereik',
 		reference: 'Referentielettertype',
 		regularHelp:
@@ -279,6 +283,7 @@ const translation: Internationalization = {
 		sample: 'Monsterpictogram',
 		search: 'Zoeken naar geïnstalleerde lettertypen',
 		seven: '7 cellen',
+		shareFeedback: 'Resultaten of ideeën delen',
 		size: 'Pictogramgrootte',
 		start: 'Begin (hexadecimaal)',
 		status: 'Alle functies op deze pagina zijn experimenteel.',
@@ -297,7 +302,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Als B direct onder 7 verschijnt, is de breedte juist. Als de tweede regel AB toont, negeerde de terminal de volgorde. Gebruik in dit geval een tekstlabel.',
 		terminalSupport:
-			'Open de terminalcompatibiliteitstest naast het voorbeeld om te controleren of de terminal extra cellen kan reserveren.',
+			'Test de breedte en deel je terminal, versie en de kolom waarin B staat. Ontwikkel je een terminal of shell? Hoe zou je dit via SSH opvragen?',
 		terminalTest:
 			'Voer dit commando uit in Bash of Zsh om vijf cellen voor X te reserveren. U heeft geen pictogramlettertype nodig.',
 		terminalWidths:

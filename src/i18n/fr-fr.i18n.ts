@@ -155,7 +155,7 @@ const translation: Internationalization = {
 		ascent: 'Ascendante',
 		auto: 'Largeur automatique',
 		aware:
-			"Le prototype Kitty mesure chaque glyphe sur le réseau terminal. Essayez Fit pour voir combien d'espace un large logo a besoin à ses proportions naturelles.",
+			'J’ai modifié kitty pour mesurer les glyphes de Simple Icons Fit. L’auteur de kitty a soulevé un problème. En SSH, le shell distant ne voit pas ma police locale. Où va-t-il réafficher la version s’il compte une cellule et que kitty en utilise cinq ?',
 		awareDemo: 'Démo Ratatui',
 		baseline: 'Ligne de base',
 		bmp: 'Le plan multilingue de base contient des points de code privé 6400. Utilisez-le pour des applications qui ne prennent en charge que quatre chiffres hexadécimaux.',
@@ -224,6 +224,10 @@ const translation: Internationalization = {
 		line: 'Centre de la ligne',
 		lineGap: 'Interligne',
 		loading: 'Lire la police...',
+		lookupExample: 'Simple Icons Code avec la plage Unicode par défaut',
+		lookupTitle: 'Et si le slug suffisait ?',
+		lookupVision:
+			'Les métadonnées expérimentales SIFM de chaque police exportée associent les slugs aux points de code Unicode. J’aimerais que l’application puisse demander « go » au terminal et obtenir le point de code et la largeur conseillée à partir de la police installée. Plus besoin d’écrire un script shell pour la lire.',
 		maxCells: 'Cellules max par icône',
 		measurement:
 			'Les mesures du monoespace système sont des estimations. Ouvrir un fichier de polices pour des mesures exactes.',
@@ -248,7 +252,7 @@ const translation: Internationalization = {
 		one: 'Largeur unique (1 cellule)',
 		oneCell: '1 cellule',
 		origin:
-			'Le logo Go était très petit à côté du numéro de version du terminal. Il était plus facile de lire avec cinq colonnes au lieu de deux. Comment le terminal peut-il déterminer la position du personnage suivant ?',
+			'Je voulais que le logo Go soit aussi lisible que le numéro de version dans mon invite de commande. Sur deux cellules, il était minuscule. Sur cinq, il était parfait.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Utilisez la valeur de départ actuelle de Simple Icons Font pour la compatibilité avec la même version.',
@@ -261,10 +265,10 @@ const translation: Internationalization = {
 			'Le même caractère Go dans un shell invite, en utilisant deux et cinq colonnes.',
 		protocol: 'Documentation OSC 66',
 		provided:
-			"Une application qui dépasse SSH peut ne pas avoir accès aux polices locales. Pendant la compilation, il peut lire les codes d'icônes et la largeur des cellules de SIFM. Il peut ensuite demander les cellules requises via OSC 66. L'exemple d'une seule ligne utilise au plus sept cellules par icône.",
+			'Il a proposé que la police recommande une largeur. Dès la compilation, l’application peut la lire dans Simple Icons Code, prévoir cinq cellules pour Go et les demander via OSC 66. Cela fonctionne dans kitty sans modification. Peu de terminaux gèrent OSC 66 et la limite est de sept cellules sur une ligne.',
 		providedDemo: 'Démo OSC 66',
 		purpose:
-			'Utilisez ce générateur pour aligner les icônes avec votre texte, exporter une police de repli ou fusionner les deux polices. Les développeurs de terminaux peuvent également construire des polices de test pour deux expériences par LitoMore.',
+			'J’ai créé cet outil pour que les terminaux puissent donner à chaque icône toute la place nécessaire. Une fois copiée, elle reste un seul caractère.',
 		range: 'Gamme Unicode',
 		reference: 'Police de référence',
 		regularHelp:
@@ -278,6 +282,7 @@ const translation: Internationalization = {
 		sample: "Icône de l'échantillon",
 		search: 'Recherche des polices installées',
 		seven: '7 cellules',
+		shareFeedback: 'Partager vos résultats ou vos idées',
 		size: "Taille de l'icône",
 		start: 'Début (hexadécimal)',
 		status: 'Toutes les fonctions de cette page sont expérimentales.',
@@ -296,7 +301,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Si B apparaît directement en dessous de 7, la largeur est correcte. Si la deuxième ligne affiche AB, le terminal a ignoré la séquence. Dans ce cas, utilisez une étiquette texte.',
 		terminalSupport:
-			"Ouvrez le test de compatibilité du terminal à côté de l'exemple pour vérifier si le terminal peut réserver des cellules supplémentaires.",
+			'Testez la largeur et indiquez votre terminal, sa version et la colonne du B. Vous développez un terminal ou un shell ? Comment feriez-vous cette recherche via SSH ?',
 		terminalTest:
 			"Exécutez cette commande dans Bash ou Zsh pour réserver cinq cellules pour X. Vous n'avez pas besoin d'une police d'icône.",
 		terminalWidths:

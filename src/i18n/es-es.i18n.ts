@@ -154,7 +154,7 @@ const translation: Internationalization = {
 		ascent: 'Ascendente',
 		auto: 'Ancho automático',
 		aware:
-			'El prototipo Kitty mide cada glifo en la rejilla terminal. Pruebe Fit para ver cuánto espacio necesita un logotipo amplio en sus proporciones naturales.',
+			'Modifiqué kitty para medir cada glifo de Simple Icons Fit. El autor de kitty señaló un problema. Por SSH, el intérprete remoto no ve mi fuente local. Si cuenta una celda y kitty usa cinco, ¿dónde volverá a dibujar la versión?',
 		awareDemo: 'Ratatui demo',
 		baseline: 'Línea base',
 		bmp: 'El plano multilingüe básico contiene puntos de código privado 6400. Úsalo para aplicaciones que solo soportan cuatro dígitos hexadecimales.',
@@ -222,6 +222,10 @@ const translation: Internationalization = {
 		line: 'Centro de la línea',
 		lineGap: 'Interlineado',
 		loading: 'Leyendo la fuente...',
+		lookupExample: 'Simple Icons Code con el rango Unicode predeterminado',
+		lookupTitle: '¿Y si bastara con el slug?',
+		lookupVision:
+			'Los metadatos experimentales SIFM de cada fuente exportada ya asocian cada slug a un punto de código Unicode. Me gustaría que al consultar «go» el terminal devolviera a la aplicación el punto de código y el ancho recomendado de la fuente instalada. Así nadie tendría que escribir un script para leerla.',
 		maxCells: 'Células máximas por icono',
 		measurement:
 			'Las métricas monoespaciales del sistema son estimaciones. Abra un archivo de fuente para métricas exactas.',
@@ -246,7 +250,7 @@ const translation: Internationalization = {
 		one: 'Ancho único (1 celda)',
 		oneCell: '1 celda',
 		origin:
-			'El logo Go parecía muy pequeño junto al número de versión en el terminal. Era más fácil leer con cinco columnas en lugar de dos. ¿Cómo puede el terminal determinar la posición del próximo personaje?',
+			'Quería que el logotipo de Go se leyera tan bien como la versión a su lado en la línea de comandos. En dos celdas era diminuto. En cinco se veía bien.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Utilice el valor de inicio actual de Simple Icons Font para compatibilidad con la misma versión.',
@@ -259,10 +263,10 @@ const translation: Internationalization = {
 			'El mismo personaje Go en un impulso de shell, utilizando dos y cinco columnas.',
 		protocol: 'OSC 66 documentación',
 		provided:
-			'Una aplicación que se ejecuta sobre SSH puede no tener acceso a fuentes locales. Durante la compilación puede leer códigos de iconos y ancho celular desde SIFM. A continuación, puede solicitar las celdas requeridas a través de OSC 66. El ejemplo de una fila utiliza en la mayoría de siete celdas por icono.',
+			'Sugirió que la fuente recomendara un ancho. Al compilarse, la aplicación puede leerlo de Simple Icons Code, reservar cinco celdas para Go y pedirlas mediante OSC 66. Funciona en kitty sin modificar. Pocos terminales admiten OSC 66 y en una sola línea el máximo es de siete celdas.',
 		providedDemo: 'OSC 66 demo',
 		purpose:
-			'Utilice este generador para alinear los iconos con su texto, exportar una fuente o combinar ambas fuentes. Los desarrolladores de terminales también pueden construir fuentes de prueba para dos experimentos por LitoMore.',
+			'Creé esta herramienta para que los terminales puedan dar a cada icono el espacio que necesite y al copiarlo siga siendo un solo carácter.',
 		range: 'Gama Unicode',
 		reference: 'Fuente de referencia',
 		regularHelp:
@@ -276,6 +280,7 @@ const translation: Internationalization = {
 		sample: 'Icono de muestra',
 		search: 'Buscar fuentes instaladas',
 		seven: '7 celdas',
+		shareFeedback: 'Compartir resultados o ideas',
 		size: 'Tamaño del icono',
 		start: 'Inicio (hexadecimal)',
 		status: 'Todas las funciones en esta página son experimentales.',
@@ -294,7 +299,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Si B aparece directamente debajo de 7, el ancho es correcto. Si la segunda línea muestra AB, el terminal ignoró la secuencia. En este caso utilice una etiqueta de texto.',
 		terminalSupport:
-			'Abra la prueba de compatibilidad terminal junto al ejemplo para comprobar si el terminal puede reservar celdas adicionales.',
+			'Prueba el ancho y dinos qué terminal y versión usas y en qué columna aparece la B. Si desarrollas un terminal o un intérprete de comandos, ¿cómo harías la consulta por SSH?',
 		terminalTest:
 			'Ejecute este comando en Bash o Zsh para reservar cinco celdas para X. No necesitas una fuente de iconos.',
 		terminalWidths:

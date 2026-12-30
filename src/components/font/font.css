@@ -115,12 +115,18 @@
 .fg-about :is(a, button):is(:hover, :focus-visible) {
 	text-decoration: underline;
 }
+.fg-about .fg-author {
+	color: var(--fg-muted);
+	font-size: 13px;
+}
 .fg-about h3 a {
 	color: inherit;
+}
+.fg-about h3 {
 	font-weight: 600;
 	font-size: 16px;
 }
-.fg-about section > div {
+.fg-actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px 18px;
@@ -153,6 +159,46 @@
 	vertical-align: middle;
 	background: color-mix(in srgb, var(--fg-accent) 10%, transparent);
 	color: var(--fg-accent);
+}
+.fg-lookup figcaption {
+	color: var(--fg-muted);
+	font-size: 12px;
+}
+.fg-lookup select {
+	cursor: pointer;
+	border: 1px solid var(--ui-border);
+	border-radius: 5px;
+	background-color: var(--ui-bg);
+	padding: 2px 6px;
+	font-family: monospace;
+}
+.fg-lookup .fg-widths {
+	display: grid;
+	grid-template-columns: minmax(min-content, max-content) 1fr;
+	row-gap: 0;
+}
+.fg-widths > div {
+	display: grid;
+	grid-template-columns: subgrid;
+	grid-column: 1 / -1;
+	align-items: center;
+}
+.fg-lookup code {
+	font-size: 15px;
+}
+.fg-about summary {
+	cursor: pointer;
+	margin-top: 8px;
+	color: var(--fg-accent);
+	font-size: 13px;
+}
+@media (max-width: 460px) {
+	.fg-lookup .fg-widths {
+		grid-template-columns: 1fr;
+	}
+	.fg-widths > div {
+		row-gap: 0;
+	}
 }
 .fg-export {
 	display: grid;
@@ -463,10 +509,7 @@
 .fg-code .fg-comment {
 	color: var(--fg-muted);
 }
-.fg-terminal h3 {
-	font-weight: 600;
-}
-.fg-terminal .ui-copy-text {
+.fg-about .ui-copy-text {
 	justify-content: space-between;
 	align-items: center;
 	margin-top: 8px;

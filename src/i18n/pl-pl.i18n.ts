@@ -150,7 +150,7 @@ const translation: Internationalization = {
 		ascent: 'Wydłużenie górne',
 		auto: 'Automatyczna szerokość',
 		aware:
-			'Prototyp Kitty mierzy każdy glif na terminalu. Spróbuj Fit, aby zobaczyć, jak dużo miejsca szerokie logo potrzebuje w jego naturalnych proporcjach.',
+			'Pierwsza modyfikacja kitty mierzyła glify Simple Icons Fit. Autor kitty zwrócił mi uwagę na problem. Przez SSH powłoka nie widzi mojej lokalnej czcionki. Jeśli liczy jedną komórkę, a kitty zajmuje pięć, gdzie powłoka ponownie narysuje numer wersji?',
 		awareDemo: 'Demo Ratatui',
 		baseline: 'Linia bazowa',
 		bmp: 'Podstawowy wielojęzyczny samolot zawiera 6400 prywatnych punktów kodowych. Użyj go do aplikacji, które obsługują tylko cztery cyfry szesnastkowe.',
@@ -219,6 +219,10 @@ const translation: Internationalization = {
 		line: 'Środek linii',
 		lineGap: 'Interlinia',
 		loading: 'Czytanie czcionek',
+		lookupExample: 'Simple Icons Code z domyślnym zakresem Unicode',
+		lookupTitle: 'A gdyby wystarczył sam slug?',
+		lookupVision:
+			'Eksperymentalne metadane SIFM w każdym wyeksportowanym pliku łączą identyfikatory ikon z punktami kodowymi Unicode. Marzy mi się, żeby aplikacja mogła zapytać terminal o „go” i dostać punkt kodowy oraz zalecaną szerokość z zainstalowanej czcionki. Nikt nie musiałby pisać skryptu powłoki do odczytu czcionki.',
 		maxCells: 'Maksymalna liczba komórek na ikonę',
 		measurement:
 			'Metrics systemu Monospace to szacunki. Otwórz plik czcionek dla dokładnych pomiarów.',
@@ -243,7 +247,7 @@ const translation: Internationalization = {
 		one: 'Pojedyncza szerokość (1 komórka)',
 		oneCell: '1 komórka',
 		origin:
-			'Logo Go wyglądało na bardzo małe obok numeru wersji w terminalu. Łatwiej było przeczytać pięć kolumn zamiast dwóch. Jak terminal może określić pozycję następnego znaku?',
+			'Zależało mi, żeby logo Go w wierszu poleceń było równie czytelne jak numer wersji obok. W dwóch komórkach było maleńkie. Pięć wystarczyło.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Dla zgodności z tą samą wersją użyj bieżącej wartości wyjściowej Simple Icons Font.',
@@ -256,10 +260,10 @@ const translation: Internationalization = {
 			'Ten sam znak Go w wierszu powłoki, używając dwóch i pięciu kolumn.',
 		protocol: 'Dokumentacja OSC 66',
 		provided:
-			'Aplikacja, która działa ponad SSH może nie mieć dostępu do lokalnych czcionek. Podczas kompilacji można odczytać kody ikon i szerokość komórki z SIFM. Następnie może zażądać wymaganych komórek za pośrednictwem OSC 66. Przykład pojedynczego wiersza wykorzystuje maksymalnie siedem komórek na ikonę.',
+			'Zaproponował, by to czcionka sugerowała szerokość. Podczas kompilacji aplikacja może ją odczytać z Simple Icons Code, przewidzieć pięć komórek na Go i zażądać ich przez OSC 66. Działa to w oryginalnym kitty. Niewiele terminali obsługuje ten protokół, a w jednym wierszu limit wynosi siedem komórek.',
 		providedDemo: 'Demo OSC 66',
 		purpose:
-			'Użyj tego generatora, aby wyrównać ikony z tekstem, eksportować font zapasowy lub połączyć obie czcionki. Deweloperzy terminali mogą również budować czcionki testowe dla dwóch eksperymentów LitoMore.',
+			'To narzędzie ma pomóc terminalom przydzielać ikonom tyle miejsca, ile potrzebują. Po skopiowaniu ikona wciąż ma być jednym znakiem.',
 		range: 'Zakres Unicode',
 		reference: 'Font odniesienia',
 		regularHelp:
@@ -273,6 +277,7 @@ const translation: Internationalization = {
 		sample: 'Ikona próbki',
 		search: 'Szukaj zainstalowanych czcionek',
 		seven: '7 komórek',
+		shareFeedback: 'Podziel się wynikami lub pomysłami',
 		size: 'Rozmiar ikon',
 		start: 'Start (szesnastkowy)',
 		status: 'Wszystkie funkcje na tej stronie są eksperymentalne.',
@@ -291,7 +296,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Jeśli B pojawi się bezpośrednio poniżej 7, szerokość jest prawidłowa. Jeśli druga linia wyświetla AB, terminal zignorował sekwencję. W takim przypadku należy stosować etykietę tekstową.',
 		terminalSupport:
-			'Otwórz test kompatybilności terminala obok przykładu, aby sprawdzić, czy terminal może zarezerwować dodatkowe komórki.',
+			'Przetestuj szerokość i podaj nazwę i wersję terminala oraz kolumnę, w której pojawia się B. Tworzysz terminal lub powłokę? Jak można obsłużyć takie zapytanie przez SSH?',
 		terminalTest:
 			'Uruchom to polecenie w Bash lub Zsh, aby zarezerwować pięć komórek dla X. Nie potrzebujesz czcionki ikon.',
 		terminalWidths:

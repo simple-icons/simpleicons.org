@@ -152,7 +152,7 @@ const translation: Internationalization = {
 		ascent: '어센더',
 		auto: '자동',
 		aware:
-			'Kitty 프로토 타입은 터미널 그리드에서 각 글리프를 측정합니다. Fit를 사용해 다양한 로고가 자연비율에 얼마나 필요한지 알아보세요.',
+			'처음에는 kitty를 수정해 Simple Icons Fit의 글리프를 직접 측정했습니다. 그런데 kitty 개발자가 한 가지 문제를 짚었습니다. SSH로 연결한 원격 셸은 로컬 글꼴을 볼 수 없습니다. 셸은 한 칸으로 세고 kitty는 다섯 칸을 이동하면 버전 번호를 어디에 다시 그려야 할까요?',
 		awareDemo: 'Ratatui 데모',
 		baseline: '기준선',
 		bmp: '기본 다국어 비행기는 6400 전용 코드 포인트가 포함되어 있습니다. 4개의 hexadecimal 손가락만 지원하는 신청을 위해 그것을 사용하십시오.',
@@ -217,6 +217,10 @@ const translation: Internationalization = {
 		line: '줄 중앙',
 		lineGap: '줄 간격',
 		loading: '글꼴 읽는 중…',
+		lookupExample: '기본 유니코드 범위를 사용한 Simple Icons Code 예시',
+		lookupTitle: '슬러그만으로 충분하다면?',
+		lookupVision:
+			'내보낸 글꼴의 실험적 SIFM 메타데이터에는 슬러그별 유니코드 코드 포인트가 들어 있습니다. 앱이 터미널에 ‘go’라고 물으면 터미널이 설치된 글꼴에서 코드 포인트와 권장 너비를 찾아 알려 주면 좋겠습니다. 사용자가 직접 셸 스크립트를 작성해 글꼴을 읽을 필요도 없어집니다.',
 		maxCells: '아이콘당 최대 칸 수',
 		measurement:
 			'시스템 고정폭 글꼴의 수치는 추정값입니다. 정확한 값은 글꼴 파일을 열어 확인하세요.',
@@ -241,7 +245,7 @@ const translation: Internationalization = {
 		one: '한 칸',
 		oneCell: '1칸',
 		origin:
-			'터미널에서 버전 번호 옆의 Go 로고가 너무 작았습니다. 두 칸 대신 다섯 칸을 쓰니 더 잘 보였지만 터미널은 다음 글자의 위치를 어떻게 알 수 있을까요?',
+			'셸 프롬프트에서 Go 로고가 옆에 있는 버전 번호만큼 잘 보이길 바랐습니다. 두 칸은 너무 작았고 다섯 칸이 딱 맞았습니다.',
 		original: 'Simple Icons',
 		originalHelp:
 			'동일한 버전과 호환성을 위한 Simple Icons Font의 현재 시작값을 사용하십시오.',
@@ -253,10 +257,10 @@ const translation: Internationalization = {
 		promptExample: '터미널에서 두 칸과 다섯 칸으로 표시한 같은 Go 문자',
 		protocol: 'OSC 66 문서',
 		provided:
-			'SSH 이상 실행중인 응용 프로그램은 로컬 폰트에 액세스 할 수 없습니다. 컴파일 중에 SIFM에서 아이콘 코드와 셀 너비를 읽을 수 있습니다. 그것은 다음 OSC 66을 통해 필요한 칸를 요청할 수 있습니다. 단일 행 예제는 아이콘당 최대 7개의 셀을 사용합니다.',
+			'그는 글꼴이 너비를 제안하는 방식을 권했습니다. 앱이 빌드할 때 Simple Icons Code에서 너비를 읽고 Go에 다섯 칸을 배정한 뒤 OSC 66으로 다섯 칸을 요청하면 됩니다. kitty를 수정할 필요는 없지만 지원하는 터미널이 드물고 한 줄에서는 최대 일곱 칸까지만 지정할 수 있습니다.',
 		providedDemo: 'OSC 66 데모',
 		purpose:
-			'이 발전기를 사용하여 텍스트와 아이콘을 정렬하고, fallback 글꼴을 내보내거나 글꼴 모두 병합합니다. 터미널 개발자는 LitoMore의 두 실험에 대한 테스트 글꼴을 만들 수 있습니다.',
+			'아무리 넓은 아이콘이라도 필요한 만큼 칸을 쓰고 복사하면 한 글자가 되는 터미널을 늘리고 싶어 이 도구를 만들었습니다.',
 		range: '유니코드 범위',
 		reference: '참조 글꼴',
 		regularHelp:
@@ -270,6 +274,7 @@ const translation: Internationalization = {
 		sample: '샘플 아이콘',
 		search: '설치된 글꼴 검색',
 		seven: '7칸',
+		shareFeedback: '결과나 아이디어 공유',
 		size: '아이콘 크기',
 		start: '시작(16진수)',
 		status: '이 페이지의 모든 기능은 실험 단계입니다.',
@@ -288,7 +293,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'B가 7 이하에 직접 나타나면 너비가 정확합니다. 두 번째 라인이 AB를 표시하면 터미널은 시퀀스를 무시했습니다. 이 경우 텍스트 라벨을 사용합니다.',
 		terminalSupport:
-			'터미널이 추가 셀을 예약 할 수 있는지 확인하기 위해 예 옆에 터미널 호환성 테스트를 엽니 다.',
+			'너비를 테스트하고 터미널 이름과 버전, B가 표시된 열을 알려 주세요. 터미널이나 셸을 개발한다면 SSH를 통한 조회를 어떻게 구현하시겠어요?',
 		terminalTest:
 			'Bash 또는 Zsh에서이 명령을 실행하여 X 용 5 개의 셀을 예약하십시오. 아이콘 글꼴이 필요하지 않습니다.',
 		terminalWidths:

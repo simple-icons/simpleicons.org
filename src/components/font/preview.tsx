@@ -5,7 +5,7 @@ import {CopyText} from '#components/ui/copy-text.js';
 import {Dialog} from '#components/ui/dialog.js';
 import {useI18n} from '#hooks';
 import {type Icon} from '#types';
-import {PromptExample} from './about.js';
+import {PromptExample, TerminalTest} from './about.js';
 import {runFontTask} from './client.js';
 import {
 	type Build,
@@ -176,8 +176,6 @@ function usePreview(build: Build, selected: Icon) {
 	return {family: face?.family, failed};
 }
 
-const widthTest = String.raw`printf '1234567\nA\033]66;w=5;X\007B\n'`;
-
 function TerminalSupport({icons}: {readonly icons: Icon[]}) {
 	const {i18n} = useI18n();
 	const t = i18n.font;
@@ -211,11 +209,7 @@ function TerminalSupport({icons}: {readonly icons: Icon[]}) {
 					<p>{t.terminalProtocol}</p>
 					<section>
 						<h3>{t.terminalCheck}</h3>
-						<p>{t.terminalTest}</p>
-						<CopyText text={widthTest}>
-							<code>{widthTest}</code>
-						</CopyText>
-						<p>{t.terminalResult}</p>
+						<TerminalTest />
 					</section>
 					<a
 						href="https://sw.kovidgoyal.net/kitty/text-sizing-protocol/#detecting-if-the-terminal-supports-this-protocol"

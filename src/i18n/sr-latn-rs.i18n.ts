@@ -150,7 +150,7 @@ const translation: Internationalization = {
 		ascent: 'Gornji produžetak',
 		auto: 'Automatska širina',
 		aware:
-			'Prototip Kitty meri svaki glif prema mreži terminala. Isprobajte Fit da vidite koliko prostora zahteva širok logotip prirodnih proporcija.',
+			'Izmenio sam kitty da meri glifove iz fonta Simple Icons Fit. Autor terminala kitty ukazao mi je na problem. Preko SSH veze ljuska ne vidi moj lokalni font. Ako računa jedno polje, a kitty zauzme pet, gde će ljuska ponovo iscrtati broj verzije?',
 		awareDemo: 'Primer Ratatui',
 		baseline: 'Osnovna linija',
 		bmp: 'Osnovna višejezička ravan ima 6.400 kodova za privatnu upotrebu. Namenjena je programima ograničenim na četiri heksadecimalne cifre.',
@@ -216,6 +216,10 @@ const translation: Internationalization = {
 		line: 'Sredina reda',
 		lineGap: 'Prored',
 		loading: 'Čitanje fonta…',
+		lookupExample: 'Simple Icons Code sa podrazumevanim opsegom za Unicode',
+		lookupTitle: 'Šta ako je dovoljna samo oznaka?',
+		lookupVision:
+			'Eksperimentalni metapodaci SIFM u svakom izvezenom fontu već povezuju oznake ikonica sa kodnim tačkama Unicodea. Voleo bih da aplikacija samo zatraži „go“ od terminala i dobije kodnu tačku i preporučenu širinu iz instaliranog fonta. Tako niko ne bi morao da piše skriptu ljuske za čitanje fonta.',
 		maxCells: 'Najviše polja po ikoni',
 		measurement:
 			'Parametri sistemskog fonta fiksne širine su procenjeni. Otvorite datoteku fonta za tačne vrednosti.',
@@ -240,7 +244,7 @@ const translation: Internationalization = {
 		one: 'Jednostruka (1 polje)',
 		oneCell: '1 polje',
 		origin:
-			'Logotip Go bio je premali pored broja verzije u terminalu. U pet kolona umesto dve lakše se čita. Kako ljuska zna gde počinje sledeći znak?',
+			'Želeo sam da logotip Go u odzivniku ljuske bude čitljiv kao broj verzije pored njega. U dva polja bio je sićušan. Pet je bilo taman.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Koristi trenutnu početnu vrednost fonta Simple Icons Font radi usklađivanja sa istom verzijom.',
@@ -252,10 +256,10 @@ const translation: Internationalization = {
 		promptExample: 'Isti znak Go u dve i pet kolona u terminalu.',
 		protocol: 'Dokumentacija za OSC 66',
 		provided:
-			'Aplikacija koja radi preko SSH možda nema pristup lokalnom fontu. Pri izgradnji može pročitati kodove ikona i širinu polja iz zapisa SIFM i zatražiti potreban broj polja preko OSC 66. Primer u jednom redu koristi najviše sedam polja.',
+			'Predložio je da font preporuči širinu. Aplikacija može tokom izgradnje da je pročita iz fonta Simple Icons Code, odvoji pet polja za Go i zatraži ih preko OSC 66. To radi u terminalu kitty bez izmena. Malo terminala to podržava, a u jednom redu može se zatražiti najviše sedam polja.',
 		providedDemo: 'Primer OSC 66',
 		purpose:
-			'Poravnajte ikone sa tekstom, izvezite rezervni font ili spojite oba fonta. Autori terminala mogu da naprave probne fontove za dva eksperimenta čiji je autor LitoMore.',
+			'Napravio sam ovaj alat kako bi terminali svakoj ikonici mogli da daju onoliko prostora koliko joj treba, a da pri kopiranju ostane jedan znak.',
 		range: 'Unicode opseg',
 		reference: 'Referentni font',
 		regularHelp: 'Svaka ikona zauzima dva polja radi poravnanja u listi.',
@@ -268,6 +272,7 @@ const translation: Internationalization = {
 		sample: 'Primer ikone',
 		search: 'Pretraži instalirane fontove',
 		seven: '7 polja',
+		shareFeedback: 'Podelite rezultate ili ideje',
 		size: 'Veličina ikone',
 		start: 'Početak (heks.)',
 		status: 'Sve funkcije na ovoj stranici su eksperimentalne.',
@@ -286,7 +291,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Ako je B tačno ispod 7, zahtev je uspeo. Ako drugi red prikazuje AB, sekvenca je zanemarena. U tom slučaju koristite tekstualnu oznaku.',
 		terminalSupport:
-			'Otvorite proveru podrške terminala uz primer da proverite može li terminal da rezerviše dodatna polja.',
+			'Proverite širinu i javite nam naziv i verziju terminala i u kojoj koloni se pojavilo B. Ako razvijate terminal ili ljusku, kako biste omogućili ovaj upit preko SSH veze?',
 		terminalTest:
 			'Pokrenite naredbu u ljusci Bash ili Zsh da rezervišete pet polja za X. Font ikona nije potreban.',
 		terminalWidths:

@@ -157,7 +157,7 @@ const translation: Internationalization = {
 		ascent: 'Oberlänge',
 		auto: 'Automatische Breite',
 		aware:
-			'Der Kitty-Prototyp misst jede Glyphe auf dem Terminalgitter. Versuchen Sie Fit, um zu sehen, wie viel Platz ein breites Logo in seinen natürlichen Proportionen benötigt.',
+			'Zuerst habe ich kitty so angepasst, dass es die Glyphen von Simple Icons Fit misst. Der Entwickler von kitty wies mich auf ein Problem hin. Über SSH sieht die Shell meine lokale Schrift nicht. Wo zeichnet sie die Versionsnummer neu, wenn sie eine Zelle zählt und kitty fünf?',
 		awareDemo: 'Ratatui Demo',
 		baseline: 'Grundlinie',
 		bmp: 'Die einfache mehrsprachige Ebene enthält 6400 private Codepunkte. Verwenden Sie es für Anwendungen, die nur vier hexadezimale Ziffern unterstützen.',
@@ -226,6 +226,10 @@ const translation: Internationalization = {
 		line: 'Mittelpunkt der Linie',
 		lineGap: 'Zeilenabstand',
 		loading: 'Lesen Sie die Font...',
+		lookupExample: 'Simple Icons Code im Standardbereich für Unicode',
+		lookupTitle: 'Reicht eines Tages der Slug?',
+		lookupVision:
+			'Die experimentellen SIFM-Metadaten jeder hier erzeugten Schrift ordnen Slugs Unicode-Codepunkte zu. Ich wünsche mir, dass eine App beim Terminal «go» abfragen kann und den Codepunkt samt empfohlener Breite aus der installierten Schrift erhält. Dann braucht niemand dafür ein eigenes Shell-Skript.',
 		maxCells: 'Maximale Zellen pro Icon',
 		measurement:
 			'System Monospace Metriken sind Schätzungen. Öffnen Sie eine Schriftart für genaue Metriken.',
@@ -250,7 +254,7 @@ const translation: Internationalization = {
 		one: 'Einfache Breite (1 Zelle)',
 		oneCell: '1 Zelle',
 		origin:
-			'Das Go-Logo sah sehr klein neben der Versionsnummer im Terminal aus. Es war einfacher, mit fünf spalten statt mit zwei zu lesen. Wie kann das Terminal die Position des nächsten Charakters bestimmen?',
+			'In meinem Shell-Prompt sollte das Go-Logo so gut lesbar sein wie die Versionsnummer daneben. In zwei Zellen war es winzig. Fünf passten genau.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Verwenden Sie den aktuellen Startwert von Simple Icons Font für die Kompatibilität mit der gleichen Version.',
@@ -263,10 +267,10 @@ const translation: Internationalization = {
 			'Das gleiche Go-Zeichen in einer Shell-Eingabeaufforderung mit zwei und fünf Spalten.',
 		protocol: 'OSC 66 Dokumentation',
 		provided:
-			'Eine Anwendung, die über SSH läuft, hat möglicherweise keinen Zugriff auf lokale Schriftarten. Während der Kompilierung kann es Icon-Codes und Zellbreite von SIFM lesen. Es kann dann die erforderlichen Zellen über OSC 66 anfordern. Das Beispiel für einzelne Zeilen verwendet höchstens sieben Zellen pro Icon.',
+			'Er schlug vor, die Schrift eine Breite empfehlen zu lassen. Eine Anwendung kann sie beim Erstellen aus Simple Icons Code lesen, für Go fünf Zellen einplanen und mit OSC 66 anfordern. Das klappt mit unverändertem kitty. Bisher unterstützen nur wenige Terminals OSC 66, und in einer Zeile sind höchstens sieben Zellen möglich.',
 		providedDemo: 'OSC 66 Demo',
 		purpose:
-			'Verwenden Sie diesen Generator, um Icons mit Ihrem Text auszurichten, eine Fallback-Schriftart zu exportieren oder beide Schriftarten zusammenzuführen. Terminalentwickler können auch Testschriften für zwei Experimente von LitoMore erstellen.',
+			'Mit diesem Werkzeug möchte ich erreichen, dass Terminals jedem Symbol so viel Platz geben wie nötig. Beim Kopieren soll es ein einziges Zeichen bleiben.',
 		range: 'Unicode-Bereich',
 		reference: 'Referenzschrift',
 		regularHelp:
@@ -280,6 +284,7 @@ const translation: Internationalization = {
 		sample: 'Mustersymbol',
 		search: 'Installierte Fonts suchen',
 		seven: '7 Zellen',
+		shareFeedback: 'Ergebnisse oder Ideen teilen',
 		size: 'Icon Größe',
 		start: 'Start (hexadezimal)',
 		status: 'Alle Funktionen auf dieser Seite sind experimentell.',
@@ -298,7 +303,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Wenn B direkt unter 7 erscheint, ist die Breite korrekt. Wenn die zweite Zeile AB anzeigt, ignorierte das Terminal die Sequenz. Verwenden Sie in diesem Fall ein Textlabel.',
 		terminalSupport:
-			'Öffnen Sie den Terminal-Kompatibilitätstest neben dem Beispiel, um zu prüfen, ob das Terminal zusätzliche Zellen reservieren kann.',
+			'Teste die Breite und teile uns Terminal, Version und die Spalte von B mit. Entwickelst du ein Terminal oder eine Shell? Wie könnte die Abfrage über SSH funktionieren?',
 		terminalTest:
 			'Führen Sie diesen Befehl in Bash oder Zsh aus, um fünf Zellen für X zu reservieren. Sie benötigen keine Icon Font.',
 		terminalWidths:

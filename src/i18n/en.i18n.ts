@@ -146,7 +146,7 @@ const translation = {
 		ascent: 'Ascender',
 		auto: 'Auto cells',
 		aware:
-			'The Kitty prototype measures each glyph against the terminal grid. Try Fit to see how much room a wide logo needs at its natural proportions.',
+			'I patched kitty to measure each glyph in Simple Icons Fit. Then kitty’s maintainer pointed out a problem. Over SSH, the shell can’t see my local font. If it counts one cell and kitty uses five, where will the shell redraw the version number?',
 		awareDemo: 'Ratatui demo',
 		baseline: 'Baseline',
 		bmp: 'The Basic Multilingual Plane has 6,400 private-use codes. Use it for software limited to four hexadecimal digits.',
@@ -211,6 +211,10 @@ const translation = {
 		line: 'Line center',
 		lineGap: 'Line gap',
 		loading: 'Reading font…',
+		lookupExample: 'Simple Icons Code with the default Unicode range',
+		lookupTitle: 'Could we ask for an icon by name?',
+		lookupVision:
+			'Each download maps icon slugs to Unicode in its experimental SIFM metadata. I’d like terminals and apps to agree on a way to query it. An app could ask for “go” and the terminal would read the code point and suggested width from the installed font. No shell script needed.',
 		maxCells: 'Max cells per icon',
 		measurement:
 			'System Monospace metrics are estimates. Open a font file for exact metrics.',
@@ -235,7 +239,7 @@ const translation = {
 		one: 'Single (1 cell)',
 		oneCell: '1 cell',
 		origin:
-			'The Go logo looked tiny next to the version number in a shell prompt. Giving it five columns instead of two made it easier to read. But how would the shell know where to put the next character?',
+			'I wanted the Go logo in my shell prompt to be as easy to read as the version next to it. Two cells made it tiny. Five felt right.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Uses the current Simple Icons Font starting point. Choose it to match the same release.',
@@ -248,10 +252,10 @@ const translation = {
 			'The same Go character in a shell prompt, using two and five columns.',
 		protocol: 'OSC 66 documentation',
 		provided:
-			'An app running over SSH may have no access to the local font. It can read the icon codes and cell width from the font’s SIFM record at build time, then request the right number of cells with OSC 66. The single-row demo caps icons at seven cells.',
+			'His suggestion was to let the font recommend a width. With Simple Icons Code, an app can read that width at build time, count five cells for Go and request five with OSC 66. This works in stock kitty, but few terminals support it. On one line, OSC 66 can request at most seven cells per icon.',
 		providedDemo: 'OSC 66 demo',
 		purpose:
-			'Use this generator to align icons with your text, export a fallback font or merge both fonts. Terminal developers can also build test fonts for two experiments by LitoMore.',
+			'I built this tool to help terminals give each icon as much room as it needs, no matter how wide. Copy it and you still get one character.',
 		range: 'Unicode range',
 		reference: 'Reference font',
 		regularHelp:
@@ -265,6 +269,7 @@ const translation = {
 		sample: 'Sample icon',
 		search: 'Search installed fonts',
 		seven: '7 cells',
+		shareFeedback: 'Share results or ideas',
 		size: 'Icon size',
 		start: 'Start (hex)',
 		status: 'All features on this page are experimental.',
@@ -282,7 +287,7 @@ const translation = {
 		terminalResult:
 			'If B lines up under 7, the width request worked. If the second line reads AB, the sequence was ignored. Use a text label as a fallback.',
 		terminalSupport:
-			'To check whether your terminal can reserve extra cells, open “Terminal support” next to “In context”.',
+			'Try the width test and tell us which terminal and version you use and where B lands. If you build a terminal or shell, how would you make that lookup work over SSH?',
 		terminalTest:
 			'Try this in Bash or Zsh to reserve five cells for X. No icon font is needed.',
 		terminalWidths:

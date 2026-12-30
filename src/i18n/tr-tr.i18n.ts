@@ -151,7 +151,7 @@ const translation: Internationalization = {
 		ascent: 'Üst uzantı',
 		auto: 'Otomatik',
 		aware:
-			"Kitty prototipi terminal ızgarasında her bir roglif ölçer. Fit'yi doğal oranlarda geniş bir logonun ne kadar ihtiyacı olduğunu görmek için deneyin.",
+			'Önce kitty’yi Simple Icons Fit’teki her glifi ölçecek şekilde değiştirdim. kitty’nin geliştiricisi bir soruna dikkat çekti. SSH ile bağlandığım kabuk yerel yazı tipimi göremiyor. Kabuk bir hücre sayarken kitty beş hücre ilerlerse kabuk sürüm numarasını nereye yeniden çizecek?',
 		awareDemo: 'Ratatui demo',
 		baseline: 'Taban çizgisi',
 		bmp: 'Temel dilli uçak 6400 özel kod noktaları içerir. Sadece dört hexadecimal basamaklarını destekleyen uygulamalar için kullanın.',
@@ -217,6 +217,10 @@ const translation: Internationalization = {
 		line: 'Satır merkezi',
 		lineGap: 'Satır aralığı',
 		loading: 'Yazı tipi okunuyor…',
+		lookupExample: 'Varsayılan Unicode aralığıyla Simple Icons Code',
+		lookupTitle: 'Yalnızca slug yeterli olsa?',
+		lookupVision:
+			'Dışa aktarılan her yazı tipindeki deneysel SIFM meta verileri, simge kimliklerini Unicode kod noktalarıyla eşleştiriyor. Uygulamanın terminale “go” diye sorup yüklü yazı tipindeki kod noktasını ve önerilen genişliği alabilmesini istiyorum. Böylece kullanıcıların yazı tipini okumak için kabuk betiği yazmasına gerek kalmaz.',
 		maxCells: 'Simge başına en fazla hücre',
 		measurement: 'Sistem ölçüleri tahminidir. Kesin ölçüler için dosya açın.',
 		merged: 'Birleştirilmiş yazı tipi',
@@ -240,7 +244,7 @@ const translation: Internationalization = {
 		one: 'Tek (1 hücre)',
 		oneCell: '1 hücre',
 		origin:
-			'Terminaldeki Go logosu sürüm numarasının yanında küçük kalıyordu. İki yerine beş sütunda daha okunaklı oldu. Peki terminal sonraki karakteri nereye koyacağını nasıl anlar?',
+			'Kabuk istemindeki Go logosunun yanındaki sürüm numarası kadar rahat okunmasını istiyordum. İki hücrede çok küçüktü. Beş hücre tam oldu.',
 		original: 'Simple Icons',
 		originalHelp:
 			"Aynı sürümle uyumluluk için Simple Icons Font'in mevcut başlangıç değerini kullanın.",
@@ -253,10 +257,10 @@ const translation: Internationalization = {
 			'Terminalde aynı Go simgesinin iki ve beş sütundaki görünümü.',
 		protocol: 'OSC 66 Belgeleri',
 		provided:
-			"SSH üzerinde çalışan bir uygulama yerel fontlara erişime sahip olmayabilir. Koleksiyon sırasında, SIFM'ten ikon kodları ve hücre genişliğini okuyabilirsiniz. Daha sonra OSC 66 aracılığıyla gerekli hücreleri isteyebilir. Tek satır örneği, ikon başına en yedi hücrede kullanılır.",
+			'Genişliği yazı tipinin önermesini tavsiye etti. Uygulama derlenirken bu değeri Simple Icons Code’dan okuyabilir, Go için beş hücre ayırıp OSC 66 ile beş hücre isteyebilir. Bu, kitty’de değişiklik yapmadan çalışıyor. Henüz çok az terminal bunu destekliyor ve tek satırda sınır yedi hücre.',
 		providedDemo: 'OSC 66 demo',
 		purpose:
-			'Bu jeneratörü metininizle uyumlu hale getirmek için kullanın, bir geri dönüş fontunu ihraç edin veya her iki fontu birleştirin. Terminal geliştiricileri ayrıca LitoMore tarafından iki deney için test fontları da inşa edebilir.',
+			'Bu aracı, terminaller her simgeye gerektiği kadar yer verebilsin ve simge kopyalandığında tek karakter olarak kalsın diye yaptım.',
 		range: 'Unicode aralığı',
 		reference: 'Referans yazı tipi',
 		regularHelp:
@@ -270,6 +274,7 @@ const translation: Internationalization = {
 		sample: 'Örnek simge',
 		search: 'Yüklü yazı tiplerini ara',
 		seven: '7 hücre',
+		shareFeedback: 'Sonuç veya fikir paylaş',
 		size: 'Simge boyutu',
 		start: 'Başlangıç (onaltılık)',
 		status: 'Bu sayfadaki tüm özellikler deneyseldir.',
@@ -287,7 +292,7 @@ const translation: Internationalization = {
 		terminalResult:
 			"B doğrudan 7'nin altında görünürse, genişlik doğrudur. İkinci çizgi AB gösterirse, terminal sırayı görmezden geldi. Bu durumda bir metin etiketi kullanır.",
 		terminalSupport:
-			'Terminal uyumluluk testi, terminalin ek hücreleri rezerve edebileceğini kontrol etmek için örnek olarak açın.',
+			'Genişliği test edip terminalinizi, sürümünü ve B’nin hangi sütunda göründüğünü paylaşın. Terminal veya kabuk geliştiriyorsanız bu sorguyu SSH üzerinden nasıl yapardınız?',
 		terminalTest:
 			"Bu komutu Bash veya Zsh'de X için beş hücreyi rezerve etmek için çalıştırın. Bir ikon fontuna ihtiyacınız yoktur.",
 		terminalWidths:

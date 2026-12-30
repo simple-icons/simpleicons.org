@@ -141,7 +141,7 @@ const translation: Internationalization = {
 		ascent: '上升部',
 		auto: '自动格数',
 		aware:
-			'Kitty 原型根据实际字形和终端网格计算所需格数。用 Fit 保留宽标志的自然比例，就能观察它需要多少空间。',
+			'我先改了 kitty，让它量一量 Simple Icons Fit 里的字形，再决定留几格。kitty 的作者提醒我，SSH 另一端的 shell 看不到我本机的字体。它只算了一格，终端却走了五格。重绘这一行时，版本号该写在哪儿？',
 		awareDemo: 'Ratatui 演示',
 		baseline: '基线',
 		bmp: '基本多文种平面有 6,400 个私用码位，适合仅支持四位十六进制码位的软件。',
@@ -200,6 +200,10 @@ const translation: Internationalization = {
 		line: '行居中',
 		lineGap: '行间距',
 		loading: '正在读取字体…',
+		lookupExample: 'Simple Icons Code 示例，使用默认 Unicode 范围',
+		lookupTitle: '能不能直接用名字查图标？',
+		lookupVision:
+			'这里导出的字体已经把图标的 slug 和 Unicode 码位写进了实验性的 SIFM 元数据。还缺的是终端和应用之间的查询约定。我希望应用只要问一句「go」，终端就能从本机字体里查出码位和建议格数，谁也不用再为此写 shell 脚本。',
 		maxCells: '每个图标的最大格数',
 		measurement: '系统默认等宽字体的参数为估算值。选择字体文件可读取精确参数。',
 		merged: '合并字体',
@@ -221,7 +225,7 @@ const translation: Internationalization = {
 		one: '单格（ASCII）',
 		oneCell: '1 格',
 		origin:
-			'Shell 提示符里的 Go 标志挤在两格里，比旁边的版本号小得多。给它五格就清楚了，可 Shell 怎么知道下一个字符该从哪一列开始？',
+			'起初，我只想让 shell 提示符里的 Go 标志和旁边的版本号一样清楚。挤在两格里，它小得看不清。换成五格，就刚刚好。',
 		original: 'Simple Icons',
 		originalHelp:
 			'沿用当前 Simple Icons Font 的起点，适合与同一版本的图标编码配套使用。',
@@ -233,10 +237,10 @@ const translation: Internationalization = {
 		promptExample: '同一个 Go 字符在 Shell 提示符里分别占两格和五格。',
 		protocol: 'OSC 66 协议文档',
 		provided:
-			'通过 SSH 运行的程序可能读不到本机字体。应用可以在构建时从字体的 SIFM 记录中读取图标码位和单格宽度，算出排版所需的格数，再通过 OSC 66 请求相同的格数。单行演示的上限是七格。',
+			'他建议让字体给出推荐宽度。用 Simple Icons Code，应用可以在构建时读出 Go 需要五格，排版时算五格，再通过 OSC 66 请终端留出五格。这样就能直接在原版 kitty 里用。不过，支持这个协议的终端还很少，单行也最多只能指定七格。',
 		providedDemo: 'OSC 66 演示',
 		purpose:
-			'你可以在这里把图标和文字对齐，单独导出图标字体，或将两种字体合并。终端开发者还可以生成测试字体，验证 LitoMore 提出的两种排版方案。',
+			'我做这个工具，是想让更多终端支持任意宽度的图标。哪怕一个图标占了十几格，复制出来也还是一个字符。',
 		range: 'Unicode 范围',
 		reference: '参考字体',
 		regularHelp: '所有图标都占两格，适合在列表里把图标和文字排整齐。',
@@ -249,6 +253,7 @@ const translation: Internationalization = {
 		sample: '示例图标',
 		search: '搜索已安装的字体',
 		seven: '7 格',
+		shareFeedback: '分享测试结果或想法',
 		size: '图标大小',
 		start: '起点（十六进制）',
 		status: '本页所有功能均处于实验阶段。',
@@ -266,7 +271,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'如果 B 在数字 7 正下方，说明指定的宽度生效了。如果第二行只显示 AB，说明控制序列被忽略了，建议改用文字标签。',
 		terminalSupport:
-			'打开「混排效果」旁的「终端兼容性」，可以测试你的终端能否为图标预留更多格子。',
+			'试试下面的宽度测试，告诉我们你用的终端、版本和 B 落在第几列。如果你在开发终端或 shell，也欢迎聊聊怎样让这种查询在 SSH 下可用。',
 		terminalTest:
 			'在 Bash 或 Zsh 中运行下面的命令，尝试为 X 预留五格。无需安装图标字体。',
 		terminalWidths:

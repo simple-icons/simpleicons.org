@@ -153,7 +153,7 @@ const translation: Internationalization = {
 		ascent: 'Yläpidennys',
 		auto: 'Automaattinen leveys',
 		aware:
-			'Kitty-prototyyppi mittaa jokaisen glyfiä pääteverkossa. Kokeile Fit nähdä, kuinka paljon tilaa laaja logo tarvitsee luonnollisissa mittasuhteissaan.',
+			'Muokkasin kittyä mittaamaan Simple Icons Fitin merkkimuotoja. Kittyn kehittäjä huomautti ongelmasta. SSH-yhteyden toisessa päässä oleva komentotulkki ei näe paikallista fonttiani. Jos se laskee yhden solun ja kitty käyttää viisi, mihin se piirtää versionumeron uudelleen?',
 		awareDemo: 'Ratatui-demo',
 		baseline: 'Peruslinja',
 		bmp: 'Perus monikielinen taso sisältää 6400 yksityisiä koodipisteitä. Käytä sitä sovelluksissa, jotka tukevat vain neljää heksadesimaalinumeroa.',
@@ -222,6 +222,10 @@ const translation: Internationalization = {
 		line: 'Viivan keskipiste',
 		lineGap: 'Riviväli',
 		loading: 'Luen fonttia...',
+		lookupExample: 'Simple Icons Code ja oletusarvoinen Unicode-alue',
+		lookupTitle: 'Entä jos pelkkä tunniste riittäisi?',
+		lookupVision:
+			'Vietävän fontin kokeelliset SIFM-metatiedot yhdistävät tunnisteet Unicode-koodipisteisiin. Haluaisin, että sovellus voisi kysyä päätteeltä tunnistetta ”go” ja saada asennetusta fontista koodipisteen ja suositusleveyden. Silloin käyttäjän ei tarvitsisi kirjoittaa omaa komentosarjaa fontin lukemiseen.',
 		maxCells: 'Max soluja kuvaketta kohti',
 		measurement:
 			'Järjestelmä Monoavaruusmetrit ovat arvioita. Avaa kirjasintiedosto tarkka mittareita.',
@@ -246,7 +250,7 @@ const translation: Internationalization = {
 		one: 'Yksittäinen leveys (1 solu)',
 		oneCell: '1 solu',
 		origin:
-			'Go-logo näytti hyvin pieneltä terminaalin versionumeron vieressä. Oli helpompi lukea viidellä sarakkeella kahden sijaan. Miten pääte voi määrittää seuraavan merkin sijainnin?',
+			'Halusin, että komentokehotteen Go-logo näkyisi yhtä selvästi kuin viereinen versionumero. Kahdessa solussa se oli pieni. Viisi oli juuri sopiva määrä.',
 		original: 'Simple Icons',
 		originalHelp:
 			'Käytä Simple Icons Font:n nykyistä lähtöarvoa yhteensopivuuteen saman version kanssa.',
@@ -259,10 +263,10 @@ const translation: Internationalization = {
 			'Sama Go merkki kuorikehotteessa käyttäen kahta ja viittä saraketta.',
 		protocol: 'OSC 66-asiakirjat',
 		provided:
-			'Sovelluksella, joka kulkee SSH:n yli, ei ehkä ole pääsyä paikallisiin kirjasimiin. Kokoelman aikana se voi lukea kuvakekoodeja ja soluleveyden SIFM. Sen jälkeen se voi pyytää vaadittuja soluja OSC 66:n kautta. Yhden rivin esimerkissä käytetään enintään seitsemää solua kuvaketta kohti.',
+			'Hän ehdotti, että fontti suosittelisi leveyttä. Sovellus voi lukea leveyden Simple Icons Codesta käännösvaiheessa, varata Go-logolle viisi solua ja pyytää niitä OSC 66:lla. Tämä toimii kittyssä ilman muutoksia. Harva pääte tukee sitä, ja yhdellä rivillä raja on seitsemän solua.',
 		providedDemo: 'OSC 66-demo',
 		purpose:
-			'Käytä tätä generaattoria yhdistääksesi kuvakkeet tekstisi kanssa, viedäksesi varakirjasimen tai yhdistääksesi molemmat kirjasimet. Terminaalikehittäjät voivat myös rakentaa testifontteja kahteen LitoMore-kokeeseen.',
+			'Tein tämän työkalun, jotta yhä useampi pääte voisi antaa kuvakkeelle niin paljon tilaa kuin se tarvitsee. Kopioitaessa kuvake olisi silti yksi merkki.',
 		range: 'Unicode-alue',
 		reference: 'Vertailufontti',
 		regularHelp: 'Jokainen kuvake ottaa kaksi solua. Listaa sillä kuvakkeet.',
@@ -275,6 +279,7 @@ const translation: Internationalization = {
 		sample: 'Näytekuvake',
 		search: 'Etsi asennettuja kirjasimia',
 		seven: '7 solua',
+		shareFeedback: 'Jaa tuloksia tai ideoita',
 		size: 'Kuvakkeen koko',
 		start: 'Alku (heksadesimaali)',
 		status: 'Kaikki toiminnot tällä sivulla ovat kokeellisia.',
@@ -293,7 +298,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'Jos B näkyy suoraan alle 7, leveys on oikea. Jos toinen rivi näyttää AB:n, pääte ei huomioinut sarjaa. Tässä tapauksessa käytä tekstietikettiä.',
 		terminalSupport:
-			'Avaa terminaalin yhteensopivuustesti esimerkin vieressä tarkistaaksesi, voiko terminaali varata lisää soluja.',
+			'Testaa leveys ja kerro päätteen nimi, versio ja B-kirjaimen sarake. Jos kehität päätettä tai komentotulkkia, miten toteuttaisit kyselyn SSH-yhteydellä?',
 		terminalTest:
 			'Suorita tämä komento Bash- tai Zsh-muodossa ja varaa viisi solua X:lle. Et tarvitse kuvakekirjasinta.',
 		terminalWidths:

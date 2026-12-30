@@ -143,7 +143,7 @@ const translation: Internationalization = {
 		ascent: '上升部',
 		auto: '自動格數',
 		aware:
-			'Kitty 原型根據實際字形和終端機網格計算所需格數。用 Fit 保留寬標誌的自然比例，就能觀察它需要多少空間。',
+			'我先修改了 kitty，讓它測量 Simple Icons Fit 的字形，再決定留幾格。kitty 的作者提醒我，SSH 另一端的 shell 看不到我本機的字型。它只算了一格，終端機卻走了五格。重繪這一行時，版本號該寫在哪裡？',
 		awareDemo: 'Ratatui 示範',
 		baseline: '基線',
 		bmp: '基本多文種平面有 6,400 個私用碼位，適合僅支援四位十六進位碼位的軟體。',
@@ -202,6 +202,10 @@ const translation: Internationalization = {
 		line: '行置中',
 		lineGap: '行間距',
 		loading: '正在讀取字型…',
+		lookupExample: 'Simple Icons Code 範例，使用預設 Unicode 範圍',
+		lookupTitle: '能不能直接用名稱查圖示？',
+		lookupVision:
+			'這裡匯出的字型已在實驗性的 SIFM 中繼資料裡記錄了每個圖示的 slug 和 Unicode 碼位。還缺的是終端機和應用程式之間的查詢約定。我希望應用程式只要向終端機查詢「go」，終端機就能從已安裝的字型裡查出碼位和建議格數，大家也就不用自己寫 shell 指令稿解析字型了。',
 		maxCells: '每個圖示的最大格數',
 		measurement: '系統預設等寬字型的參數為估算值。選擇字型檔案可讀取精確參數。',
 		merged: '合併字型',
@@ -223,7 +227,7 @@ const translation: Internationalization = {
 		one: '單格（ASCII）',
 		oneCell: '1 格',
 		origin:
-			'Shell 提示符裡的 Go 標誌擠在兩格裡，比旁邊的版本號小得多。給它五格就清楚了，可 Shell 怎麼知道下一個字元該從哪一列開始？',
+			'起初，我只想讓 shell 提示字元裡的 Go 標誌和旁邊的版本號一樣清楚。擠在兩格裡，它小得看不清。換成五格，就剛剛好。',
 		original: 'Simple Icons',
 		originalHelp:
 			'沿用當前 Simple Icons Font 的起點，適合與同一版本的圖示編碼配套使用。',
@@ -235,10 +239,10 @@ const translation: Internationalization = {
 		promptExample: '同一個 Go 字元在 Shell 提示符裡分別佔兩格和五格。',
 		protocol: 'OSC 66 協議文件',
 		provided:
-			'透過 SSH 執行的程式可能讀不到本機字型。應用可以在建置時從字型的 SIFM 記錄中讀取圖示碼位和單格寬度，算出排版所需的格數，再透過 OSC 66 請求相同的格數。單行示範的上限是七格。',
+			'他建議由字型提供建議寬度。用 Simple Icons Code，應用程式可以在建置時讀出 Go 需要五格，排版時算五格，再透過 OSC 66 請終端機留出五格。這樣就能直接在原版 kitty 裡使用。不過，支援這個協定的終端機還很少，單行也最多只能指定七格。',
 		providedDemo: 'OSC 66 示範',
 		purpose:
-			'你可以在這裡把圖示和文字對齊，單獨匯出圖示字型，或將兩種字型合併。終端機開發者還可以產生測試字型，驗證 LitoMore 提出的兩種排版方案。',
+			'我做這個工具，是想讓更多終端機支援任意寬度的圖示。哪怕一個圖示占了十幾格，複製出來也還是一個字元。',
 		range: 'Unicode 範圍',
 		reference: '參考字型',
 		regularHelp: '所有圖示都佔兩格，適合在列表裡把圖示和文字排整齊。',
@@ -251,6 +255,7 @@ const translation: Internationalization = {
 		sample: '示例圖示',
 		search: '搜尋已安裝的字型',
 		seven: '7 格',
+		shareFeedback: '分享測試結果或想法',
 		size: '圖示大小',
 		start: '起點（十六進位）',
 		status: '本頁所有功能均處於實驗階段。',
@@ -268,7 +273,7 @@ const translation: Internationalization = {
 		terminalResult:
 			'如果 B 在數字 7 正下方，說明指定的寬度生效了。如果第二行只顯示 AB，說明控制序列被忽略了，建議改用文字標籤。',
 		terminalSupport:
-			'開啟「混排效果」旁的「終端機相容性」，可以測試你的終端機能否為圖示預留更多格子。',
+			'試試下方的寬度測試，告訴我們你用的終端機、版本和 B 落在第幾欄。如果你在開發終端機或 shell，也歡迎聊聊怎樣讓這種查詢在 SSH 下運作。',
 		terminalTest:
 			'在 Bash 或 Zsh 中執行下面的指令，嘗試為 X 預留五格。無需安裝圖示字型。',
 		terminalWidths:
