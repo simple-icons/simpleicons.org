@@ -5,10 +5,10 @@ import {runFontTask} from '#components/font/client.js';
 import Controls from '#components/font/controls.js';
 import {
 	type Build,
-	type Variant,
 	codePoint,
 	defaultSettings,
 	defaultStart,
+	fontFamily,
 	formatCode,
 	iconMetrics,
 	isValidRange,
@@ -41,6 +41,8 @@ import '#components/font/font.css';
 function systemReference(): LoadedFont {
 	return {
 		name: 'System Monospace',
+		family: 'System Monospace',
+		subfamily: 'Regular',
 		metrics: measureMonospace(
 			document.createElement('canvas').getContext('2d') ?? undefined,
 		),
@@ -115,18 +117,6 @@ function useReference() {
 		[font],
 	);
 	return {font, layouts, setLayouts, failed, busy, load};
-}
-
-function fontFamily(style: Variant, name: string, isMerged: boolean) {
-	const variant = {
-		regular: 'Simple Icons',
-		code: 'Simple Icons Code',
-		fit: 'Simple Icons Fit',
-	}[style];
-	if (isMerged) return name.slice(0, 36) + ' + ' + variant;
-	return style === 'regular'
-		? variant + ' ' + name.replace(/ regular$/i, '').slice(0, 42)
-		: variant;
 }
 
 function ExportSummary({
@@ -208,7 +198,7 @@ function Workshop({
 		() => icons.map(({path, slug, index}) => ({path, slug, index})),
 		[icons],
 	);
-	const family = fontFamily(settings.style, font.name, merged);
+	const family = fontFamily(settings.style, font, merged);
 	const build = useMemo(
 		() => ({
 			family,

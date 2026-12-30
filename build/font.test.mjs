@@ -11,6 +11,7 @@ import {
 	codePoint,
 	defaultSettings,
 	defaultStart,
+	fontFamily,
 	generateFont,
 	iconMetrics,
 	isValidRange,
@@ -186,11 +187,12 @@ test('custom metrics, offsets and width modes affect the output', async () => {
 	);
 });
 
-async function referenceBytes() {
+async function referenceBytes(names = {}) {
 	const source = new editor.TTFReader().read(
 		await generateFont({...build, icons: [square]}),
 	);
 	source.glyf[1].unicode.push(48);
+	Object.assign(source.name, names);
 	return new editor.TTFWriter().write(source);
 }
 
@@ -220,6 +222,54 @@ async function readSifm(bytes, format) {
 async function download(spec, options) {
 	return exportFont(await generateFont(spec), spec, options);
 }
+
+for (const [style, merged, standalone] of [
+	['regular', 'Test Mono NF SIF', 'Simple Icons Test Mono NF'],
+	['code', 'Test Mono NF SIF Code', 'Simple Icons Code'],
+	['fit', 'Test Mono NF SIF Fit', 'Simple Icons Fit'],
+]) {
+	test(`${style} uses the SIF suffix only for merged fonts`, async () => {
+		const bytes = await referenceBytes({
+			fontFamily: 'Test Mono NF',
+			fullName: 'Test Mono NF Regular',
+		});
+		const reference = await readReference(bytes);
+		assert.equal(fontFamily(style, reference, true), merged);
+		assert.equal(fontFamily(style, reference, false), standalone);
+		const result = await download(
+			{...build, family: merged, settings: defaultSettings(metrics, style)},
+			{format: 'ttf', merge: {bytes, metrics, preferIcons: false}},
+		);
+		const {name} = await readOutput(result, 'ttf');
+		assert.equal(name.fullName, merged);
+	});
+}
+
+test('merged names preserve legacy weight groups within a shared typographic family', async () => {
+	const bytes = await referenceBytes({
+		fontFamily: 'Test Mono Medium',
+		fontSubFamily: 'Italic',
+		preferredFamily: 'Test Mono',
+		preferredSubFamily: 'Medium Italic',
+		fullName: 'Test Mono Medium Italic',
+	});
+	const reference = await readReference(bytes);
+	const family = fontFamily('regular', reference, true);
+	assert.equal(family, 'Test Mono SIF');
+	const result = await download(
+		{...build, family},
+		{
+			format: 'ttf',
+			merge: {bytes, metrics, preferIcons: false},
+		},
+	);
+	const {name} = await readOutput(result, 'ttf');
+	assert.equal(name.preferredFamily, family);
+	assert.equal(name.preferredSubFamily, 'Medium Italic');
+	assert.equal(name.fontFamily, 'Test Mono SIF Medium');
+	assert.equal(name.fontSubFamily, 'Italic');
+	assert.equal(name.fullName, 'Test Mono SIF Medium Italic');
+});
 
 const signatures = {
 	ttf: 0x1_00_00,
@@ -255,18 +305,24 @@ for (const [format, signature] of Object.entries(signatures)) {
 	});
 
 	test(`${format} merges text with icons, keeping source characters at shared codes`, async () => {
-		const merge = {bytes: await referenceBytes(), metrics, preferIcons: false};
-		const result = await download(
-			{...build, family: 'Test Combined'},
-			{format, merge},
-		);
+		const bytes = await referenceBytes({
+			fontFamily: 'Test Mono',
+			fontSubFamily: 'Bold',
+			fullName: 'Test Mono Bold',
+		});
+		const merge = {bytes, metrics, preferIcons: false};
+		const family = fontFamily('regular', await readReference(bytes), true);
+		const result = await download({...build, family}, {format, merge});
 		const record = await readSifm(result, format);
 		assert.deepEqual(record.icons, {wide: 'U+EE00'});
 		assert.equal(record.iconCount, 1);
 		assert.equal(record.unicodeStart, 'U+EE00');
 		assert.equal(new DataView(result).getUint32(0), signature);
 		const font = await readOutput(result, format);
-		assert.equal(font.name.fontFamily, 'Test Combined');
+		assert.equal(font.name.fontFamily, 'Test Mono SIF');
+		assert.equal(font.name.fontSubFamily, 'Bold');
+		assert.equal(font.name.fullName, 'Test Mono SIF Bold');
+		assert.equal(font.name.postScriptName, 'TestMonoSIFBold');
 		assert.equal(font.cmap[48], 1);
 		assert.equal(font.cmap[codePoint(square)], 1);
 		assert.equal(font.cmap[codePoint(wide)], 2);

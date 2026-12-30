@@ -176,6 +176,8 @@ export async function readReference(bytes: ArrayBuffer) {
 	return {
 		metrics,
 		name: font.name['fullName'] ?? font.name.fontFamily,
+		family: font.name['preferredFamily'] ?? font.name.fontFamily,
+		subfamily: font.name['preferredSubFamily'] ?? font.name.fontSubFamily,
 		codes: Object.keys(font.cmap)
 			.map(Number)
 			.filter((code) => isValidRange(code, 1) && font.cmap[code]),
@@ -183,6 +185,14 @@ export async function readReference(bytes: ArrayBuffer) {
 }
 
 export type Reference = Awaited<ReturnType<typeof readReference>>;
+
+export function fontFamily(style: Variant, font: Reference, isMerged: boolean) {
+	const suffix = {regular: '', code: ' Code', fit: ' Fit'}[style];
+	if (isMerged) return font.family + ' SIF' + suffix;
+	return style === 'regular'
+		? 'Simple Icons ' + font.name.replace(/ regular$/i, '').slice(0, 42)
+		: 'Simple Icons' + suffix;
+}
 
 function alignmentCenter({metrics, align}: Settings, height: number) {
 	const {capHeight, xHeight, ascent, descent} = metrics;

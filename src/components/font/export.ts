@@ -295,18 +295,38 @@ function updateMetrics(
 	);
 }
 
+export function mergedFullName(family: string, subfamily: string) {
+	return !subfamily || /^regular$/i.test(subfamily)
+		? family
+		: family + ' ' + subfamily;
+}
+
 // Preserve localized credits, licenses and feature names (e.g. stylistic sets).
 // Replace only the identifiers that could conflict with the installed source.
-function renamed(source: Uint8Array<ArrayBuffer>, family: string) {
+function renamed(
+	source: Uint8Array<ArrayBuffer>,
+	family: string,
+	original: TTF.Name,
+) {
 	const view = new DataView(source.buffer, source.byteOffset, source.length);
-	const ps = family.replaceAll(/[^-0-9a-z]/gi, '').slice(-63);
+	const fullName = mergedFullName(
+		family,
+		original['preferredSubFamily'] ?? original.fontSubFamily,
+	);
+	// Legacy family names can include a weight, e.g. "Fira Code Medium".
+	const preferred = original['preferredFamily'];
+	const legacy =
+		preferred && original.fontFamily.startsWith(preferred + ' ')
+			? family + original.fontFamily.slice(preferred.length)
+			: family;
+	const ps = fullName.replaceAll(/[^-0-9a-z]/gi, '').slice(-63);
 	const names = new Map([
-		[1, family],
+		[1, legacy],
 		[3, ps],
-		[4, family],
+		[4, fullName],
 		[6, ps],
 		[16, family],
-		[18, family],
+		[18, fullName],
 		[21, family],
 		[25, ps],
 	]);
@@ -395,7 +415,7 @@ async function mergeFont(bytes: ArrayBuffer, merge: Merge, build: Build) {
 		new editor.TTFWriter({hinting: isHinting}).write(base),
 	);
 	if (isHinting) preserveMaxima(original.get('maxp')!, tables.get('maxp')!);
-	tables.set('name', renamed(original.get('name')!, build.family));
+	tables.set('name', renamed(original.get('name')!, build.family, base.name));
 	addMetadata(tables, build, skipped, original.get('meta'));
 	for (const tag of [
 		'GSUB',
@@ -444,8 +464,13 @@ async function toCff(bytes: ArrayBuffer, family: string) {
 	});
 	const converted = new ot.Font({
 		familyName: family,
-		styleName: font.getEnglishName('fontSubfamily') || 'Regular',
-		postScriptName: family.replaceAll(/[^-0-9a-z]/gi, '').slice(-63),
+		styleName:
+			font.getEnglishName('preferredSubfamily') ||
+			font.getEnglishName('fontSubfamily') ||
+			'Regular',
+		postScriptName:
+			font.getEnglishName('postScriptName') ||
+			family.replaceAll(/[^-0-9a-z]/gi, '').slice(-63),
 		unitsPerEm: font.unitsPerEm,
 		ascender: font.ascender,
 		descender: font.descender,

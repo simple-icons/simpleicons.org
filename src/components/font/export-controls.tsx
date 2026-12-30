@@ -5,7 +5,7 @@ import {useI18n} from '#hooks';
 import About from './about.js';
 import {runFontTask} from './client.js';
 import {type Build, type Reference, hasValidSettings} from './engine.js';
-import type {FontFormat} from './export.js';
+import {type FontFormat, mergedFullName} from './export.js';
 
 export type LoadedFont = Reference & {face?: FontFace; source?: ArrayBuffer};
 export type Preferences = {
@@ -64,7 +64,8 @@ export default function ExportControls({
 			link.href = URL.createObjectURL(
 				new Blob([bytes], {type: 'font/' + format}),
 			);
-			const name = family
+			const fullName = merged ? mergedFullName(family, font.subfamily) : family;
+			const name = fullName
 				.replace(/^Simple Icons (?=(?:Code|Fit)$)/, 'SimpleIcons-')
 				.replaceAll(/[^-0-9a-z]/gi, '');
 			const suffix =
