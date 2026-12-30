@@ -1,18 +1,18 @@
 import {useMemo, useState} from 'react';
 import {IconInfoCircle} from '@tabler/icons-react';
+import {useI18n} from '#hooks';
 import {
 	defaultStart,
 	formatCode,
 	privateAreas,
 	suggestStart,
 } from './engine.js';
-import {useLabels} from './labels.js';
 
 const presets = [defaultStart, ...privateAreas.map(([start]) => start)];
 const areaNames = ['SPUA-B', 'SPUA-A', 'BMP'];
 
 function RangeGuide({github}: {readonly github: string | undefined}) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const [isOpen, setIsOpen] = useState(false);
 	const descriptions = [t.planeB, t.planeA, t.bmp];
 	return (
@@ -95,7 +95,7 @@ export default function UnicodeRange({
 	readonly hasReference: boolean;
 	readonly onChange: (choice: RangeChoice) => void;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const suggestion = useMemo(() => suggestStart(codes, count), [codes, count]);
 	const names = [t.original, ...areaNames];
 	const isCustom = typeof choice === 'string';

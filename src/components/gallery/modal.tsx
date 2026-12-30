@@ -12,7 +12,6 @@ import {
 	getSvgPath,
 	getUnpkgCdnUrl,
 } from '#utils';
-import componentLabels from '../../i18n/ui.js';
 import ModalContent from './modalcontent.js';
 
 function CopySvgButtons({icon}: {readonly icon: Icon}) {
@@ -103,13 +102,13 @@ export default function SiModal() {
 	const [icon, setSelectedIcon] = useSelectedIcon();
 	const {isMobileSize} = useSizes();
 	const [colorMode] = useColorMode();
-	const {i18n, gettext, languageCode} = useI18n();
+	const {i18n, gettext} = useI18n();
 	const copyText = useCopyText();
 	const isDarkIcon = icon?.relativeColor === '#fff';
 
 	return (
 		<Dialog
-			closeLabel={componentLabels[languageCode].global.close}
+			closeLabel={i18n.global.close}
 			footer={
 				icon ? (
 					<div className="flex flex-col items-center justify-center gap-1.25">

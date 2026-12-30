@@ -1,4 +1,4 @@
-import {type Internationalization} from '#types';
+import type {Internationalization} from '#types';
 
 // Shared labels adapted from simple-icons/simple-icons-website-rs (CC0).
 const translation: Internationalization = {
@@ -9,12 +9,306 @@ const translation: Internationalization = {
 		support: 'Oglasi pomažu da podržimo Simple Icons. Hvala na razumevanju.',
 		unavailable: 'Ovde bi se obično prikazao oglas',
 	},
-	catalog: {loading: 'Učitavanje'},
+	catalog: {
+		loadError: 'Učitavanje ikonica nije uspelo. Pokušajte ponovo.',
+		loading: 'Učitavanje',
+		searchError: 'Pretraga spiska ikona nije uspela. Pokušajte ponovo.',
+	},
+	cdn: {
+		autoViewbox: 'Prilagodi viewBox ikoni',
+		brandColor: 'Boja brenda',
+		build: 'Napravite URL ikone',
+		buildHint: 'Prilagodite izgled i kopirajte URL u projekat.',
+		color: 'Boja u svetlom režimu',
+		colorDescription:
+			'Opciono. Heksadecimalna vrednost sa 3, 4, 6 ili 8 cifara ili CSS naziv boje. Ako je vrednost prazna ili nevažeća, koristi se boja brenda.',
+		colorHint:
+			'Unesite heksadecimalnu vrednost bez # ili CSS naziv boje. Za boju brenda ostavite oba polja prazna ili upišite _ u željeno polje.',
+		customExample: 'CSS nazivi boja',
+		dark: 'Tamno',
+		darkColor: 'Boja u tamnom režimu',
+		darkDescription:
+			'Opciona boja za prefers-color-scheme: dark. Upišite _ za boju brenda u bilo kom režimu.',
+		defaultExample: 'Boja brenda',
+		description: 'Jedna ikona. Jedan URL. Spremno za upotrebu.',
+		elsewhere: 'Druge primene',
+		elsewhereHint:
+			'Koristite ikone brendova u svakodnevnim alatima. Kopirajte URL iznad ili isprobajte neki od sledećih primera.',
+		examples: 'Primeri upotrebe',
+		examplesHint: 'Izaberite primer da biste ga isprobali.',
+		format: 'Format koda',
+		github: 'Pogledaj na GitHub-u',
+		intrinsicSize: 'Podrazumevano',
+		intro:
+			'Koristite Simple Icons bilo gde putem URL-a. Prilagodite boje, tamni režim i veličinu bez instalacije.',
+		invalid:
+			'Oznaka može sadržati samo slova i cifre. Za veličinu unesite pozitivan ceo broj ili ostavite polje prazno.',
+		legal:
+			'Pre upotrebe ikona pročitajte pravno odricanje od odgovornosti za Simple Icons.',
+		light: 'Svetlo',
+		loadError:
+			'Ikona se ne može učitati. Proverite oznaku ili pokušajte ponovo.',
+		loading: 'Učitavanje ikone…',
+		open: 'Otvori SVG',
+		openScreenshot: 'Otvori snimak ekrana u punoj veličini',
+		output: 'Koristi ovu ikonu',
+		parameters: 'Parametri URL-a',
+		parametersHint: 'Jedna adresa sa nekoliko opcionih parametara.',
+		previewHint:
+			'Uporedite obe verzije. URL prilagođava boje sistemskoj temi posetioca.',
+		readme: 'Cela dokumentacija',
+		sameColor: 'Kao u svetlom režimu',
+		size: 'Veličina (px)',
+		sizeDescription:
+			'Opciono. Dodajte ?size=24 da biste promenili veličinu bez promene proporcija. Povežite parametre znakom &.',
+		sizeExample: 'Prilagodi oblik i veličinu',
+		slug: 'Oznaka ikone (slug)',
+		slugDescription:
+			'Oznaka ikone, npr. simpleicons ili github. Kliknite na naziv ikone u galeriji da biste je pronašli.',
+		slugHint: 'Pretražite brendove ili unesite oznaku, npr. simpleicons.',
+		terminal: 'Terminal',
+		terminalBasic: 'Boja brenda i podrazumevani viewBox',
+		terminalFit: 'Prilagodi viewBox ikoni',
+		terminalSized: 'Prilagodi viewBox i postavi veličinu na 48 px',
+		themeExample: 'Svetli i tamni režim',
+		traffic: {
+			dataServed: 'prenetih podataka',
+			period: 'Poslednjih 30 dana',
+			requests: 'zahteva',
+			uniqueVisitors: 'jedinstvenih posetilaca',
+		},
+		usageNavigation: 'Izaberite uputstvo',
+		usages: {
+			kando: {
+				description: 'Prilagodite brend i boju ikona u kružnim menijima.',
+				imageAlt:
+					'Birač ikona u aplikaciji Kando prikazuje belu ikonu GitHub pomoću opcije Base64 / URL.',
+				link: 'Uputstvo za teme ikona u aplikaciji Kando',
+				steps: [
+					'Otvorite uređivač menija u aplikaciji Kando, izaberite stavku i otvorite birač ikone.',
+					'U listi tema ikona izaberite Base64 / URL.',
+					'Nalepite CDN URL i potvrdite. Primer koristi belu ikonu GitHub. Zamenite white heksadecimalnom bojom ili drugim CSS nazivom boje.',
+				],
+				tip: 'Kando već nudi jednobojne i obojene teme Simple Icons. Koristite CDN URL za sopstvenu boju.',
+			},
+			notion: {
+				description:
+					'Dodajte prepoznatljive ikone stranicama, projektima i istaknutim beleškama.',
+				imageAlt:
+					'Prozor za izbor ikone u aplikaciji Notion sa adresom Simple Icons CDN u polju za vezu.',
+				link: 'Uputstvo za ikone stranica u aplikaciji Notion',
+				steps: [
+					'Na vrhu stranice u aplikaciji Notion izaberite dodavanje ikone ili kliknite na postojeću ikonu.',
+					'Otvorite karticu za otpremanje slika ili prilagođene slike i nalepite CDN URL u polje za vezu.',
+					'Potvrdite izbor ikone stranice. Za sliku unutar stranice unesite /image i isti URL.',
+					'Da biste promenili ikonu istaknute beleške, kliknite na nju i ponovite postupak sa vezom.',
+				],
+				tip: 'Primer koristi prefers-color-scheme za dve boje. Za stalnu boju koristite /simpleicons/111 za tamnu ili /simpleicons/eee za svetlu ikonu.',
+			},
+			raycast: {
+				description:
+					'Pronađite ikonu i kopirajte CDN vezu samo pomoću tastature.',
+				imageAlt:
+					'Pretraživa mreža ikona brendova u proširenju Brand Icons za Raycast.',
+				link: 'Preuzmi proširenje za Raycast',
+				steps: [
+					'Instalirajte proširenje Brand Icons – simpleicons.org iz prodavnice Raycast Store.',
+					'Otvorite Raycast, pokrenite Search Brand Icons i potražite brend.',
+					'U meniju izabrane ikone kopirajte vezu cdn.simpleicons.org i nalepite je u aplikaciju ili projekat.',
+				],
+				tip: 'Možete i da kopirate SVG kod i boje brenda i pregledate smernice, izvore i licence.',
+			},
+			terminal: {
+				description: 'Prikažite ikone u terminalu iTerm2 pomoću alata imgcat.',
+				imageAlt:
+					'Tri naredbe imgcat prikazuju ikonu Go sa podrazumevanim i prilagođenim okvirom viewBox, kao i u većoj veličini.',
+				link: 'Slike u terminalu iTerm2 i alat imgcat',
+				steps: [
+					'Preuzmite skriptu imgcat iz zvanične dokumentacije za prikaz slika u terminalu iTerm2.',
+					'Pokrenite neku od naredbi ispod da biste preuzeli SVG sa CDN-a i prikazali ga u terminalu.',
+				],
+				tip: 'Stavite URL pod navodnike da bi ljuska tretirala & kao deo adrese. Potrebni su terminal koji podržava slike i alat imgcat.',
+			},
+		},
+		viewboxDescription:
+			'Opciono. Dodajte ?viewbox=auto da bi viewBox pratio oblik ikone umesto kvadrata.',
+		viewboxHint:
+			'Uklonite prazan prostor da bi veličina ikona bila ujednačena.',
+	},
 	controls: {
 		cdnSource: 'Izvorni kod za Simple Icons CDN',
 		iconLibrarySource: 'Izvorni kod biblioteke Simple Icons',
 		legalDisclaimer: 'Pravno upozorenje',
 		websiteSource: 'Izvorni kod veb-sajta',
+	},
+	font: {
+		about: 'O alatu',
+		aboutTitle: 'Zašto dati ikoni više prostora?',
+		align: 'Poravnanje',
+		areaHelp:
+			'Unicode rezerviše tri oblasti za privatnu upotrebu. Font određuje ikonu za svaki kod.',
+		ascent: 'Gornji produžetak',
+		auto: 'Automatska širina',
+		aware:
+			'Prototip Kitty meri svaki glif prema mreži terminala. Isprobajte Fit da vidite koliko prostora zahteva širok logotip prirodnih proporcija.',
+		awareDemo: 'Primer Ratatui',
+		baseline: 'Osnovna linija',
+		bmp: 'Osnovna višejezička ravan ima 6.400 kodova za privatnu upotrebu. Namenjena je programima ograničenim na četiri heksadecimalne cifre.',
+		boxGuide: 'Okvir prikazuje širinu i poravnanje ikone pre pomeranja.',
+		building: 'Izrada fonta…',
+		cap: 'Sredina velikih slova',
+		capHeight: 'Visina velikih slova',
+		cell: 'Širina polja',
+		cells: 'polja',
+		codeHelp:
+			'Širina se zaokružuje na najbliži ceo broj polja. Široki logotipi se podrazumevano smanjuju na najviše 7 polja.',
+		codeNote:
+			'Code koristi cela polja širine pola em. U parametrima fonta uskladite širinu sa terminalom.',
+		compare: 'Uporedi',
+		conflicts: 'zajedničkih kodnih tačaka',
+		content: 'Sadržaj fonta',
+		copy: 'Kopiraj znak ikone',
+		cover: 'Zaokruži naviše',
+		custom: 'Prilagođeni početak…',
+		customHelp:
+			'Unesite heksadecimalni početak u jednoj oblasti. Kraj zavisi od broja ikona. Izaberite font radi provere preklapanja.',
+		descent: 'Donji produžetak',
+		doubleNote:
+			'Neki terminali mogu znakovima neodređene širine dodeliti dva polja.',
+		download: 'Preuzmi',
+		drop: 'Prevucite statički TTF ili OTF za spajanje. Datoteke ostaju na uređaju.',
+		em: '1 em',
+		end: 'Kraj',
+		estimated: 'Procena',
+		example: 'Primer u tekstu',
+		experimental: 'Eksperimentalno',
+		exportDetails: 'Detalji izvoza',
+		file: 'Otvori datoteku',
+		fileError: 'Font se ne može pročitati. Probajte drugi TTF ili OTF.',
+		fit: 'Prilagodi ikoni',
+		fitHelp:
+			'Širina prati oblik ikone. Široki logotipi zadržavaju visinu uz tekst.',
+		fitNote: 'Terminal može zaokružiti širinu ili odseći deo ikone.',
+		fontError:
+			'Izrada fonta nije uspela. Proverite parametre ili poništite raspored.',
+		fontFamily: 'Porodica fontova',
+		format: 'Format',
+		free: 'Nema preklapanja sa referentnim fontom.',
+		grid: 'Mreža',
+		guide: 'Vodič za opsege',
+		guides: 'Pomoćne linije',
+		halfGrid: 'Mreža od ½ em',
+		icons: 'ikona',
+		iconsOnly: 'Samo ikone',
+		intro:
+			'Uskladite font ikona sa fontom teksta ili ih spojite u jednu datoteku.',
+		invalid: 'Proverite označene parametre fonta.',
+		invalidCells:
+			'Unesite pozitivan ceo broj ili ispraznite polje za neograničenu širinu.',
+		invalidRange:
+			'Unesite heksadecimalni početak koji ostavlja mesta za sve ikone u jednoj privatnoj oblasti.',
+		keepIcons: 'Koristi ikone',
+		keepText: 'Zadrži izvorne znakove',
+		layout: 'Raspored ikona',
+		learn: 'Česta pitanja o privatnim oblastima Unicode',
+		license:
+			'Proverite da li licenca fonta dozvoljava izmene i nameravanu upotrebu.',
+		line: 'Sredina reda',
+		lineGap: 'Prored',
+		loading: 'Čitanje fonta…',
+		maxCells: 'Najviše polja po ikoni',
+		measurement:
+			'Parametri sistemskog fonta fiksne širine su procenjeni. Otvorite datoteku fonta za tačne vrednosti.',
+		merged: 'Spojeni font',
+		mergeError:
+			'Spajanje nije uspelo. Probajte drugi statički font ili izvezite samo ikone.',
+		mergeWarning:
+			'Izabrani znak ima prednost na zajedničkim kodnim tačkama. Ostali kodovi ostaju isti.',
+		metadataHelp:
+			'Svaki font sadrži Simple Icons Font Metadata (SIFM), zapis JSON u tabeli OpenType meta. Mapa icons povezuje oznake sa Unicode kodnim tačkama i za prilagođen opseg.',
+		metadataMerge:
+			'Ako zadržite znak iz referentnog fonta, odgovarajuća ikona se izostavlja iz mape.',
+		metadataTitle: 'Pronađi ikone po oznaci',
+		metrics: 'Parametri fonta',
+		monospace: 'Sistemski font fiksne širine',
+		nearestEm: 'Najbliže 1 em',
+		needFont: 'Za spajanje izaberite statički TTF ili OTF.',
+		none: 'Nema odgovarajućih fontova',
+		offsetX: 'Horizontalni pomak',
+		offsetY: 'Vertikalni pomak',
+		omitted: 'Izostavljeno iz izvoza',
+		one: 'Jednostruka (1 polje)',
+		oneCell: '1 polje',
+		origin:
+			'Logotip Go bio je premali pored broja verzije u terminalu. U pet kolona umesto dve lakše se čita. Kako ljuska zna gde počinje sledeći znak?',
+		original: 'Simple Icons',
+		originalHelp:
+			'Koristi trenutnu početnu vrednost fonta Simple Icons Font radi usklađivanja sa istom verzijom.',
+		planeA:
+			'Ravan 15 ima još 65.534 koda. Koristite je ako drugi font zauzima ravan 16.',
+		planeB:
+			'Ravan 16 sadrži 65.534 koda. Ovde prvo tražimo slobodan blok za sve ikone.',
+		preview: 'Pregled uživo',
+		promptExample: 'Isti znak Go u dve i pet kolona u terminalu.',
+		protocol: 'Dokumentacija za OSC 66',
+		provided:
+			'Aplikacija koja radi preko SSH možda nema pristup lokalnom fontu. Pri izgradnji može pročitati kodove ikona i širinu polja iz zapisa SIFM i zatražiti potreban broj polja preko OSC 66. Primer u jednom redu koristi najviše sedam polja.',
+		providedDemo: 'Primer OSC 66',
+		purpose:
+			'Poravnajte ikone sa tekstom, izvezite rezervni font ili spojite oba fonta. Autori terminala mogu da naprave probne fontove za dva eksperimenta čiji je autor LitoMore.',
+		range: 'Unicode opseg',
+		reference: 'Referentni font',
+		regularHelp: 'Svaka ikona zauzima dva polja radi poravnanja u listi.',
+		releaseHelp:
+			'Kod je zbir početne vrednosti i pozicije ikone. Dodavanje ili brisanje ikona može promeniti naredne kodove. Planiramo stalne kodove. Do tada koristite iste verzije fonta i kataloga ikona.',
+		releases: 'Šta se menja pri nadogradnji?',
+		remapped: 'Koristite nove kodove znakova uz ovaj font.',
+		reset: 'Poništi',
+		restore: 'Vrati sistemske vrednosti',
+		sample: 'Primer ikone',
+		search: 'Pretraži instalirane fontove',
+		seven: '7 polja',
+		size: 'Veličina ikone',
+		start: 'Početak (heks.)',
+		status: 'Sve funkcije na ovoj stranici su eksperimentalne.',
+		style: 'Varijanta fonta',
+		suggest: 'Koristi predloženi početak',
+		system: 'Sistemski fontovi',
+		systemError:
+			'Lokalni fontovi nisu dostupni. Otvorite TTF ili OTF datoteku.',
+		terminalCheck: 'Proveri podršku za OSC 66',
+		terminalCompatibility: 'Podrška terminala',
+		terminalHelp: 'Upotreba varijante Code u terminalu',
+		terminalNote:
+			'Pronađite oznaku u SIFM.icons i glif u cmap. Podelite širinu iz hmtx sa SIFM.cellWidth. Za jedan red OSC 66 koristite do 7 polja i isti broj za raspored i parametar w.',
+		terminalProtocol:
+			'Aplikacije mogu da zatraže dodatna polja pomoću OSC 66. Protokol podržavaju kitty i Contour, a foot samo zahteve za širinu. Na testu su Rex (server 1.0.1), iTerm2 3.7.11beta2 i Ghostty 1.4.0 zanemarili celu sekvencu, uključujući ikonu.',
+		terminalResult:
+			'Ako je B tačno ispod 7, zahtev je uspeo. Ako drugi red prikazuje AB, sekvenca je zanemarena. U tom slučaju koristite tekstualnu oznaku.',
+		terminalSupport:
+			'Otvorite proveru podrške terminala uz primer da proverite može li terminal da rezerviše dodatna polja.',
+		terminalTest:
+			'Pokrenite naredbu u ljusci Bash ili Zsh da rezervišete pet polja za X. Font ikona nije potreban.',
+		terminalWidths:
+			'Pregledač koristi širine iz fonta. Mnogi terminali ostavljaju samo jedno ili dva polja po ikoni. Uporedite logotip Go u dva i pet polja pri istoj veličini fonta.',
+		top: 'Vrh gornjeg produžetka',
+		tryCode: 'Pregled Code · 7 polja',
+		tryFit: 'Pregled Fit',
+		two: 'Dvostruka (2 polja)',
+		unitsPerEm: 'Jedinice po em',
+		unlimited: 'Bez ograničenja',
+		unsupported: 'Potreban je statički TTF ili OTF bez obojenih glifova.',
+		useReference: 'Primeni referentne parametre',
+		variantExample: 'Ikona Go sa podrazumevanim postavkama i ½ em po polju.',
+		variantHelp:
+			'Svaka varijanta ima svoje pravilo širine. Sve tri se mogu prilagoditi.',
+		versionNotice: 'Posle ažuriranja isti kod može da prikaže drugu ikonu.',
+		warning:
+			'Ovi kodovi postoje i u referentnom fontu. Dajte prednost ikonama Simple Icons. Izvorni kodovi ostaju sačuvani.',
+		width: 'Širina',
+		widthNote: 'Terminal i dalje može da dodeli samo jednu kolonu po ikoni.',
+		x: 'Sredina malih slova',
+		xHeight: 'Visina malog x',
 	},
 	footer: {
 		iconMissing: 'Nedostaje ikonica?',
@@ -29,11 +323,114 @@ const translation: Internationalization = {
 		reportOutdated: 'Prijavi zastarelu ikonicu',
 		submitRequest: 'Pošalji pull request',
 	},
+	global: {
+		clearSearch: 'Obriši pretragu',
+		close: 'Zatvori',
+		preview: 'Pregled',
+		retry: 'Pokušaj ponovo',
+		settings: 'Podešavanja',
+	},
 	header: {
 		iconPreviewer: 'Generator pregleda',
 		openGraphGenerator: 'OpenGraph generator',
 	},
-	languageName: 'Srpski (latinica)',
+	magnets: {
+		allIcons: 'Sve ikone',
+		baseBorder: 'Osnova / ivica',
+		baseColor: 'Boja osnove',
+		baseThickness: 'Debljina osnove',
+		bevel: 'Zakošeni',
+		blackWhite: 'Crno-belo',
+		brandWhite: 'Brend na belom',
+		building: 'Pravljenje…',
+		chooseIcon: 'Izaberite ikonu',
+		circle: 'Krug',
+		circleDesc: 'Kružna osnova',
+		components:
+			'Osnova ima {} odvojenih delova. Povećajte ivicu ili odaberite kvadratnu ili kružnu osnovu da ih povežete.',
+		customize: 'Prilagodi i izvezi',
+		diameter: 'Prečnik',
+		exportCredit: '3MF izvoz pomoću {}',
+		exportError: 'Izvoz nije uspeo. Pokušajte ponovo.',
+		exporting: 'Izvoz…',
+		exportMagnet: 'Izvezi magnet',
+		favorites: 'Izdvojene ikone',
+		filled: 'Zatvoreni otvori se popunjavaju bojom osnove.',
+		format3mf: '3MF · Delovi za bojenje',
+		formatPng: 'PNG · Providna pozadina',
+		formatStl: 'STL · Spojeni model',
+		formatSvg: 'SVG · Vektor',
+		front: 'Spreda',
+		frontHint: 'Prednji prikaz · Odgovara izvezenim konturama',
+		frontLabel: 'Prednji prikaz magneta {}',
+		help: 'Uputstvo',
+		helpBack:
+			'Zalepite magnetni list na ravnu zadnju stranu. Težina je procena za PLA.',
+		helpExport:
+			'Otvorite 3MF kao Bambu Studio projekat za bojenje svakog Logo part. Proverite štampač pre sečenja. STL je spojen i bez boja.',
+		helpIntro:
+			'Izaberite ikonu i podesite oblik, veličinu i boje. Podrazumevana osnova je 3 mm, a reljef 1 mm.',
+		helpOutline:
+			'Kontura dodaje ivicu od 2,5 mm i popunjava zatvorene otvore. Kvadratna i kružna osnova dozvoljavaju pomeranje u milimetrima.',
+		horizontal: 'Vodoravno pomeranje',
+		horizontalHint: 'Negativno: levo · Pozitivno: desno',
+		icon: 'Ikona',
+		iconColor: 'Boja ikone',
+		iconCount: 'Ikone: {}',
+		iconScale: 'Razmera ikone',
+		longestSide: 'Najduža strana',
+		magnetStyle: 'Stil magneta',
+		maintainerCredit: 'Napravio i održava s ♥ {}, član tima Simple Icons.',
+		miter: 'Oštri',
+		modelError:
+			'Model nije moguće napraviti. Podesite postavke i pokušajte ponovo.',
+		name: '3D magneti',
+		next: 'Sledeća stranica',
+		noContours: 'Ikona nema zatvorene konture za pravljenje modela.',
+		orbit: 'Prevucite za rotaciju · Pomerajte točkić za zumiranje',
+		outline: 'Kontura',
+		outlineDesc: 'Prati ikonu',
+		outlineHint: 'Podrazumevano: 2,5 mm.',
+		outlineJoin: 'Spoj uglova',
+		outlineWidth: 'Širina ivice',
+		overhang:
+			'Ikona prelazi osnovu. Smanjite razmeru, podesite pomeranje ili promenite oblik osnove.',
+		parts: 'Osnova + delovi ikone: {} · Dodelite boje u Bambu Studio',
+		pathCredit: 'Razdvajanje putanja pomoću {}',
+		pngHint: 'Providna pozadina · Najduža strana 2048 px',
+		position: 'Položaj ikone',
+		positionHint: 'Podesite vizuelni centar.',
+		presets: 'Unapred zadate boje',
+		previewLabel: '3D pregled magneta. Prevucite za rotaciju.',
+		previewUnavailable:
+			'3D pregled nije dostupan. Pređite na prednji prikaz. Izvoz je i dalje moguć.',
+		previous: 'Prethodna stranica',
+		printThickness: 'Debljina štampe',
+		radius: 'Poluprečnik uglova',
+		ready: '{} je spreman',
+		recenter: 'Centriraj',
+		reliefHeight: 'Visina reljefa',
+		resetOffsets: 'Poništi pomeranja',
+		resetView: 'Poništi prikaz',
+		results: 'Rezultati pretrage',
+		round: 'Zaobljeni',
+		searchIcons: 'Pretražite ikone',
+		size: 'Veličina',
+		sizeShape: 'Veličina i oblik',
+		square: 'Zaobljeni kvadrat',
+		squareDesc: 'Blagi uglovi',
+		stlHint: 'Bez boja · Uvoz u milimetrima',
+		svgHint: 'Stvarna veličina u milimetrima · Konture osnove i ikone',
+		swap: 'Zameni',
+		thickness: 'Debljina',
+		trySearch: 'Probajte drugi naziv brenda',
+		value: 'Vrednost za {}',
+		vertical: 'Uspravno pomeranje',
+		verticalHint: 'Negativno: dole · Pozitivno: gore',
+		view3d: '3D prikaz',
+		weight: 'Procenjena težina',
+		whiteBrand: 'Belo na boji brenda',
+	},
 	modal: {
 		aliases: 'Drugi nazivi',
 		color: 'Boja',
@@ -70,17 +467,16 @@ const translation: Internationalization = {
 		height: 'Visina',
 		invalidSettings:
 			'Koristite dimenzije 128–4096 px, ikonice 8–256 px i razmake 0–256 px. Ikonica sa marginama mora da stane na platno.',
-		loadError: 'Učitavanje ikonica nije uspelo. Pokušajte ponovo.',
 		loading: 'Učitavanje ikonica…',
 		originalSize: 'Izvoz u izvornoj veličini',
 		preview: 'Pregled',
 		reset: 'Vrati na početno',
-		retry: 'Pokušaj ponovo',
 		shuffleIcons: 'Sortiraj nasumično',
 		size: 'Veličina ikonica',
 		width: 'Širina',
 	},
 	preview: {
+		available: 'dostupne na simpleicons.org',
 		brand: 'Brend',
 		centered: 'Ikonica mora biti centrirana na (12, 12).',
 		collinear: 'Uklonite suvišni kolinearni segment.',
@@ -88,6 +484,8 @@ const translation: Internationalization = {
 		downloadSvg: 'Preuzmi SVG',
 		exportError: 'Izvoz slike nije uspeo. Pokušajte ponovo.',
 		fix: 'Popravi',
+		iconCount: 'Ikone brendova u SVG formatu ({})',
+		imageTitle: 'Pregled za {}',
 		invalidFile: 'Otpremite SVG datoteku koja sadrži putanju.',
 		invalidPath: 'Unesite ispravnu SVG putanju čija veličina nije nula.',
 		loadError: 'Učitavanje ikonica nije uspelo. Pokušajte ponovo.',

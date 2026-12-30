@@ -4,7 +4,6 @@ import {useSearchParams} from 'react-router';
 import {useFilteredIcons, useIcons} from '#atom';
 import {useI18n, useSizes} from '#hooks';
 import {searchIconCatalog} from '#icon-catalog/client.js';
-import componentLabels from '../../i18n/ui.js';
 
 function Search() {
 	const [parameters, setParameters] = useSearchParams();
@@ -21,7 +20,7 @@ function Search() {
 	const [icons, setIcons] = useIcons();
 	const [, setFilteredIcons] = useFilteredIcons();
 	const {isMobileSize} = useSizes();
-	const {i18n, languageCode} = useI18n();
+	const {i18n} = useI18n();
 	const [isInputFocused, setIsInputFocused] = useState(false);
 	const inputRef = useRef<HTMLInputElement>(null);
 
@@ -73,7 +72,7 @@ function Search() {
 				if (isActive)
 					setIcons((previous) => ({
 						...previous,
-						error: 'Could not search the icon list. Please try again.',
+						error: 'searchError',
 					}));
 			});
 		return () => {
@@ -101,7 +100,7 @@ function Search() {
 			/>
 			{searchText ? (
 				<button
-					aria-label={componentLabels[languageCode].global.clearSearch}
+					aria-label={i18n.global.clearSearch}
 					className="ui-search-clear"
 					type="button"
 					onClick={() => {

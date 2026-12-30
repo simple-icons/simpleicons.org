@@ -1,9 +1,8 @@
 import {IconArrowUpRight, IconChevronDown} from '@tabler/icons-react';
 import {CopyText} from '#components/ui/copy-text.js';
 import {ExternalLink} from '#components/ui/external-link.js';
-import {useColorScheme} from '#hooks';
+import {useColorScheme, useI18n} from '#hooks';
 import {getSimpleIconsCdnUrl} from '#utils';
-import {useCdnI18n} from './i18n.js';
 
 const media =
 	'https://raw.githubusercontent.com/LitoMore/simple-icons-cdn/main/media';
@@ -14,7 +13,7 @@ const notionUrl = getSimpleIconsCdnUrl('simpleicons', {
 const kandoUrl = getSimpleIconsCdnUrl('github', {color: 'white'});
 
 export default function OtherUsages() {
-	const {labels} = useCdnI18n();
+	const labels = useI18n().i18n.cdn;
 	const {isDark} = useColorScheme();
 	const guides = [
 		{
@@ -43,7 +42,7 @@ export default function OtherUsages() {
 		},
 		{
 			id: 'terminal',
-			title: 'Terminal · iTerm2',
+			title: `${labels.terminal} · iTerm2`,
 			href: 'https://iterm2.com/documentation-images.html',
 			image: `${media}/imgcat-screenshot.webp`,
 			width: 930,

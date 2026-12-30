@@ -1,4 +1,4 @@
-import {type Internationalization} from '#types';
+import type {Internationalization} from '#types';
 
 // Shared labels adapted from simple-icons/simple-icons-website-rs (CC0).
 const translation: Internationalization = {
@@ -11,12 +11,307 @@ const translation: Internationalization = {
 			'広告は Simple Icons の運営を支えています。ご理解ありがとうございます。',
 		unavailable: '通常はここに広告が表示されます',
 	},
-	catalog: {loading: '読み込み中'},
+	catalog: {
+		loadError: 'アイコンを読み込めませんでした。もう一度お試しください。',
+		loading: '読み込み中',
+		searchError: 'アイコン一覧を検索できませんでした。再試行してください。',
+	},
+	cdn: {
+		autoViewbox: 'viewBox をアイコンに合わせる',
+		brandColor: 'ブランドカラー',
+		build: 'アイコンのURLを作成します。',
+		buildHint: 'アイコンをカスタマイズし、結果をプロジェクトにコピーします。',
+		color: 'ライトモードの色',
+		colorDescription:
+			'オプション。3,4,6,8桁またはCSSカラーネームの16進数値を使用します。空の値または無効な値で、ブランドカラーを復元します。',
+		colorHint:
+			'# または CSS のカラー名で hexadecimal 値を入力します。ブランドカラーを使用するために、両方のフィールドを空にします。_ を 1 つのモードのブランド色を使用するために入れて下さい。',
+		customExample: 'CSSカラー名',
+		dark: 'ダーク',
+		darkColor: 'ダークモードの色',
+		darkDescription:
+			'prefers-color-scheme: darkのための任意色。_は、いずれかのモードでのブランドカラーを使用できます。',
+		defaultExample: 'ブランドカラー',
+		description: 'アイコンひとつ、URL ひとつ。すぐに使えます。',
+		elsewhere: 'その他の利用方法',
+		elsewhereHint:
+			'ブランドアイコンを日常のツールに持ち込む。上記のビルダーからURLをコピーするか、これらの例のいずれかで開始します。',
+		examples: 'それを使用するいくつかの方法',
+		examplesHint: 'ビルダーで試す例を選択します。',
+		format: 'コード形式',
+		github: 'GitHubで見る',
+		intrinsicSize: 'デフォルト',
+		intro:
+			'URL だけでどこでも Simple Icons を使えます。色やサイズ、ダークモードの設定にインストールは不要です。',
+		invalid:
+			'アイコン識別子内の文字と数字のみを使用します。サイズにプラス整数を入力するか、空白のままにします。',
+		legal:
+			'アイコンを使用する前に、Simple Iconsの法的免責事項をお読みください。',
+		light: 'ライト',
+		loadError:
+			'このアイコンをロードできません。識別子をチェックするか、もう一度お試しください。',
+		loading: 'ロードアイコン...',
+		open: 'SVGを開く',
+		openScreenshot: 'フルサイズのスクリーンショットを開く',
+		output: 'このアイコンを使用する',
+		parameters: 'URL パラメータ',
+		parametersHint: '任意変数が付いている1つのURL。',
+		previewHint:
+			'2つのバージョンを比較します。URL はシステムテーマに色を合わせます。',
+		readme: '完全な文書',
+		sameColor: 'ライトモードと同じ',
+		size: 'サイズ(px)',
+		sizeDescription:
+			'オプション。?size=24を使用して、比率を変更することなくサイズを変更します。&で複数のパラメータを組み合わせます。',
+		sizeExample: '余白の調整とサイズ変更',
+		slug: 'アイコン識別子 (slug)',
+		slugDescription:
+			'simpleicons や github などのアイコン識別子。アイコンの名前をクリックすると、そのアイコンが表示されます。',
+		slugHint:
+			'ブランドで検索したり、アイコン識別子を入力したりします。たとえば、simpleicons.',
+		terminal: 'ターミナル',
+		terminalBasic: 'ブランドカラー · viewBox',
+		terminalFit: 'viewBox をアイコンに合わせる',
+		terminalSized: 'viewBox をアイコンに合わせる · 48 px',
+		themeExample: 'ライト / ダーク',
+		traffic: {
+			dataServed: 'データ転送',
+			period: '過去30日間',
+			requests: 'HTTPリクエスト',
+			uniqueVisitors: 'ユニークビジター',
+		},
+		usageNavigation: '利用ガイドを選ぶ',
+		usages: {
+			kando: {
+				description:
+					'ラジアルメニューのアイコンのブランドと色をカスタマイズします。',
+				imageAlt:
+					'Kandoのアイコンピッカーは、Base64 / URLを使って白のGitHubアイコンをラジアルメニューに表示します。',
+				link: 'Kandoのアイコンテーマガイド',
+				steps: [
+					'Kandoのメニューエディタを開き、メニュー項目を選択し、アイコンピッカーを開きます。',
+					'アイコンのドロップダウンからBase64 / URLを選択します。',
+					'CDN の URL を貼り付けて確定します。白い GitHub アイコンの色を変えるには、white を16進数の色コードか CSS の色名に置き換えます。',
+				],
+				tip: 'Kandoはモノクロおよび着色されたSimple Iconsの主題を含んでいます。CDN URL を使用して、色を自分で設定します。',
+			},
+			notion: {
+				description:
+					'ページ、プロジェクト、およびコールアウトを認識可能なブランドアイコンにします。',
+				imageAlt:
+					'Notionのカスタムアイコンダイアログで、Simple Icons CDN URLを画像リンクフィールドに表示します。',
+				link: 'Notionのページのアイコンガイド',
+				steps: [
+					'Notionページの一番上に、アイコンを追加するか、既存のページアイコンをクリックするかを選択します。',
+					'画像のアップロードまたはカスタム画像タブを開き、CDNイメージURLをリンクフィールドに貼り付けます。',
+					'画面のアイコンとして使用する画像を確認します。このページ内の画像は、/image を入力し、同じURLを使用します。',
+					'コールアウトのアイコンを変更するには、アイコンをクリックし、同じ画像リンクを使用します。',
+				],
+				tip: 'この例では、prefers-color-scheme を使用します。固定色の場合は、ライトアイコンの暗いアイコンまたは/simpleicons/eeeに/simpleicons/111を使用します。',
+			},
+			raycast: {
+				description:
+					'アイコンを見つけて、キーボードを離れることなくCDNリンクをコピーします。',
+				imageAlt:
+					'Brand Icons 拡張機能により、Raycast でブランドのアイコンの検索可能なグリッドが表示されます。',
+				link: 'Raycast拡張子を取得する',
+				steps: [
+					'Raycast StoreからBrand Icons – simpleicons.org拡張子をインストールします。',
+					'Raycastを開き、ブランドを見つけるためにSearch Brand Iconsを実行します。',
+					'選択したアイコンのアクションを開き、cdn.simpleicons.orgリンクをコピーします。アプリやプロジェクトに貼り付けます。',
+				],
+				tip: 'また、拡張機能では、SVGのソースとブランドカラーを表示したり、ガイドライン、ソース、ライセンスを調べたりすることもできます。',
+			},
+			terminal: {
+				description: 'iTerm2 で iTerm2 のアイコンを imgcat で表示します。',
+				imageAlt:
+					'デフォルトのviewBox、viewBox、およびより大きなサイズのGoアイコンを表示する3つのimgcatコマンド。',
+				link: 'iTerm2 · imgcat',
+				steps: [
+					'iTerm2 を使用して、公式のインライン画像ドキュメントにリンクされている imgcat スクリプトを取得します。',
+					'以下のコマンドのいずれかを実行します。CDNから直接SVGをフェッチし、端末に表示します。',
+				],
+				tip: 'URL の部分としてシェルが & を解釈するように、URL の周りの引用符を使用します。これらの例では、imgcatと画像を表示できる端末が必要です。',
+			},
+		},
+		viewboxDescription:
+			'オプション。?viewbox=autoを使用して、デフォルトスクエアではなく、アイコンの形状にviewBoxを適応させます。',
+		viewboxHint: '一貫性のある視覚サイズのために空のスペースを外します。',
+	},
 	controls: {
 		cdnSource: 'Simple Icons CDN のソースコード',
 		iconLibrarySource: 'Simple Icons ライブラリのソースコード',
 		legalDisclaimer: '法的免責事項',
 		websiteSource: 'ウェブサイトのソースコード',
+	},
+	font: {
+		about: 'このツールについて',
+		aboutTitle: 'アイコンに広いスペースが必要な理由',
+		align: 'アライメント',
+		areaHelp:
+			'Unicodeは、カスタム文字の3つのプライベートエリアを予約します。フォントは、各コードの表示をアイコン化します。',
+		ascent: 'アセンダー',
+		auto: '自動幅',
+		aware:
+			'Kittyのプロトタイプはターミナル格子の各glyphを測定します。Fitを試してみると、その自然の割合で、幅の広いロゴが必要とするスペースがどのくらいあるかを見ることができます。',
+		awareDemo: 'Ratatuiデモ',
+		baseline: 'ベースライン',
+		bmp: '基本的な多言語平面には、6400 プライベートコードポイントが含まれています。4つの16進数の数字をサポートするアプリケーションに使用します。',
+		boxGuide: '箱は横および縦の調節の前にアイコンの幅そして直線を示します。',
+		building: '建築フォント...',
+		cap: '大文字の中央',
+		capHeight: '大文字の高さ',
+		cell: 'セルの幅',
+		cells: 'セル',
+		codeHelp:
+			'ターミナル格子のための最も近い全細胞への幅の円形。ワイドロゴは、デフォルトで7セルに収まるように縮小します。',
+		codeNote:
+			'Codeは全細胞を使用します。デフォルト幅は半分です。フォント設定のセル幅を調節して端末に合わせます。',
+		compare: '比較する',
+		conflicts: '重複したコードポイント',
+		content: 'フォントの内容',
+		copy: 'アイコンの文字のコピー',
+		cover: 'セル数を切り上げ',
+		custom: 'カスタムスタート...',
+		customHelp:
+			'1つのエリアに16進数の開始を入力します。最後のコードはアイコンのカウントから続きます。競合をチェックするフォントを選択します。',
+		descent: 'ディセンダー',
+		doubleNote: '一部の端末では、曖昧な文字を2つのセルにセットできます。',
+		download: 'ダウンロード',
+		drop: 'ここで静的TTFまたはOTFファイルをドラッグして、フォントを組み合わせます。ファイルがデバイスに残ります。',
+		em: '1 em',
+		end: '終了',
+		estimated: '推定値',
+		example: 'コンテキスト例',
+		experimental: '試験運用中',
+		exportDetails: '輸出情報',
+		file: 'ファイルを開く',
+		fileError:
+			'このフォントは読み込めません。別のTTFまたはOTFファイルを試してください。',
+		fit: 'アイコンに適応',
+		fitHelp:
+			'幅はアイコンの形状に従います。広いロゴは、テキストとともに高さを維持します。',
+		fitNote: '端末は、僅かな幅を丸めるか、アイコンの一部を切る場合があります。',
+		fontError:
+			'フォントを生成できません。フォントの設定をチェックするか、レイアウトをリセットします。',
+		fontFamily: 'フォントファミリー',
+		format: '形式',
+		free: '参照フォントと競合しません。',
+		grid: 'グリッド',
+		guide: 'Unicode リファレンス',
+		guides: 'ガイドライン',
+		halfGrid: 'グリッド · ½ em',
+		icons: 'アイコン',
+		iconsOnly: 'アイコンのみ',
+		intro:
+			'アイコンフォントをテキストフォントに合わせたり、単一のファイルで2つのフォントを結合したりします。',
+		invalid: '強調表示されたフォント設定を確認してください。',
+		invalidCells:
+			'プラス整数を入力するか、フィールドを無制限幅で空に残します。',
+		invalidRange:
+			'1つのプライベートエリアですべてのアイコンに合った16進数の開始を入力します。',
+		keepIcons: '代わりにアイコンを使用する',
+		keepText: 'オリジナルキャラクターをキープ',
+		layout: 'アイコンの配置',
+		learn: 'Unicode 専用FAQ',
+		license: 'フォントのライセンスは変更と使用を可能とすることを確認します。',
+		line: '行の中央',
+		lineGap: '行間',
+		loading: 'フォントを読む...',
+		maxCells: 'アイコンごとの最高のセル',
+		measurement:
+			'システムモノスペースメトリックは推定値です。正確なメトリックのフォントファイルを開きます。',
+		merged: '結合フォント',
+		mergeError:
+			'このフォントをマージできません。異なる静的フォントやエクスポートアイコンのみを試してください。',
+		mergeWarning:
+			'共有コードポイントでは、選択した文字が優先されます。他のコードは変更されません。',
+		metadataHelp:
+			'各フォントにはSimple Icons Font Metadata(SIFM)、OpenTypeメタテーブルのJSONレコードが含まれています。アイコンフィールドは、各識別子をUnicodeコードポイントと関連付け、カスタム範囲でも関連付けます。',
+		metadataMerge:
+			'参照フォントの元の文字をコンフリクトにしておくと、対応するアイコンはリストに含まれていません。',
+		metadataTitle: '識別子でアイコンを見つける',
+		metrics: 'フォントメトリクス',
+		monospace: 'システムの等幅フォント',
+		nearestEm: '1 em に最も近いセル数',
+		needFont: '静的 TTF または OTF を選択してマージします。',
+		none: 'マッチングフォントなし',
+		offsetX: '横のオフセット',
+		offsetY: '縦のオフセット',
+		omitted: 'この輸出から省略される',
+		one: 'シングル幅(1セル)',
+		oneCell: '1セル',
+		origin:
+			'Goロゴは、端末のバージョン番号の横に非常に小さく見えました。2つの代わりに5つの列で読みやすくなりました。ターミナルが次の文字の位置を判断するにはどうすればよいですか?',
+		original: 'Simple Icons',
+		originalHelp:
+			'同じバージョンとの互換性のために、Simple Icons Fontの現在の開始値を使用します。',
+		planeA:
+			'第15面にも65,534個の符号位置があります。第16面が使用中の場合はこちらをお試しください。',
+		planeB:
+			'第16面には65,534個の符号位置があります。まずこの面で全アイコンを収められる連続した空き領域を探します。',
+		preview: 'ライブプレビュー',
+		promptExample: '2列と5列を使用して、シェルプロンプトの同じGo文字。',
+		protocol: 'OSC 66 ドキュメント',
+		provided:
+			'SSH上で動作するアプリケーションは、ローカルフォントにアクセスできない可能性があります。コンパイル中に、SIFMからアイコンコードとセル幅を読み込むことができます。その後、OSC 66を介して必要なセルを要求することができます。1列の例では、アイコンごとのほとんどの7個のセルで使用されます。',
+		providedDemo: 'OSC 66デモ',
+		purpose:
+			'アイコンをテキストと整列し、フォールバックフォントをエクスポートしたり、両方のフォントをマージしたりするために、このジェネレータを使用します。ターミナル開発者は、LitoMoreによる2つの実験用のテストフォントを作成することもできます。',
+		range: 'Unicodeの範囲',
+		reference: '参照フォント',
+		regularHelp:
+			'すべてのアイコンは2つのセルを取ります。アイコンをリストに並べるために使用します。',
+		releaseHelp:
+			'各コードは、開始値とリスト内のアイコンの位置の合計です。アイコンの追加または削除は、その後のコードを変更することがあります。アイコンに永続コードを割り当てる予定です。それまでは、フォントとアイコンリストの同じバージョンを使用します。',
+		releases: 'アップグレードで何が起こるか?',
+		remapped: 'このフォントで新しい文字コードを使用します。',
+		reset: 'リセット',
+		restore: 'システムデフォルトを使用する',
+		sample: 'サンプルアイコン',
+		search: 'インストールされたフォントを検索する',
+		seven: '7セル',
+		size: 'アイコンサイズ',
+		start: '開始(16進数)',
+		status: 'このページの全ての機能は実験的です。',
+		style: 'フォントの種類',
+		suggest: '提案された開始の使用',
+		system: 'システムフォント',
+		systemError:
+			'ローカルフォントは使用できません。代わりにTTFまたはOTFファイルを開きます。',
+		terminalCheck: 'OSC 66との互換性をチェック',
+		terminalCompatibility: 'ターミナルの対応状況',
+		terminalHelp: 'ターミナルでCodeを使う',
+		terminalNote:
+			'SIFM.iconsのアイコン識別子とcmapのグリフを見つけます。hmtxのSIFM.cellWidthで幅を分割します。OSC 66で1列の場合、アイコンあたり最大7個のセルを使用します。レイアウトと変数 w の同じ番号を使用します。',
+		terminalProtocol:
+			'アプリケーションは、OSC 66でより多くの要求セルをすることができます。kitty と Contour は、このプロトコルをサポートしています。ターミナルfootは、幅のリクエストのみに対応しています。弊社のテストでは、Rex(サーバー1.0.1)、iTerm2 3.7.11beta2、Ghostty 1.4.0はシーケンスを無視し、アイコンを表示しなかった。',
+		terminalResult:
+			'Bが7の直下で現れた場合、幅は正しいです。2番目の行がABを表示すると、ターミナルはシーケンスを無視しました。この場合、テキストラベルを使用します。',
+		terminalSupport:
+			'ターミナルが追加のセルを予約できるかどうかを確認するために、例の横にあるターミナル互換性テストを開きます。',
+		terminalTest:
+			'Bash または Zsh でこのコマンドを実行して、X 用の 5 つのセルを予約します。アイコンフォントは必要ありません。',
+		terminalWidths:
+			'ブラウザは、フォントで指定された幅を使用します。多くの端末は、アイコンごとに1つまたは2つのセルだけを予約します。Goロゴを2枚と5枚のセルに同じフォントサイズで比較します。',
+		top: 'アセンダー',
+		tryCode: 'プレビュー · Code · 7セル',
+		tryFit: 'プレビュー · Fit',
+		two: '二重幅(2セル)',
+		unitsPerEm: 'em あたりの単位数',
+		unlimited: '無制限',
+		unsupported: '結合は色のglyphsなしで静的なTTFかOTFを要求します。',
+		useReference: '参照メトリックを適用する',
+		variantExample: 'Go アイコンはデフォルト設定で、Em は1セルあたりです。',
+		variantHelp:
+			'各バリアントは、異なる幅のルールで始まります。3つすべてをカスタマイズできます。',
+		versionNotice: '更新は、コード表示のアイコンを変更することがあります。',
+		warning:
+			'これらのコードは参照フォントにも存在します。これらの文字の Simple Icons を優先します。元のコードは変わりません。',
+		width: 'フリガナ',
+		widthNote: 'ターミナルは、各アイコンを1つの列として扱うことがあります。',
+		x: '小文字の中央',
+		xHeight: '小文字 x の高さ',
 	},
 	footer: {
 		iconMissing: 'アイコンがない？',
@@ -31,11 +326,115 @@ const translation: Internationalization = {
 		reportOutdated: '古いアイコンを報告',
 		submitRequest: 'リクエストを送信',
 	},
+	global: {
+		clearSearch: '検索をクリア',
+		close: '閉じる',
+		preview: 'プレビュー',
+		retry: '再試行',
+		settings: '設定',
+	},
 	header: {
 		iconPreviewer: 'プレビュー ジェネレーター',
 		openGraphGenerator: 'OpenGraph 画像ジェネレーター',
 	},
-	languageName: '日本語',
+	magnets: {
+		allIcons: 'すべてのアイコン',
+		baseBorder: '土台／縁',
+		baseColor: '土台の色',
+		baseThickness: '土台の厚さ',
+		bevel: '面取り',
+		blackWhite: '白黒',
+		brandWhite: '白地にブランド色',
+		building: '生成中…',
+		chooseIcon: 'アイコンを選択',
+		circle: '円形',
+		circleDesc: '円形の土台',
+		components:
+			'土台が {} 個に分かれています。縁を広げるか、四角または円形の土台を選んでつなげてください。',
+		customize: '調整と書き出し',
+		diameter: '直径',
+		exportCredit: '3MF 書き出し：{}',
+		exportError: '書き出しに失敗しました。再試行してください。',
+		exporting: '書き出し中…',
+		exportMagnet: 'マグネットを書き出す',
+		favorites: 'おすすめのアイコン',
+		filled: '閉じた隙間は土台の色で埋めます。',
+		format3mf: '3MF · 部品ごとに配色',
+		formatPng: 'PNG · 透明背景',
+		formatStl: 'STL · 結合モデル',
+		formatSvg: 'SVG · ベクター',
+		front: '正面',
+		frontHint: '正面図 · 書き出す輪郭と一致',
+		frontLabel: '{} マグネットの正面図',
+		help: '使い方',
+		helpBack:
+			'平らな裏面にマグネットシートを貼り付けます。重量は PLA での推定値です。',
+		helpExport:
+			'3MF を Bambu Studio のプロジェクトとして開き、各 Logo part に色を割り当てます。スライス前にプリンター設定を確認してください。STL は色のない結合モデルです。',
+		helpIntro:
+			'アイコンを選び、形・サイズ・色を調整します。土台は厚さ 3 mm、浮き彫りは高さ 1 mm が初期値です。',
+		helpOutline:
+			'輪郭は 2.5 mm の縁を追加し、閉じた隙間を埋めます。四角と円形ではミリメートル単位で位置を調整できます。',
+		horizontal: '横方向のずれ',
+		horizontalHint: '負の値：左 · 正の値：右',
+		icon: 'アイコン',
+		iconColor: 'アイコンの色',
+		iconCount: 'アイコン数：{}',
+		iconScale: 'アイコンの倍率',
+		longestSide: '最長辺',
+		magnetStyle: 'マグネットの形',
+		maintainerCredit:
+			'Simple Icons チームのメンバー {} が ♥ を込めて制作・メンテナンスしています。',
+		miter: '鋭角',
+		modelError:
+			'モデルを生成できませんでした。設定を調整して再試行してください。',
+		name: '3D マグネット',
+		next: '次のページ',
+		noContours: 'モデルを生成できる閉じた輪郭がありません。',
+		orbit: 'ドラッグで回転 · スクロールでズーム',
+		outline: '輪郭',
+		outlineDesc: 'アイコンに沿う',
+		outlineHint: '初期値は 2.5 mm。',
+		outlineJoin: '角の結合',
+		outlineWidth: '縁の幅',
+		overhang:
+			'アイコンが土台からはみ出しています。倍率・位置・土台の形を調整してください。',
+		parts: '土台 + {} 個のアイコン部品 · Bambu Studio で色を割り当て',
+		pathCredit: 'パスの分割：{}',
+		pngHint: '透明背景 · 最長辺 2048 px',
+		position: 'アイコンの位置',
+		positionHint: '見た目の中心を微調整します。',
+		presets: '配色プリセット',
+		previewLabel: 'マグネットの 3D プレビュー。ドラッグして回転できます。',
+		previewUnavailable:
+			'3D プレビューを表示できません。正面表示に切り替えてください。書き出しは可能です。',
+		previous: '前のページ',
+		printThickness: '印刷の厚さ',
+		radius: '角の半径',
+		ready: '{} の準備ができました',
+		recenter: '中央に戻す',
+		reliefHeight: '浮き彫りの高さ',
+		resetOffsets: '位置のずれをリセット',
+		resetView: '視点をリセット',
+		results: '検索結果',
+		round: '丸角',
+		searchIcons: 'アイコンを検索',
+		size: 'サイズ',
+		sizeShape: 'サイズと形状',
+		square: '角丸四角',
+		squareDesc: '丸みのある角',
+		stlHint: '色情報なし · ミリメートルで読み込み',
+		svgHint: 'ミリメートルの実寸 · 土台とアイコンの輪郭',
+		swap: '入れ替え',
+		thickness: '厚さ',
+		trySearch: '別のブランド名をお試しください',
+		value: '{}の値',
+		vertical: '縦方向のずれ',
+		verticalHint: '負の値：下 · 正の値：上',
+		view3d: '3D 表示',
+		weight: '推定重量',
+		whiteBrand: 'ブランド色地に白',
+	},
 	modal: {
 		aliases: '別名',
 		color: '色',
@@ -72,17 +471,16 @@ const translation: Internationalization = {
 		height: '高さ',
 		invalidSettings:
 			'キャンバスは 128–4096 px、アイコンは 8–256 px、間隔は 0–256 px にしてください。アイコンと余白がキャンバス内に収まる必要があります。',
-		loadError: 'アイコンを読み込めませんでした。もう一度お試しください。',
 		loading: 'アイコンを読み込み中…',
 		originalSize: '元のサイズで書き出し',
 		preview: 'プレビュー',
 		reset: 'リセット',
-		retry: '再試行',
 		shuffleIcons: 'ランダムに並べ替え',
 		size: 'アイコンのサイズ',
 		width: '幅',
 	},
 	preview: {
+		available: 'simpleicons.org で公開中',
 		brand: 'ブランド',
 		centered: 'アイコンの中心を (12, 12) にしてください。',
 		collinear: '同一直線上の不要な線分を削除してください。',
@@ -90,6 +488,8 @@ const translation: Internationalization = {
 		downloadSvg: 'SVG をダウンロード',
 		exportError: '画像を書き出せませんでした。もう一度お試しください。',
 		fix: '修正',
+		iconCount: '{} 個のブランドアイコン（SVG）',
+		imageTitle: '{} のプレビュー',
 		invalidFile: 'パスを含む SVG ファイルをアップロードしてください。',
 		invalidPath: 'サイズがゼロでない有効な SVG パスを入力してください。',
 		loadError: 'アイコンを読み込めませんでした。もう一度お試しください。',

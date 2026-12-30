@@ -229,10 +229,10 @@ function OpenGraph() {
 														setLoadAttempt(loadAttempt + 1);
 													}}
 												>
-													{labels.retry}
+													{i18n.global.retry}
 												</Button>
 											}
-											title={labels.loadError}
+											title={i18n.catalog.loadError}
 										/>
 									) : (
 										<>

@@ -5,7 +5,7 @@ import {
 	IconTypography,
 } from '@tabler/icons-react';
 import {Dialog} from '#components/ui/dialog.js';
-import {useLabels} from './labels.js';
+import {useI18n} from '#hooks';
 
 type LocalFont = {
 	fullName: string;
@@ -25,7 +25,8 @@ export default function FontSource({
 	readonly isSystem: boolean;
 	readonly onSelect: (file?: Promise<Blob>) => void;
 }) {
-	const t = useLabels();
+	const {i18n} = useI18n();
+	const t = i18n.font;
 	const input = useRef<HTMLInputElement>(null);
 	const [fonts, setFonts] = useState<LocalFont[]>([]);
 	const [query, setQuery] = useState('');
@@ -120,7 +121,7 @@ export default function FontSource({
 			{denied ? <p role="alert">{t.systemError}</p> : null}
 			<Dialog
 				isCloseVisible
-				closeLabel={t.close}
+				closeLabel={i18n.global.close}
 				footer={null}
 				isOpen={fonts.length > 0}
 				title={t.system}

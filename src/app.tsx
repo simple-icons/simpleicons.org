@@ -47,7 +47,7 @@ function App() {
 
 	useEffect(() => {
 		let isActive = true;
-		setIcons((previous) => ({...previous, error: undefined}));
+		setIcons(({data, version}) => ({data, version}));
 		const loadIconsData = async (brightnessMode_: BrightnessMode) => {
 			try {
 				const {version, icons: allIcons} =
@@ -59,7 +59,7 @@ function App() {
 				if (isActive)
 					setIcons((previous) => ({
 						...previous,
-						error: 'Could not load the icon list. Please try again.',
+						error: 'loadError',
 					}));
 			}
 		};

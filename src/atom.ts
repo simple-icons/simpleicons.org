@@ -13,7 +13,11 @@ import {
 	type PageLayout,
 } from '#types';
 
-const icons = atom<{data: Icon[]; version: string; error?: string}>({
+const icons = atom<{
+	data: Icon[];
+	version: string;
+	error?: 'loadError' | 'searchError';
+}>({
 	data: [],
 	version: '',
 });
@@ -60,8 +64,11 @@ export const useIconStyle = () => useAtom(iconStyle);
 const badgeStyle = atom('flat' as BadgeStyle);
 export const useBadgeStyle = () => useAtom(badgeStyle);
 
-const languageCode = atomWithStorage('languageCode', 'en' as LanguageCode);
-export const useLanguageCode = () => useAtom(languageCode);
+export const languageCodeAtom = atomWithStorage(
+	'languageCode',
+	'en' as LanguageCode,
+);
+export const useLanguageCode = () => useAtom(languageCodeAtom);
 
 const colorTheme = atomWithStorage('colorTheme', 'auto' as ColorTheme);
 export const useColorTheme = () => useAtom(colorTheme);

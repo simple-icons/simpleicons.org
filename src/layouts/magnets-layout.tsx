@@ -38,7 +38,7 @@ export default function MagnetsLayout() {
 					className="flex min-h-60 flex-col items-center justify-center gap-4 p-8 text-center"
 					role="alert"
 				>
-					<p>{i18n.openGraph.loadError}</p>
+					<p>{i18n.catalog.loadError}</p>
 					{catalog.error ? (
 						<button
 							className="ui-button"
@@ -47,7 +47,7 @@ export default function MagnetsLayout() {
 								requestIcons((value) => value + 1);
 							}}
 						>
-							{i18n.openGraph.retry}
+							{i18n.global.retry}
 						</button>
 					) : null}
 				</div>

@@ -1,149 +1,10 @@
-import {useLanguageCode} from '#atom';
+import {atom, useAtomValue} from 'jotai';
+import {unwrap} from 'jotai/utils';
+import {languageCodeAtom} from '#atom';
 import {gettext} from './_utils.i18n.js';
-import ar from './ar.i18n.js';
-import deCH from './de-ch.i18n.js';
-import deDE from './de-de.i18n.js';
-import elGR from './el-gr.i18n.js';
 import en from './en.i18n.js';
-import esES from './es-es.i18n.js';
-import fiFI from './fi-fi.i18n.js';
-import frFR from './fr-fr.i18n.js';
-import hiIN from './hi-in.i18n.js';
-import itIT from './it-it.i18n.js';
-import jaJP from './ja-jp.i18n.js';
-import koKR from './ko-kr.i18n.js';
-import nbNO from './nb-no.i18n.js';
-import nlNL from './nl-nl.i18n.js';
-import plPL from './pl-pl.i18n.js';
-import ptPT from './pt-pt.i18n.js';
-import roRO from './ro-ro.i18n.js';
-import ruRU from './ru-ru.i18n.js';
-import srCyrlRS from './sr-cyrl-rs.i18n.js';
-import srLatnRS from './sr-latn-rs.i18n.js';
-import svSE from './sv-se.i18n.js';
-import trTR from './tr-tr.i18n.js';
-import ukUA from './uk-ua.i18n.js';
-import zhHant from './zh-hant.i18n.js';
-import zh from './zh.i18n.js';
 
-export type Internationalization = {
-	advertisement: {
-		description: string;
-		label: string;
-		loading: string;
-		support: string;
-		unavailable: string;
-	};
-	catalog: {loading: string};
-	controls: {
-		cdnSource: string;
-		iconLibrarySource: string;
-		legalDisclaimer: string;
-		websiteSource: string;
-	};
-	footer: {
-		iconMissing: string;
-		iconOutdated: string;
-		line1: string;
-		line2: string;
-		line3: string;
-		madeWithLove: string;
-		reportOutdated: string;
-		submitRequest: string;
-	};
-	header: {
-		iconPreviewer: string;
-		openGraphGenerator: string;
-	};
-	languageName: string;
-	modal: {
-		aliases: string;
-		color: string;
-		copied: string;
-		copy: string;
-		download: string;
-		guidelines: string;
-		license: string;
-		source: string;
-		sourceAndGuidelines: string;
-		svgColored: string;
-		svgPath: string;
-		svgPlain: string;
-		title: string;
-	};
-	openGraph: {
-		apply: string;
-		canvas: string;
-		clipboardUnavailable: string;
-		copied: string;
-		copy: string;
-		copyError: string;
-		description: string;
-		download: string;
-		downloaded: string;
-		export: string;
-		exportError: string;
-		exportHint: string;
-		format: string;
-		gap: string;
-		height: string;
-		invalidSettings: string;
-		loadError: string;
-		loading: string;
-		originalSize: string;
-		preview: string;
-		reset: string;
-		retry: string;
-		shuffleIcons: string;
-		size: string;
-		width: string;
-	};
-	preview: {
-		brand: string;
-		centered: string;
-		collinear: string;
-		copyScreenshot: string;
-		downloadSvg: string;
-		exportError: string;
-		fix: string;
-		invalidFile: string;
-		invalidPath: string;
-		loadError: string;
-		moreSuggestions: string;
-		negativeZero: string;
-		path: string;
-		precision: string;
-		savePreview: string;
-		show: string;
-		size: string;
-		uploadSvg: string;
-	};
-	search: {
-		noIconsFound: string;
-		searchByBrand: string;
-	};
-	settings: {
-		actual: string;
-		actualTooltip: string;
-		contrast: string;
-		contrastTooltip: string;
-		language: string;
-		reset: string;
-		themeAuto: string;
-		themeDark: string;
-		themeLight: string;
-		zoom: string;
-	};
-	share: {
-		actionIntentText: string;
-		share: string;
-		yourMastodonInstance: string;
-	};
-	thirdParties: {
-		extensions: string;
-		libraries: string;
-	};
-};
+export type Internationalization = typeof en;
 
 export enum LanguageCode {
 	Arabic = 'ar',
@@ -173,34 +34,113 @@ export enum LanguageCode {
 	Ukrainian = 'uk-UA',
 }
 
-export const translations: Record<LanguageCode, Internationalization> = {
-	// The order here decides the order in the language switcher.
-	/* eslint-disable perfectionist/sort-objects -- The order here decides the order in the language switcher. */
-	[LanguageCode.English]: en,
-	[LanguageCode.Chinese]: zh,
-	[LanguageCode.ChineseTraditional]: zhHant,
-	[LanguageCode.Arabic]: ar,
-	[LanguageCode.Dutch]: nlNL,
-	[LanguageCode.Finnish]: fiFI,
-	[LanguageCode.French]: frFR,
-	[LanguageCode.German]: deDE,
-	[LanguageCode.GermanSwiss]: deCH,
-	[LanguageCode.Greek]: elGR,
-	[LanguageCode.Hindi]: hiIN,
-	[LanguageCode.Italian]: itIT,
-	[LanguageCode.Japanese]: jaJP,
-	[LanguageCode.Korean]: koKR,
-	[LanguageCode.NorwegianBokmal]: nbNO,
-	[LanguageCode.Polish]: plPL,
-	[LanguageCode.Portuguese]: ptPT,
-	[LanguageCode.Romanian]: roRO,
-	[LanguageCode.Russian]: ruRU,
-	[LanguageCode.SerbianCyrillic]: srCyrlRS,
-	[LanguageCode.SerbianLatin]: srLatnRS,
-	[LanguageCode.Spanish]: esES,
-	[LanguageCode.Swedish]: svSE,
-	[LanguageCode.Turkish]: trTR,
-	[LanguageCode.Ukrainian]: ukUA,
+type Locale = {
+	languageName: string;
+	load: () => Promise<{default: Internationalization}>;
+};
+
+export const translations: Record<LanguageCode, Locale> = {
+	/* eslint-disable perfectionist/sort-objects -- Preserve the language switcher order. */
+	[LanguageCode.English]: {
+		languageName: 'English',
+		load: async () => ({default: en}),
+	},
+	[LanguageCode.Chinese]: {
+		languageName: '简体中文',
+		load: async () => import('./zh.i18n.js'),
+	},
+	[LanguageCode.ChineseTraditional]: {
+		languageName: '繁體中文',
+		load: async () => import('./zh-hant.i18n.js'),
+	},
+	[LanguageCode.Arabic]: {
+		languageName: 'العربية',
+		load: async () => import('./ar.i18n.js'),
+	},
+	[LanguageCode.Dutch]: {
+		languageName: 'Nederlands',
+		load: async () => import('./nl-nl.i18n.js'),
+	},
+	[LanguageCode.Finnish]: {
+		languageName: 'Suomi',
+		load: async () => import('./fi-fi.i18n.js'),
+	},
+	[LanguageCode.French]: {
+		languageName: 'Français',
+		load: async () => import('./fr-fr.i18n.js'),
+	},
+	[LanguageCode.German]: {
+		languageName: 'Deutsch (Deutschland)',
+		load: async () => import('./de-de.i18n.js'),
+	},
+	[LanguageCode.GermanSwiss]: {
+		languageName: 'Deutsch (Schweiz)',
+		load: async () => import('./de-ch.i18n.js'),
+	},
+	[LanguageCode.Greek]: {
+		languageName: 'Ελληνικά',
+		load: async () => import('./el-gr.i18n.js'),
+	},
+	[LanguageCode.Hindi]: {
+		languageName: 'हिन्दी',
+		load: async () => import('./hi-in.i18n.js'),
+	},
+	[LanguageCode.Italian]: {
+		languageName: 'Italiano',
+		load: async () => import('./it-it.i18n.js'),
+	},
+	[LanguageCode.Japanese]: {
+		languageName: '日本語',
+		load: async () => import('./ja-jp.i18n.js'),
+	},
+	[LanguageCode.Korean]: {
+		languageName: '한국어',
+		load: async () => import('./ko-kr.i18n.js'),
+	},
+	[LanguageCode.NorwegianBokmal]: {
+		languageName: 'Norsk bokmål',
+		load: async () => import('./nb-no.i18n.js'),
+	},
+	[LanguageCode.Polish]: {
+		languageName: 'Polski',
+		load: async () => import('./pl-pl.i18n.js'),
+	},
+	[LanguageCode.Portuguese]: {
+		languageName: 'Português',
+		load: async () => import('./pt-pt.i18n.js'),
+	},
+	[LanguageCode.Romanian]: {
+		languageName: 'Română',
+		load: async () => import('./ro-ro.i18n.js'),
+	},
+	[LanguageCode.Russian]: {
+		languageName: 'Русский',
+		load: async () => import('./ru-ru.i18n.js'),
+	},
+	[LanguageCode.SerbianCyrillic]: {
+		languageName: 'Српски (ћирилица)',
+		load: async () => import('./sr-cyrl-rs.i18n.js'),
+	},
+	[LanguageCode.SerbianLatin]: {
+		languageName: 'Srpski (latinica)',
+		load: async () => import('./sr-latn-rs.i18n.js'),
+	},
+	[LanguageCode.Spanish]: {
+		languageName: 'Español',
+		load: async () => import('./es-es.i18n.js'),
+	},
+	[LanguageCode.Swedish]: {
+		languageName: 'Svenska',
+		load: async () => import('./sv-se.i18n.js'),
+	},
+	[LanguageCode.Turkish]: {
+		languageName: 'Türkçe',
+		load: async () => import('./tr-tr.i18n.js'),
+	},
+	[LanguageCode.Ukrainian]: {
+		languageName: 'Українська',
+		load: async () => import('./uk-ua.i18n.js'),
+	},
 	/* eslint-enable perfectionist/sort-objects */
 };
 
@@ -210,8 +150,20 @@ export function resolveLanguageCode(value: unknown): LanguageCode {
 		: LanguageCode.English;
 }
 
-export const useI18n = () => {
-	const [storedLanguageCode] = useLanguageCode();
-	const languageCode = resolveLanguageCode(storedLanguageCode);
-	return {gettext, i18n: translations[languageCode], languageCode};
-};
+const english = {gettext, i18n: en, languageCode: LanguageCode.English};
+const translationAtom = atom(async (get) => {
+	const languageCode = resolveLanguageCode(get(languageCodeAtom));
+	try {
+		const {default: i18n} = await translations[languageCode].load();
+		return {gettext, i18n, languageCode};
+	} catch {
+		return english;
+	}
+});
+
+// Keep the current language and page state while the next dictionary loads.
+const activeTranslation = unwrap(
+	translationAtom,
+	(previous) => previous ?? english,
+);
+export const useI18n = () => useAtomValue(activeTranslation);

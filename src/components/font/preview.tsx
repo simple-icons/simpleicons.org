@@ -3,6 +3,7 @@ import {IconChevronDown, IconInfoCircle, IconSearch} from '@tabler/icons-react';
 import {useMediaQuery} from '@uidotdev/usehooks';
 import {CopyText} from '#components/ui/copy-text.js';
 import {Dialog} from '#components/ui/dialog.js';
+import {useI18n} from '#hooks';
 import {type Icon} from '#types';
 import {PromptExample} from './about.js';
 import {runFontTask} from './client.js';
@@ -14,7 +15,6 @@ import {
 	hasValidSettings,
 	layoutGlyph,
 } from './engine.js';
-import {useLabels} from './labels.js';
 
 function Picker({
 	start,
@@ -29,7 +29,8 @@ function Picker({
 }) {
 	const [open, setOpen] = useState(false);
 	const [query, setQuery] = useState('');
-	const t = useLabels();
+	const {i18n} = useI18n();
+	const t = i18n.font;
 	const matches = open
 		? icons
 				.filter((icon) =>
@@ -55,7 +56,7 @@ function Picker({
 			</button>
 			<Dialog
 				isCloseVisible
-				closeLabel={t.close}
+				closeLabel={i18n.global.close}
 				footer={null}
 				isOpen={open}
 				title={t.sample}
@@ -178,7 +179,8 @@ function usePreview(build: Build, selected: Icon) {
 const widthTest = String.raw`printf '1234567\nA\033]66;w=5;X\007B\n'`;
 
 function TerminalSupport({icons}: {readonly icons: Icon[]}) {
-	const t = useLabels();
+	const {i18n} = useI18n();
+	const t = i18n.font;
 	const [isOpen, setIsOpen] = useState(false);
 	const go = isOpen && icons.find(({slug}) => slug === 'go');
 	return (
@@ -196,7 +198,7 @@ function TerminalSupport({icons}: {readonly icons: Icon[]}) {
 			</button>
 			<Dialog
 				isCloseVisible
-				closeLabel={t.close}
+				closeLabel={i18n.global.close}
 				footer={null}
 				isOpen={isOpen}
 				title={t.terminalCompatibility}
@@ -235,8 +237,9 @@ function WidthReadout({
 	readonly advance: number;
 	readonly settings: Build['settings'];
 }) {
-	const t = useLabels();
+	const {i18n} = useI18n();
 	if (settings.style === 'regular') return null;
+	const t = i18n.font;
 	const em = advance / settings.metrics.unitsPerEm;
 	const cells = advance / settings.metrics.cell;
 	return (
@@ -262,7 +265,7 @@ export default function Preview({
 	readonly build: Build;
 	readonly reference: string;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const isCompact = useMediaQuery('(max-width: 740px), (max-height: 680px)');
 	const [contextOverride, setContextOverride] = useState<boolean>();
 	const isContextOpen = contextOverride ?? !isCompact;

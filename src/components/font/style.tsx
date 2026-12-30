@@ -1,6 +1,7 @@
 import {useMemo, useState} from 'react';
 import {IconInfoCircle} from '@tabler/icons-react';
 import {useSearchParams} from 'react-router';
+import {useI18n} from '#hooks';
 import {
 	type Glyph,
 	type Settings,
@@ -12,7 +13,6 @@ import {
 	osc66MaxCells,
 	parseMaxCells,
 } from './engine.js';
-import {useLabels} from './labels.js';
 
 const osc66Limit = String(osc66MaxCells);
 
@@ -87,7 +87,7 @@ function WidthExample({
 	readonly icon: Glyph;
 	readonly variant: Variant;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const {cell, unitsPerEm} = iconMetrics;
 	const settings = defaultSettings(iconMetrics, variant);
 	const {top: baseline} = alignmentBox(settings);
@@ -136,7 +136,7 @@ export function StylePicker({
 	readonly example: Glyph | undefined;
 	readonly onChange: (value: string) => void;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div className="fg-style">
@@ -196,7 +196,7 @@ export function CodeControls({
 	readonly limit: string;
 	readonly onChange: (value: string) => void;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const isValid = !Number.isNaN(parseMaxCells(limit));
 	return (
 		<section className="fg-limit">

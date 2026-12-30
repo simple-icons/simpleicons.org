@@ -1,8 +1,8 @@
 import {useEffect, useRef, useState} from 'react';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {useI18n} from '#hooks';
 import type {MagnetModel, MagnetSettings} from './geometry.js';
-import {useMagnetI18n} from './i18n.js';
 import {createPreviewGeometry} from './preview-geometry.js';
 import {createPreviewLighting} from './preview-lighting.js';
 import {createPreviewMaterials} from './preview-materials.js';
@@ -35,7 +35,7 @@ export default function Preview({
 	readonly isFront: boolean;
 	readonly reset: number;
 }) {
-	const {labels} = useMagnetI18n();
+	const labels = useI18n().i18n.magnets;
 	const hostRef = useRef<HTMLDivElement>(null);
 	const resetViewRef = useRef<() => void>(undefined);
 	const [error, setError] = useState(false);

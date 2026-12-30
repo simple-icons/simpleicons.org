@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {IconArrowUpRight} from '@tabler/icons-react';
 import {Dialog} from '#components/ui/dialog.js';
+import {useI18n} from '#hooks';
 import {
 	type Glyph,
 	alignmentBox,
@@ -8,10 +9,9 @@ import {
 	iconMetrics,
 	layoutGlyph,
 } from './engine.js';
-import {useLabels} from './labels.js';
 
 export function PromptExample({icon}: {readonly icon: Glyph}) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	return (
 		<div
 			aria-label={t.promptExample}
@@ -57,7 +57,7 @@ type AboutProps = {
 };
 
 function Background({icons, onPreview}: AboutProps) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const go = icons.find(({slug}) => slug === 'go');
 	const projects = [
 		{
@@ -122,7 +122,8 @@ function Background({icons, onPreview}: AboutProps) {
 }
 
 export default function About({icons, onPreview}: AboutProps) {
-	const t = useLabels();
+	const {i18n} = useI18n();
+	const t = i18n.font;
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<>
@@ -138,7 +139,7 @@ export default function About({icons, onPreview}: AboutProps) {
 			</button>
 			<Dialog
 				isCloseVisible
-				closeLabel={t.close}
+				closeLabel={i18n.global.close}
 				footer={null}
 				isOpen={isOpen}
 				title={t.aboutTitle}

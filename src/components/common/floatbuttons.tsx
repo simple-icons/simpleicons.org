@@ -3,7 +3,7 @@ import {Popover as BasePopover} from '@base-ui/react/popover';
 import {IconCheck, IconLink, IconShare, IconX} from '@tabler/icons-react';
 import {QRCodeSVG} from 'qrcode.react';
 import Draggable from 'react-draggable';
-import {useIcons, useLanguageCode} from '#atom';
+import {useIcons} from '#atom';
 import BrandIcon from '#components/common/brand-icon.js';
 import {ExternalLink} from '#components/ui/external-link.js';
 import {Tooltip} from '#components/ui/popover.js';
@@ -12,7 +12,6 @@ import {useColorScheme, useI18n, useSizes} from '#hooks';
 import {LanguageCode} from '#types';
 import {getShareUrl} from '#utils';
 import isPublicDomain from '#vendor/is-public-domain.js';
-import componentLabels from '../../i18n/ui.js';
 
 function Icon({slug, color}: {readonly slug: string; readonly color?: string}) {
 	const {isDark, iconFg} = useColorScheme();
@@ -151,9 +150,8 @@ export default function FloatButtons() {
 	const [linkCopied, setLinkCopied] = useState(false);
 	const [position, setPosition] = useState<[number, number]>([0, 0]);
 	const [icons] = useIcons();
-	const [languageCode] = useLanguageCode();
 	const {innerHeight, innerWidth} = useSizes();
-	const {i18n, gettext} = useI18n();
+	const {i18n, gettext, languageCode} = useI18n();
 	const {colorScheme} = useColorScheme();
 	useEffect(() => {
 		if (!linkCopied) return;
@@ -205,11 +203,7 @@ export default function FloatButtons() {
 			>
 				<BasePopover.Root open={open} onOpenChange={setOpen}>
 					<BasePopover.Trigger
-						aria-label={
-							open
-								? componentLabels[languageCode].global.close
-								: i18n.share.share
-						}
+						aria-label={open ? i18n.global.close : i18n.share.share}
 						className="ui-share-toggle"
 					>
 						{open ? (

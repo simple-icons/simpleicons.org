@@ -8,8 +8,8 @@ import {
 	SlidersHorizontal,
 	Square,
 } from 'lucide-react';
+import {useI18n} from '#hooks';
 import type {MagnetSettings} from './geometry.js';
-import {useMagnetI18n} from './i18n.js';
 
 const styles = [
 	{value: 'outline', description: 'outlineDesc', Icon: Shapes},
@@ -38,7 +38,8 @@ export function Slider({
 	readonly onChange: (value: number) => void;
 	readonly hint?: string;
 }) {
-	const {labels, gettext} = useMagnetI18n();
+	const {i18n, gettext} = useI18n();
+	const labels = i18n.magnets;
 	return (
 		<label className="slider-field">
 			<span className="field-heading">
@@ -89,7 +90,7 @@ export function ShapeControls({
 	readonly settings: MagnetSettings;
 	readonly onChange: (settings: MagnetSettings) => void;
 }) {
-	const {labels} = useMagnetI18n();
+	const labels = useI18n().i18n.magnets;
 	const styleLabels = {
 		outline: labels.outline,
 		square: labels.square,

@@ -13,10 +13,9 @@ import {ExternalLink} from '#components/ui/external-link.js';
 import {SegmentedControl} from '#components/ui/form.js';
 import {useSurfaceTheme} from '#components/ui/theme.js';
 import {simpleIconsCdnRepository} from '#constants';
-import {useColorScheme, useSearcher} from '#hooks';
+import {useColorScheme, useI18n, useSearcher} from '#hooks';
 import {type Icon} from '#types';
 import {getSimpleIconsCdnUrl} from '#utils';
-import {useCdnI18n} from './i18n.js';
 import OtherUsages from './other-usages.js';
 import Traffic from './traffic.js';
 
@@ -100,7 +99,8 @@ function RemoteIcon({
 	readonly title: string;
 	readonly size: string;
 }) {
-	const {labels} = useCdnI18n();
+	const {i18n} = useI18n();
+	const labels = i18n.cdn;
 	const [state, setState] = useState<'loading' | 'loaded' | 'failed'>(
 		'loading',
 	);
@@ -115,7 +115,7 @@ function RemoteIcon({
 							setState('loading');
 						}}
 					>
-						{labels.retry}
+						{i18n.global.retry}
 					</button>
 				</div>
 			) : (
@@ -147,7 +147,8 @@ function RemoteIcon({
 }
 
 export default function Cdn() {
-	const {labels} = useCdnI18n();
+	const {i18n} = useI18n();
+	const labels = i18n.cdn;
 	const {isDark} = useColorScheme();
 	const searcher = useSearcher();
 	const [options, setOptions] = useState(defaults);
@@ -348,7 +349,7 @@ export default function Cdn() {
 						</label>
 						<p className="cdn-field-hint">{labels.viewboxHint}</p>
 					</div>
-					<div aria-label={labels.preview} className="cdn-previews">
+					<div aria-label={i18n.global.preview} className="cdn-previews">
 						<div className="cdn-preview-pair">
 							{(['light', 'dark'] as const).map((mode) => (
 								<div
@@ -385,7 +386,7 @@ export default function Cdn() {
 								{value: 'url', label: 'URL'},
 								{value: 'html', label: 'HTML'},
 								{value: 'markdown', label: 'Markdown'},
-								{value: 'terminal', label: 'Terminal'},
+								{value: 'terminal', label: labels.terminal},
 							]}
 							value={format}
 							onChange={setFormat}

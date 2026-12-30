@@ -15,7 +15,7 @@
 		"dev": "vite",
 		"lint": "xo",
 		"build": "vite build",
-		"test": "node --test build/icon-catalog.test.mjs build/font.test.mjs && node --run build && node --test build/icon-files.test.mjs && node --run lint",
+		"test": "node --test build/icon-catalog.test.mjs build/font.test.mjs build/i18n.test.mjs && node --run build && node --test build/icon-files.test.mjs && node --run lint",
 		"deps": "VITE_ENABLE_VISUALIZER=true npm run build",
 		"preview": "vite preview",
 		"serve": "vite serve dist/",

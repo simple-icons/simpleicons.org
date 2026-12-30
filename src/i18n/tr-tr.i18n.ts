@@ -1,4 +1,4 @@
-import {type Internationalization} from '#types';
+import type {Internationalization} from '#types';
 
 // Shared labels adapted from simple-icons/simple-icons-website-rs (CC0).
 const translation: Internationalization = {
@@ -11,12 +11,306 @@ const translation: Internationalization = {
 			'Reklamlar Simple Icons’u desteklemeye yardımcı olur. Anlayışınız için teşekkürler.',
 		unavailable: 'Normalde burada bir reklam görünür',
 	},
-	catalog: {loading: 'Yükleniyor'},
+	catalog: {
+		loadError: 'Simgeler yüklenemedi. Lütfen yeniden deneyin.',
+		loading: 'Yükleniyor',
+		searchError: 'Simge listesinde arama yapılamadı. Lütfen tekrar deneyin.',
+	},
+	cdn: {
+		autoViewbox: 'viewBox değerini simgeye uyarla',
+		brandColor: 'Marka rengi',
+		build: 'Simge URL’si oluşturun',
+		buildHint: 'Simgeyi özelleştirip bağlantıyı projenize kopyalayın.',
+		color: 'Açık tema rengi',
+		colorDescription:
+			'Seçmeli. 3, 4, 6 veya 8 basamak veya bir CSS renk isminin bir hexadecimal değerini kullanın. Bir boş veya geçersiz bir değer marka rengini geri döndürür.',
+		colorHint:
+			'# olmadan onaltılık değer veya CSS renk adı girin. Marka rengi için iki alanı da boş bırakın ya da tek bir temada _ kullanın.',
+		customExample: 'CSS renk adları',
+		dark: 'Koyu',
+		darkColor: 'Koyu tema rengi',
+		darkDescription:
+			"prefers-color-scheme: dark için Seçmeli renkler. _'yi her iki modda marka rengi için kullanın.",
+		defaultExample: 'Marka rengi',
+		description: 'Bir simge. Bir URL. Kullanıma hazır.',
+		elsewhere: 'Diğer kullanımlar',
+		elsewhereHint:
+			'Marka simgelerini günlük araçlarınıza ekleyin. Yukarıdaki URL’yi kopyalayın veya bir örnek seçin.',
+		examples: 'Kullanım örnekleri',
+		examplesHint: 'Denemek için bir örnek seçin.',
+		format: 'Kod biçimi',
+		github: 'GitHub’da görüntüle',
+		intrinsicSize: 'Varsayılan',
+		intro:
+			'Simple Icons simgelerini bir URL ile her yerde kullanın. Renkleri ve boyutu ayarlayın, koyu temaya uyarlayın. Kurulum gerekmez.',
+		invalid:
+			'Simge kimliğinde yalnızca harf ve rakam kullanın. Boyutu boş bırakın veya pozitif bir tam sayı girin.',
+		legal:
+			'ikonları kullanmadan önce, lütfen Simple Icons yasal feragati okuyun.',
+		light: 'Açık',
+		loadError: 'Simge yüklenemedi. Kimliği kontrol edip tekrar deneyin.',
+		loading: 'Simge yükleniyor…',
+		open: 'SVG’yi aç',
+		openScreenshot: 'Ekran görüntüsünü tam boyutta aç',
+		output: 'Bu simgeyi kullan',
+		parameters: 'URL parametreleri',
+		parametersHint: 'Seçmeli parametrelerle bir URL.',
+		previewHint:
+			'İki görünümü karşılaştırın. URL, renkleri sistem temasına göre değiştirir.',
+		readme: 'Tam dokümantasyon',
+		sameColor: 'Açık temayla aynı',
+		size: 'Boyut (px)',
+		sizeDescription:
+			"Seçmeli. ?size=24'i, oranları değiştirmeden boyut değiştirmek için kullanın. & ile birkaç parametre birleştirin.",
+		sizeExample: 'Sığdır ve boyutlandır',
+		slug: 'Simge kimliği (slug)',
+		slugDescription:
+			'Örneğin simpleicons veya github. Onu bulmak için galeride bir ikon adı üzerine tıklayın.',
+		slugHint: 'Marka arayın veya simpleicons gibi bir kimlik girin.',
+		terminal: 'Terminal',
+		terminalBasic: 'Marka rengi · viewBox',
+		terminalFit: 'viewBox değerini simgeye uyarla',
+		terminalSized: 'viewBox değerini simgeye uyarla · 48 px',
+		themeExample: 'Açık / Koyu',
+		traffic: {
+			dataServed: 'aktarılan veri',
+			period: 'Son 30 gün',
+			requests: 'HTTP isteği',
+			uniqueVisitors: 'tekil ziyaretçi',
+		},
+		usageNavigation: 'Kullanım kılavuzu seçin',
+		usages: {
+			kando: {
+				description:
+					'Markayı ve ikonların rengini radial menülerinizde özelleştirin.',
+				imageAlt:
+					"Kando'un ikon seçimi, Base64 / URL'u bir radial menüde beyaz bir GitHub ikonunu görüntülemek için kullanıyor.",
+				link: "Kando'un ikon teması rehberi",
+				steps: [
+					'Kando menü düzenleyicisinde bir öğe seçip simge seçiciyi açın.',
+					'Simge temaları listesinden Base64 / URL seçin.',
+					'CDN URL’sini yapıştırıp onaylayın. GitHub simgesinin rengini değiştirmek için white yerine onaltılık değer veya CSS renk adı girin.',
+				],
+				tip: 'Kando, monokrom ve renkli Simple Icons temaları içerir. Kendinizi renk ayarlamak için bir CDN URL kullanın.',
+			},
+			notion: {
+				description:
+					'sayfalara, projeler verin ve tanınabilir bir marka ikonunu arayın.',
+				imageAlt:
+					"Notion'un görüntü bağlantı alanında bir Simple Icons CDN URL ile özel-icon dialog.",
+				link: "Notion'un sayfası ikon rehberi",
+				steps: [
+					'Bir Notion sayfasının başında, ikonu seçin veya mevcut sayfa ikonuna tıklayın.',
+					"Görüntü yükleme veya özel görüntü sekmesini açın, sonra bağlantı alanına bir CDN görüntü URL'yi yapıştırın.",
+					"Görüntüyü sayfa ikonu olarak kullanmak için onaylayın. Sayfanın içinde bir görüntü için, tip /image ve aynı URL'yi kullanın.",
+					'Bir çağrının ikonunu değiştirmek için, simgeye tıklayın ve aynı görüntü bağlantısını kullanın.',
+				],
+				tip: "Bu örnek prefers-color-scheme kullanıyor. Sabit bir renk için, /simpleicons/111'i karanlık bir ikon veya /simpleicons/eee için bir ışık ikonu için kullanın.",
+			},
+			raycast: {
+				description:
+					'Bir ikon bul ve CDN bağlantısını klavyeden ayrılmadan kopyalayın.',
+				imageAlt:
+					"Brand Icons, Raycast'de marka ikonlarının bir aramalı ızgarasını gösteriyor.",
+				link: 'Raycast uzantısını alın',
+				steps: [
+					"Brand Icons – simpleicons.org uzantısını Raycast Store'dan yükleyin.",
+					'Raycast’i açıp Search Brand Icons komutuyla bir marka arayın.',
+					'Seçilmiş ikonun eylemlerini açın ve cdn.simpleicons.org bağlantısını kopyalayın. Uygulamanıza veya projeye yapıştırın.',
+				],
+				tip: 'uzatma ayrıca SVG kaynağı ve marka renklerini görüntülemek ve kopyalamanıza ve yönergeleri, kaynakları ve lisansları incelemenize olanak sağlar.',
+			},
+			terminal: {
+				description: 'iTerm2 içinde imgcat ile simgeleri gösterin.',
+				imageAlt:
+					'imgcat komutları, Go simgesini varsayılan viewBox ile gösterir, bir viewBox ve daha büyük bir boyut.',
+				link: 'iTerm2 · imgcat',
+				steps: [
+					'iTerm2 kullanın ve resmi görüntü dokümanlarında bağlantılı imgcat senaryoyu alın.',
+					"Aşağıdaki komutlardan birini çalıştırın. Her biri SVG'i doğrudan CDN'den getirir ve terminalde gösterir.",
+				],
+				tip: "URL'nin etrafında alıntılar kullanın, böylece kabuk URL'nin bir parçası olarak & yorumluyor. Bu örnekler imgcat ve görüntüler gösterebilen bir terminal gerektirir.",
+			},
+		},
+		viewboxDescription:
+			"Seçmeli. ?viewbox=auto'ü viewBox'u varsayılan meydan yerine ikon şekline adapte etmek için kullanın.",
+		viewboxHint: 'Görsel boyutu eşitlemek için boşluğu kaldırın.',
+	},
 	controls: {
 		cdnSource: 'Simple Icons CDN kaynak kodu',
 		iconLibrarySource: 'Simple Icons kitaplığının kaynak kodu',
 		legalDisclaimer: 'Yasal Sorumluluk Reddi',
 		websiteSource: 'Web sitesinin kaynak kodu',
+	},
+	font: {
+		about: 'Bu araç hakkında',
+		aboutTitle: 'Bir simgeye neden daha fazla alan ayıralım?',
+		align: 'Hizalama',
+		areaHelp:
+			'Unicode, özel karakterler için üç özel kullanım alanı sağlar. Bir font her kodun hangi ikon olduğuna karar verir.',
+		ascent: 'Üst uzantı',
+		auto: 'Otomatik',
+		aware:
+			"Kitty prototipi terminal ızgarasında her bir roglif ölçer. Fit'yi doğal oranlarda geniş bir logonun ne kadar ihtiyacı olduğunu görmek için deneyin.",
+		awareDemo: 'Ratatui demo',
+		baseline: 'Taban çizgisi',
+		bmp: 'Temel dilli uçak 6400 özel kod noktaları içerir. Sadece dört hexadecimal basamaklarını destekleyen uygulamalar için kullanın.',
+		boxGuide: 'Kutu, kaydırmadan önceki genişliği ve hizalamayı gösterir.',
+		building: 'Yazı tipi oluşturuluyor…',
+		cap: 'Büyük harf merkezi',
+		capHeight: 'Büyük harf yüksekliği',
+		cell: 'Hücre genişliği',
+		cells: 'hücre',
+		codeHelp:
+			'Terminal şebekeleri için en yakın tüm hücreye genişlik turları. Geniş logolar, varsayılan olarak 7 hücreye sığmak için küçülür.',
+		codeNote:
+			'Code tüm hücreleri kullanır. Varsayılan genişlik yarım bir elçidir. Terminali eşleştirmek için font ayarlarındaki hücre genişliğini ayarlayın.',
+		compare: 'Karşılaştır',
+		conflicts: 'çakışan kod noktası',
+		content: 'Yazı tipi içeriği',
+		copy: 'Simge karakterini kopyala',
+		cover: 'Tam hücreye yukarı yuvarla',
+		custom: 'Özel başlangıç…',
+		customHelp:
+			'Bir hexadecimal tek bir alanda başlar. Son kod ikon hesabından takip eder. Çatışmaları kontrol etmek için bir font seçin.',
+		descent: 'Alt uzantı',
+		doubleNote:
+			'Bazı terminaller iki hücreye belirsiz karakterleri belirlemenize izin verir.',
+		download: 'İndir',
+		drop: 'Birleştirmek için statik TTF veya OTF sürükleyin. Dosyalar cihazınızda kalır.',
+		em: '1 em',
+		end: 'Bitiş',
+		estimated: 'Tahmini',
+		example: 'Metin içinde',
+		experimental: 'Deneysel',
+		exportDetails: 'Dışa aktarma ayrıntıları',
+		file: 'Dosya aç',
+		fileError: 'Yazı tipi okunamadı. Başka bir TTF veya OTF deneyin.',
+		fit: 'Simgeye sığdır',
+		fitHelp:
+			'Genişlik, ikonun şeklini takip eder. Geniş logolar yüksekliğini metin ile tutar.',
+		fitNote: 'Terminal, kesikli genişlikler veya ikonun bir kısmını kesebilir.',
+		fontError:
+			'Yazı tipi oluşturulamadı. Ölçüleri kontrol edin veya düzeni sıfırlayın.',
+		fontFamily: 'Yazı tipi ailesi',
+		format: 'Biçim',
+		free: 'Referans yazı tipiyle çakışma yok.',
+		grid: 'Izgara',
+		guide: 'Aralık kılavuzu',
+		guides: 'Kılavuzlar',
+		halfGrid: 'Izgara · ½ em',
+		icons: 'simge',
+		iconsOnly: 'Yalnızca simgeler',
+		intro:
+			'Simge yazı tipini metinle hizalayın veya iki yazı tipini tek bir dosyada birleştirin.',
+		invalid: 'İşaretli ölçüleri kontrol edin.',
+		invalidCells:
+			'Pozitif bir tam sayı girin veya sınırı kaldırmak için alanı boş bırakın.',
+		invalidRange:
+			'Bir hexadecimal, özel kullanım alanında tüm simgelere uymaya başlar.',
+		keepIcons: 'Simgeleri kullan',
+		keepText: 'Özgün karakterleri koru',
+		layout: 'Simge düzeni',
+		learn: 'Unicode özel kullanım SSS',
+		license:
+			'Lisansın değişikliklere ve kullanım amacınıza izin verdiğini doğrulayın.',
+		line: 'Satır merkezi',
+		lineGap: 'Satır aralığı',
+		loading: 'Yazı tipi okunuyor…',
+		maxCells: 'Simge başına en fazla hücre',
+		measurement: 'Sistem ölçüleri tahminidir. Kesin ölçüler için dosya açın.',
+		merged: 'Birleştirilmiş yazı tipi',
+		mergeError:
+			'Birleştirilemedi. Başka bir statik yazı tipi deneyin veya yalnızca simgeleri dışa aktarın.',
+		mergeWarning:
+			'Çakışan kod noktalarında seçilen karakter kullanılır. Diğerleri değişmez.',
+		metadataHelp:
+			'Her yazı Simple Icons Font Metadata (SIFM), OpenType meta masasında bir JSON kaydı içerir. ikonlar alanı her tanımlayıcıyı Unicode kod noktası ile ilişkilendirir, hatta özel aralıklar için.',
+		metadataMerge:
+			'Bir çatışmadaki referans fontunun orijinal karakterini tutarsanız, ilgili simge listede yer almamaktadır.',
+		metadataTitle: 'Kimliğe göre simge bul',
+		metrics: 'Yazı tipi ölçüleri',
+		monospace: 'Sistem eş aralıklı yazı tipi',
+		nearestEm: '1 em’e en yakın',
+		needFont: 'Birleştirmek için statik TTF veya OTF seçin.',
+		none: 'Eşleşen yazı tipi yok',
+		offsetX: 'Yatay kaydırma',
+		offsetY: 'Dikey kaydırma',
+		omitted: 'Dışa aktarmaya dahil edilmedi',
+		one: 'Tek (1 hücre)',
+		oneCell: '1 hücre',
+		origin:
+			'Terminaldeki Go logosu sürüm numarasının yanında küçük kalıyordu. İki yerine beş sütunda daha okunaklı oldu. Peki terminal sonraki karakteri nereye koyacağını nasıl anlar?',
+		original: 'Simple Icons',
+		originalHelp:
+			"Aynı sürümle uyumluluk için Simple Icons Font'in mevcut başlangıç değerini kullanın.",
+		planeA:
+			'16. düzlem kullanımdaysa 15. düzlemde 65.534 kod noktası daha vardır.',
+		planeB:
+			'16. düzlemde 65.534 kod noktası bulunur. Tüm simgeler için boş bir bloğu önce burada ararız.',
+		preview: 'Canlı önizleme',
+		promptExample:
+			'Terminalde aynı Go simgesinin iki ve beş sütundaki görünümü.',
+		protocol: 'OSC 66 Belgeleri',
+		provided:
+			"SSH üzerinde çalışan bir uygulama yerel fontlara erişime sahip olmayabilir. Koleksiyon sırasında, SIFM'ten ikon kodları ve hücre genişliğini okuyabilirsiniz. Daha sonra OSC 66 aracılığıyla gerekli hücreleri isteyebilir. Tek satır örneği, ikon başına en yedi hücrede kullanılır.",
+		providedDemo: 'OSC 66 demo',
+		purpose:
+			'Bu jeneratörü metininizle uyumlu hale getirmek için kullanın, bir geri dönüş fontunu ihraç edin veya her iki fontu birleştirin. Terminal geliştiricileri ayrıca LitoMore tarafından iki deney için test fontları da inşa edebilir.',
+		range: 'Unicode aralığı',
+		reference: 'Referans yazı tipi',
+		regularHelp:
+			'Her ikon iki hücre alır. Bir listedeki ikonları çizgilemek için kullanın.',
+		releaseHelp:
+			'Her kod başlangıç değeri ve listedeki ikon pozisyonudur. ikonları eklemek veya kaldırmak sonraki kodları değiştirebilir. Sürekli kodları ikonlara atamayı planlıyoruz. O zamana kadar, font ve ikon listesinin aynı versiyonunu kullanın.',
+		releases: 'Yükseltmede ne olur?',
+		remapped: 'Bu yazı ile yeni karakter kodları kullanın.',
+		reset: 'Sıfırla',
+		restore: 'Sistem varsayılanını kullan',
+		sample: 'Örnek simge',
+		search: 'Yüklü yazı tiplerini ara',
+		seven: '7 hücre',
+		size: 'Simge boyutu',
+		start: 'Başlangıç (onaltılık)',
+		status: 'Bu sayfadaki tüm özellikler deneyseldir.',
+		style: 'Yazı tipi çeşidi',
+		suggest: 'Önerilen başlangıcı kullan',
+		system: 'Sistem yazı tipleri',
+		systemError: 'Yerel yazı tiplerine erişilemiyor. TTF veya OTF açın.',
+		terminalCheck: 'OSC 66 ile uyumluluk',
+		terminalCompatibility: 'Terminal desteği',
+		terminalHelp: 'Terminalde Code kullanımı',
+		terminalNote:
+			"SIFM.icons'deki ikon tanımlayıcısını ve cmap'daki roglifini bulun. hmtx'daki genişliği SIFM.cellWidth tarafından bölün. OSC 66 ile tek bir satır için, ikon başına en 7 hücrede kullanın. düzeni ve parametre w için aynı numarayı kullanın.",
+		terminalProtocol:
+			'Uygulamalar OSC 66 ile daha fazla hücre talep edebilir. Terminaller kitty ve Contour bu protokolü destekliyor. Terminal foot sadece genişlik taleplerini destekler. Testlerimizde, Rex (server 1.0.1), iTerm2 3.7.11beta2 ve Ghostty 1.4.0 sırayı görmezden geldi ve ikonu göstermedi.',
+		terminalResult:
+			"B doğrudan 7'nin altında görünürse, genişlik doğrudur. İkinci çizgi AB gösterirse, terminal sırayı görmezden geldi. Bu durumda bir metin etiketi kullanır.",
+		terminalSupport:
+			'Terminal uyumluluk testi, terminalin ek hücreleri rezerve edebileceğini kontrol etmek için örnek olarak açın.',
+		terminalTest:
+			"Bu komutu Bash veya Zsh'de X için beş hücreyi rezerve etmek için çalıştırın. Bir ikon fontuna ihtiyacınız yoktur.",
+		terminalWidths:
+			'Tarayıcı, fontda belirtilen genişlikleri kullanır. Birçok terminal sadece ikon başına bir veya iki hücre rezerve eder. Go logo ile aynı font büyüklüğü olan iki ve beş hücrede karşılaştırın.',
+		top: 'Üst uzantı',
+		tryCode: 'Önizleme · Code · 7 hücre',
+		tryFit: 'Önizleme · Fit',
+		two: 'Çift (2 hücre)',
+		unitsPerEm: 'em başına birim',
+		unlimited: 'Sınırsız',
+		unsupported:
+			'Birleştirme için renkli glif içermeyen statik TTF veya OTF gerekir.',
+		useReference: 'Referans ölçülerini uygula',
+		variantExample: 'Go varsayılan ayarlar ve hücre başına bir em.',
+		variantHelp:
+			'Her değişken farklı bir genişlik kuralı ile başlar. Tüm üçünü özelleştirebilirsiniz.',
+		versionNotice: 'Updates, hangi ikonu gösteren bir kodu değiştirebilir.',
+		warning:
+			"Bu kodlar aynı zamanda referans fontunda da mevcuttur. Bu karakterler için Simple Icons'e öncelik verin. Orijinal kodlar değişmeden kalır.",
+		width: 'Genişlik',
+		widthNote: 'Terminaller hala bir sütun olarak her ikonu tedavi edebilir.',
+		x: 'Küçük harf merkezi',
+		xHeight: 'x yüksekliği',
 	},
 	footer: {
 		iconMissing: 'İkon eksik mi?',
@@ -31,11 +325,114 @@ const translation: Internationalization = {
 		reportOutdated: 'Güncel olmayan ikonu bildir',
 		submitRequest: 'Talep gönder',
 	},
+	global: {
+		clearSearch: 'Aramayı temizle',
+		close: 'Kapat',
+		preview: 'Önizleme',
+		retry: 'Yeniden dene',
+		settings: 'Ayarlar',
+	},
 	header: {
 		iconPreviewer: 'Önizleme oluşturucu',
 		openGraphGenerator: 'OpenGraph Oluşturucu',
 	},
-	languageName: 'Türkçe',
+	magnets: {
+		allIcons: 'Tüm simgeler',
+		baseBorder: 'Taban / kenarlık',
+		baseColor: 'Taban rengi',
+		baseThickness: 'Taban kalınlığı',
+		bevel: 'Pahlı',
+		blackWhite: 'Siyah beyaz',
+		brandWhite: 'Beyaz üstünde marka',
+		building: 'Oluşturuluyor…',
+		chooseIcon: 'Simge seç',
+		circle: 'Daire',
+		circleDesc: 'Dairesel taban',
+		components:
+			'Tabanda {} ayrı parça var. Birleştirmek için kenarlığı artırın veya kare ya da daire taban seçin.',
+		customize: 'Özelleştir ve dışa aktar',
+		diameter: 'Çap',
+		exportCredit: '3MF dışa aktarma: {}',
+		exportError: 'Dışa aktarma başarısız. Tekrar deneyin.',
+		exporting: 'Dışa aktarılıyor…',
+		exportMagnet: 'Mıknatısı dışa aktar',
+		favorites: 'Öne çıkan simgeler',
+		filled: 'Kapalı boşluklar taban rengiyle doldurulur.',
+		format3mf: '3MF · Renklendirilebilir parçalar',
+		formatPng: 'PNG · Saydam',
+		formatStl: 'STL · Birleşik model',
+		formatSvg: 'SVG · Vektör',
+		front: 'Ön',
+		frontHint: 'Ön görünüm · Dışa aktarılan hatlarla aynı',
+		frontLabel: '{} mıknatısının ön görünümü',
+		help: 'Nasıl çalışır',
+		helpBack:
+			'Düz arka yüzeye mıknatıslı levha yapıştırın. Ağırlık PLA için tahmin edilir.',
+		helpExport:
+			'Her Logo part için renk seçmek üzere 3MF’yi Bambu Studio projesi olarak açın. Dilimlemeden önce yazıcı ayarlarını doğrulayın. STL birleşiktir ve renk içermez.',
+		helpIntro:
+			'Simge seçip şekli, boyutu ve renkleri ayarlayın. Varsayılan taban 3 mm, kabartma 1 mm kalınlığındadır.',
+		helpOutline:
+			'Kontur 2,5 mm kenarlık ekler ve kapalı boşlukları doldurur. Kare ve daire tabanlarda simge milimetre cinsinden kaydırılabilir.',
+		horizontal: 'Yatay kaydırma',
+		horizontalHint: 'Negatif: sol · Pozitif: sağ',
+		icon: 'Simge',
+		iconColor: 'Simge rengi',
+		iconCount: 'Simgeler: {}',
+		iconScale: 'Simge ölçeği',
+		longestSide: 'En uzun kenar',
+		magnetStyle: 'Mıknatıs stili',
+		maintainerCredit:
+			'Simple Icons ekibinden {} tarafından ♥ ile geliştirildi ve sürdürülüyor.',
+		miter: 'Sivri',
+		modelError: 'Model oluşturulamadı. Ayarları değiştirip tekrar deneyin.',
+		name: '3D Mıknatıslar',
+		next: 'Sonraki sayfa',
+		noContours: 'Simgenin model oluşturulabilecek kapalı hatları yok.',
+		orbit: 'Döndürmek için sürükleyin · Yakınlaştırmak için kaydırın',
+		outline: 'Kontur',
+		outlineDesc: 'Simgeyi izler',
+		outlineHint: 'Varsayılan: 2,5 mm.',
+		outlineJoin: 'Köşe birleşimi',
+		outlineWidth: 'Kenarlık genişliği',
+		overhang:
+			'Simge tabanın dışına taşıyor. Ölçeği küçültün, kaydırmayı ayarlayın veya taban şeklini değiştirin.',
+		parts: 'Taban + {} simge parçası · Renkleri Bambu Studio’da atayın',
+		pathCredit: 'Yol bölme: {}',
+		pngHint: 'Saydam arka plan · En uzun kenar 2048 piksel',
+		position: 'Simge konumu',
+		positionHint: 'Görsel merkezi ince ayarlayın.',
+		presets: 'Hazır renkler',
+		previewLabel: '3D mıknatıs önizlemesi. Döndürmek için sürükleyin.',
+		previewUnavailable:
+			'3D önizleme kullanılamıyor. Ön görünüme geçin. Dışa aktarmaya devam edebilirsiniz.',
+		previous: 'Önceki sayfa',
+		printThickness: 'Baskı kalınlığı',
+		radius: 'Köşe yarıçapı',
+		ready: '{} hazır',
+		recenter: 'Ortala',
+		reliefHeight: 'Kabartma yüksekliği',
+		resetOffsets: 'Kaydırmaları sıfırla',
+		resetView: 'Görünümü sıfırla',
+		results: 'Arama sonuçları',
+		round: 'Yuvarlak',
+		searchIcons: 'Simge ara',
+		size: 'Boyut',
+		sizeShape: 'Boyut ve şekil',
+		square: 'Yuvarlatılmış kare',
+		squareDesc: 'Yumuşak köşeler',
+		stlHint: 'Renk verisi yok · Milimetre olarak içe aktarın',
+		svgHint: 'Milimetre cinsinden gerçek boyut · Taban ve simge hatları',
+		swap: 'Değiştir',
+		thickness: 'Kalınlık',
+		trySearch: 'Başka bir marka adı deneyin',
+		value: '{} değeri',
+		vertical: 'Dikey kaydırma',
+		verticalHint: 'Negatif: aşağı · Pozitif: yukarı',
+		view3d: '3D görünüm',
+		weight: 'Tahmini ağırlık',
+		whiteBrand: 'Marka renginde beyaz',
+	},
 	modal: {
 		aliases: 'Diğer adlar',
 		color: 'Renk',
@@ -72,17 +469,16 @@ const translation: Internationalization = {
 		height: 'Yükseklik',
 		invalidSettings:
 			'128–4096 px boyutlar, 8–256 px simgeler ve 0–256 px aralıklar kullanın. Simge ve kenar boşlukları tuvale sığmalıdır.',
-		loadError: 'Simgeler yüklenemedi. Lütfen yeniden deneyin.',
 		loading: 'Simgeler yükleniyor…',
 		originalSize: 'Özgün boyutta dışa aktarılır',
 		preview: 'Önizleme',
 		reset: 'Sıfırla',
-		retry: 'Yeniden dene',
 		shuffleIcons: 'Rastgele sırala',
 		size: 'Simge boyutu',
 		width: 'Genişlik',
 	},
 	preview: {
+		available: 'simpleicons.org adresinde',
 		brand: 'Marka',
 		centered: 'Simge (12, 12) noktasında ortalanmalıdır.',
 		collinear: 'Gereksiz eşdoğrusal çizgi parçasını kaldırın.',
@@ -90,6 +486,8 @@ const translation: Internationalization = {
 		downloadSvg: 'SVG indir',
 		exportError: 'Görüntü dışa aktarılamadı. Lütfen yeniden deneyin.',
 		fix: 'Düzelt',
+		iconCount: 'SVG biçiminde {} marka simgesi',
+		imageTitle: '{} önizlemesi',
 		invalidFile: 'Yol içeren bir SVG dosyası yükleyin.',
 		invalidPath: 'Boyutu sıfır olmayan geçerli bir SVG yolu girin.',
 		loadError: 'Simgeler yüklenemedi. Lütfen yeniden deneyin.',

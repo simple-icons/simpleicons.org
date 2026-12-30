@@ -19,7 +19,6 @@ import ExportControls, {
 	type Preferences,
 } from '#components/font/export-controls.js';
 import {supportsMerge} from '#components/font/export.js';
-import {useLabels} from '#components/font/labels.js';
 import Preview from '#components/font/preview.js';
 import FontSource from '#components/font/source.js';
 import {
@@ -139,7 +138,7 @@ function ExportSummary({
 	readonly included: Icon[];
 	readonly isNarrow: boolean;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const first = included[0];
 	const last = included.at(-1);
 	// Keeping a conflicting text character leaves the other icon codes in place.
@@ -186,7 +185,7 @@ function Workshop({
 	readonly icons: Icon[];
 	readonly version: string;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const isNarrow = useMediaQuery('(max-width: 740px)');
 	const {font, layouts, setLayouts, failed, busy, load} = useReference();
 	const {
@@ -355,7 +354,7 @@ export default function FontLayout() {
 					<Workshop icons={catalog.data} version={catalog.version} />
 				) : catalog.error ? (
 					<div role="alert">
-						{i18n.openGraph.loadError}{' '}
+						{i18n.catalog.loadError}{' '}
 						<button
 							className="ui-button"
 							type="button"
@@ -363,7 +362,7 @@ export default function FontLayout() {
 								retry((value) => value + 1);
 							}}
 						>
-							{i18n.openGraph.retry}
+							{i18n.global.retry}
 						</button>
 					</div>
 				) : (

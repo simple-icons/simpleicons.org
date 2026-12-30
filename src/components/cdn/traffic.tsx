@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {IconCalendar} from '@tabler/icons-react';
-import {useCdnI18n} from './i18n.js';
+import {useI18n} from '#hooks';
 
 const metrics = ['requests', 'uniqueVisitors', 'dataServed'] as const;
 type TrafficData = Partial<Record<(typeof metrics)[number], number>>;
@@ -52,10 +52,8 @@ async function fetchTraffic(): Promise<TrafficData> {
 let pendingTraffic: Promise<TrafficData> | undefined;
 
 export default function Traffic() {
-	const {
-		labels: {traffic},
-		languageCode,
-	} = useCdnI18n();
+	const {i18n, languageCode} = useI18n();
+	const {traffic} = i18n.cdn;
 	const [values, setValues] = useState<TrafficData>();
 
 	useEffect(() => {

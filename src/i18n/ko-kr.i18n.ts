@@ -1,4 +1,4 @@
-import {type Internationalization} from '#types';
+import type {Internationalization} from '#types';
 
 // Shared labels adapted from simple-icons/simple-icons-website-rs (CC0).
 const translation: Internationalization = {
@@ -11,12 +11,308 @@ const translation: Internationalization = {
 			'광고는 Simple Icons 운영에 도움이 됩니다. 이해해 주셔서 감사합니다.',
 		unavailable: '여기에는 보통 광고가 표시됩니다',
 	},
-	catalog: {loading: '불러오는 중'},
+	catalog: {
+		loadError: '아이콘을 불러오지 못했습니다. 다시 시도하세요.',
+		loading: '불러오는 중',
+		searchError: '아이콘 목록을 검색할 수 없습니다. 다시 시도하세요.',
+	},
+	cdn: {
+		autoViewbox: 'viewBox를 아이콘에 맞추기',
+		brandColor: '브랜드 색상',
+		build: '아이콘 URL 만들기',
+		buildHint: '아이콘을 원하는 대로 설정하고 프로젝트에 복사하세요.',
+		color: '라이트 모드 색상',
+		colorDescription:
+			'옵션. 3, 4, 6 또는 8 자리 또는 CSS 색상 이름의 16 진수 값을 사용하십시오. 빈 또는 잘못된 값은 브랜드 색상을 복원합니다.',
+		colorHint:
+			'#을 뺀 16진수 또는 CSS 색상 이름을 입력하세요. 두 칸을 비우거나 원하는 모드에 _를 입력하면 브랜드 색상을 사용합니다.',
+		customExample: 'CSS 색상 이름',
+		dark: '다크',
+		darkColor: '다크 모드 색상',
+		darkDescription:
+			'prefers-color-scheme: dark를 위한 선택적인 색깔. 형태에 있는 상표 색깔을 위한 _를 사용하십시오.',
+		defaultExample: '브랜드 색상',
+		description: '아이콘 하나, URL 하나로 바로 사용하세요.',
+		elsewhere: '기타 사용법',
+		elsewhereHint:
+			'위의 URL을 복사하거나 아래 예시를 사용해 자주 쓰는 도구에 브랜드 아이콘을 추가하세요.',
+		examples: '사용 예시',
+		examplesHint: '예시를 선택해 위에서 적용해 보세요.',
+		format: '코드 형식',
+		github: 'GitHub에서 보기',
+		intrinsicSize: '기본값',
+		intro:
+			'URL로 어디서나 Simple Icons를 사용하세요. 설치 없이 색상과 크기를 조절하고 다크 모드에 맞출 수 있습니다.',
+		invalid:
+			'식별자에는 영문자와 숫자만 사용하세요. 크기는 양의 정수를 입력하거나 비워 두세요.',
+		legal: '아이콘을 사용하기 전에 Simple Icons 법적 고지서를 읽으십시오.',
+		light: '라이트',
+		loadError:
+			'아이콘을 불러올 수 없습니다. 식별자를 확인하거나 다시 시도하세요.',
+		loading: '아이콘 불러오는 중…',
+		open: 'SVG 열기',
+		openScreenshot: '스크린샷 원본 열기',
+		output: '이 아이콘 사용하기',
+		parameters: 'URL 매개 변수',
+		parametersHint: '선택된 매개 변수를 가진 1개의 URL.',
+		previewHint:
+			'두 모드를 비교하세요. 시스템 테마에 따라 아이콘 색상이 바뀝니다.',
+		readme: '전체 문서',
+		sameColor: '라이트 모드와 동일',
+		size: '크기(px)',
+		sizeDescription:
+			'옵션. ?size=24를 사용하여 비율을 변경하지 않고 크기를 변경하십시오. &과 여러 매개 변수를 결합합니다.',
+		sizeExample: '맞춤 및 크기 조절',
+		slug: '아이콘 식별자(slug)',
+		slugDescription:
+			'예를 들면 simpleicons 또는 github를 위한 아이콘 식별자. 갤러리에서 아이콘의 이름을 클릭해서 찾을 수 있습니다.',
+		slugHint: '브랜드를 검색하거나 simpleicons 같은 식별자를 입력하세요.',
+		terminal: '터미널',
+		terminalBasic: '브랜드 색상 · viewBox',
+		terminalFit: 'viewBox를 아이콘에 맞추기',
+		terminalSized: 'viewBox를 아이콘에 맞추기 · 48 px',
+		themeExample: '라이트 / 다크',
+		traffic: {
+			dataServed: '전송량',
+			period: '지난 30일',
+			requests: '요청 수',
+			uniqueVisitors: '순 방문자 수',
+		},
+		usageNavigation: '사용 가이드 선택',
+		usages: {
+			kando: {
+				description:
+					'당신의 광선 메뉴에 아이콘의 브랜드와 색상을 사용자 정의합니다.',
+				imageAlt:
+					'Kando의 Base64 / URL을 사용하여 레이디얼 메뉴에서 화이트 GitHub 아이콘을 표시합니다.',
+				link: 'Kando의 아이콘 테마 가이드',
+				steps: [
+					'Kando의 메뉴 편집기를 열고 메뉴 항목을 선택하고 아이콘 선택기를 엽니다.',
+					'아이콘 테마 드롭다운에서 Base64 / URL을 선택하십시오.',
+					'CDN URL을 붙여 넣고 확인하세요. 흰색 GitHub 아이콘의 색상을 바꾸려면 white 대신 16진수 값이나 CSS 색상 이름을 입력하세요.',
+				],
+				tip: 'Kando는 모노크롬과 착색한 Simple Icons 테마를 포함합니다. CDN URL을 사용하여 색상을 직접 설정하십시오.',
+			},
+			notion: {
+				description:
+					'페이지, 프로젝트 및 호출은 인식 가능한 브랜드 아이콘을 호출합니다.',
+				imageAlt:
+					'Notion의 이미지 링크 필드의 Simple Icons CDN URL과 사용자 정의 아이콘 대화 상자.',
+				link: 'Notion의 페이지 아이콘 가이드',
+				steps: [
+					'Notion 페이지의 상단에 아이콘을 추가하거나 기존 페이지 아이콘을 클릭합니다.',
+					'이미지 업로드 또는 사용자 정의 이미지 탭을 열고, 링크 필드에 CDN 이미지 URL을 붙여 넣습니다.',
+					'페이지 아이콘으로 사용할 이미지를 확인합니다. 페이지 안쪽 이미지의 경우 /image을 입력하고 같은 URL을 사용합니다.',
+					'콜아웃 아이콘을 변경하려면 아이콘을 클릭하고 동일한 이미지 링크를 사용합니다.',
+				],
+				tip: '이 예제는 prefers-color-scheme을 사용합니다. 고정 색상의 경우, 밝은 아이콘을 위해 /simpleicons/111 또는 /simpleicons/eee를 사용하십시오.',
+			},
+			raycast: {
+				description:
+					'아이콘을 찾아 키보드를 떠나지 않고 CDN 링크를 복사하십시오.',
+				imageAlt:
+					'Brand Icons 확장은 Raycast의 브랜드 아이콘의 검색 가능한 그리드를 보여줍니다.',
+				link: 'Raycast 확장 받기',
+				steps: [
+					'Raycast Store에서 Brand Icons – simpleicons.org 확장을 설치하십시오.',
+					'Raycast을 열고 Search Brand Icons를 실행하여 브랜드를 찾을 수 있습니다.',
+					'선택한 아이콘의 작업을 열고 cdn.simpleicons.org 링크를 복사하십시오. 앱 또는 프로젝트에 붙여넣기.',
+				],
+				tip: '확장은 또한 SVG 소스와 브랜드 색상을 볼 수 있으며 가이드라인, 소스 및 라이센스를 검사합니다.',
+			},
+			terminal: {
+				description:
+					'imgcat 유틸리티를 사용하여 iTerm2의 디스플레이 아이콘 인라인.',
+				imageAlt:
+					'3 imgcat 명령은 기본 viewBox, 장착된 viewBox 및 더 큰 크기로 Go 아이콘을 표시합니다.',
+				link: 'iTerm2 · imgcat',
+				steps: [
+					'iTerm2를 사용하여 공식 인라인 이미지 문서에 링크된 imgcat 스크립트를 가져옵니다.',
+					'아래 명령어 중 하나를 실행합니다. 각 fetches CDN에서 SVG를 직접 삽입하고 터미널에서 표시합니다.',
+				],
+				tip: 'URL 주위에 인용 표시를 사용하므로 쉘은 URL의 일부로 &을 해석합니다. 이 예제는 imgcat 및 이미지를 표시 할 수있는 터미널이 필요합니다.',
+			},
+		},
+		viewboxDescription:
+			'옵션. ?viewbox=auto을 사용하여 기본 광장 대신 아이콘의 모양으로 viewBox를 적응시킵니다.',
+		viewboxHint: '여백을 제거하여 크기를 일정하게 보이도록 합니다.',
+	},
 	controls: {
 		cdnSource: 'Simple Icons CDN 소스 코드',
 		iconLibrarySource: 'Simple Icons 라이브러리 소스 코드',
 		legalDisclaimer: '법적 면책 조항',
 		websiteSource: '웹사이트 소스 코드',
+	},
+	font: {
+		about: '도구 소개',
+		aboutTitle: '아이콘에 더 넓은 공간이 필요한 이유',
+		align: '정렬',
+		areaHelp:
+			'Unicode은 사용자 정의 문자에 대한 세 개인 사용 영역을 예약. 글꼴은 각 코드를 표시하는 것을 결정합니다.',
+		ascent: '어센더',
+		auto: '자동',
+		aware:
+			'Kitty 프로토 타입은 터미널 그리드에서 각 글리프를 측정합니다. Fit를 사용해 다양한 로고가 자연비율에 얼마나 필요한지 알아보세요.',
+		awareDemo: 'Ratatui 데모',
+		baseline: '기준선',
+		bmp: '기본 다국어 비행기는 6400 전용 코드 포인트가 포함되어 있습니다. 4개의 hexadecimal 손가락만 지원하는 신청을 위해 그것을 사용하십시오.',
+		boxGuide: '상자는 오프셋 적용 전의 문자 너비와 정렬 위치를 나타냅니다.',
+		building: '글꼴 생성 중…',
+		cap: '대문자 중앙',
+		capHeight: '대문자 높이',
+		cell: '한 칸 너비',
+		cells: '칸',
+		codeHelp:
+			'터미널 격자를 위한 가장 가까운 전체적인 칸에 폭 둥근. 넓은 로고는 기본적으로 7개의 칸를 적합하기 위하여 수축합니다.',
+		codeNote:
+			'Code는 전체적인 칸를 이용합니다. 기본 너비는 절반입니다. 글꼴 설정에서 칸 폭을 조정하여 터미널과 일치합니다.',
+		compare: '비교',
+		conflicts: '중복 코드 포인트',
+		content: '글꼴 내용',
+		copy: '아이콘 문자 복사',
+		cover: '칸 단위로 올림',
+		custom: '시작점 직접 지정…',
+		customHelp:
+			'1개의 지역에 있는 hexadecimal 시작을 입력하십시오. 마지막 코드는 아이콘 수에서 다음과 같습니다. 분쟁을 확인하기 위해 글꼴을 선택합니다.',
+		descent: '디센더',
+		doubleNote: '몇몇 터미널은 당신 2개의 칸에 주위 특성을 놓습니다.',
+		download: '다운로드',
+		drop: '정적 TTF 또는 OTF 파일을 드래그하여 글꼴을 결합합니다. 파일이 기기에 남아 있습니다.',
+		em: '1 em',
+		end: '끝',
+		estimated: '추정값',
+		example: '본문 예시',
+		experimental: '실험적 기능',
+		exportDetails: '내보내기 세부 정보',
+		file: '파일 열기',
+		fileError:
+			'이 글꼴을 읽을 수 없습니다. 다른 TTF 또는 OTF 파일을 사용해보십시오.',
+		fit: '아이콘에 맞추기',
+		fitHelp:
+			'폭은 아이콘의 모양을 따릅니다. 넓은 로고는 그 높이를 따라 텍스트를 유지합니다.',
+		fitNote: '터미널은 분수 폭을 돌거나 아이콘의 부분을 차단할지도 모릅니다.',
+		fontError:
+			'글꼴을 생성 할 수 없습니다. 글꼴 설정을 확인하거나 레이아웃을 재설정합니다.',
+		fontFamily: '글꼴 패밀리',
+		format: '형식',
+		free: '참조 글꼴과 겹치지 않습니다.',
+		grid: '격자',
+		guide: '범위 안내',
+		guides: '안내선',
+		halfGrid: '격자 · ½ em',
+		icons: '개 아이콘',
+		iconsOnly: '아이콘만',
+		intro:
+			'아이콘 글꼴을 본문 글꼴에 맞추거나 두 글꼴을 하나의 파일로 합치세요.',
+		invalid: '강조된 글꼴 설정을 확인하세요.',
+		invalidCells:
+			'긍정적 인 정수를 입력하거나 무제한 폭을 위해 빈 필드를 남깁니다.',
+		invalidRange:
+			'16 진수 시작을 입력하여 모든 아이콘을 하나의 개인 사용 영역에 맞게합니다.',
+		keepIcons: '대신 아이콘 사용',
+		keepText: '원래의 문자를 유지',
+		layout: '아이콘 배치',
+		learn: 'Unicode 전용 사용 FAQ',
+		license: '글꼴 라이센스는 수정 및 의도한 사용을 허용한다.',
+		line: '줄 중앙',
+		lineGap: '줄 간격',
+		loading: '글꼴 읽는 중…',
+		maxCells: '아이콘당 최대 칸 수',
+		measurement:
+			'시스템 고정폭 글꼴의 수치는 추정값입니다. 정확한 값은 글꼴 파일을 열어 확인하세요.',
+		merged: '병합된 글꼴',
+		mergeError:
+			'병합할 수 없습니다. 다른 정적 글꼴을 선택하거나 아이콘만 내보내세요.',
+		mergeWarning:
+			'공유 코드 포인트의 경우, 선택한 문자는 우선 순위가됩니다. 다른 코드는 변경되지 않습니다.',
+		metadataHelp:
+			'각 글꼴에는 Simple Icons Font Metadata (SIFM), OpenType 메타 테이블에 JSON 레코드가 포함되어 있습니다. 아이콘 필드는 각각 Unicode 코드 포인트를 가진 식별자를, 심지어 사용자 정의 범위.',
+		metadataMerge:
+			'분쟁에 대한 참조 글꼴의 원본 문자를 유지하면 해당 아이콘이 목록에 포함되지 않습니다.',
+		metadataTitle: '식별자로 아이콘 찾기',
+		metrics: '글꼴 메트릭',
+		monospace: '시스템 고정폭 글꼴',
+		nearestEm: '1 em에 가장 가까운 값',
+		needFont: '정적 TTF 또는 OTF를 병합합니다.',
+		none: '일치하는 글꼴 없음',
+		offsetX: '가로 오프셋',
+		offsetY: '세로 오프셋',
+		omitted: '내보내기에서 제외됨',
+		one: '한 칸',
+		oneCell: '1칸',
+		origin:
+			'터미널에서 버전 번호 옆의 Go 로고가 너무 작았습니다. 두 칸 대신 다섯 칸을 쓰니 더 잘 보였지만 터미널은 다음 글자의 위치를 어떻게 알 수 있을까요?',
+		original: 'Simple Icons',
+		originalHelp:
+			'동일한 버전과 호환성을 위한 Simple Icons Font의 현재 시작값을 사용하십시오.',
+		planeA:
+			'15번 평면에도 코드 포인트가 65,534개 있습니다. 다른 글꼴이 16번 평면을 사용 중이면 선택하세요.',
+		planeB:
+			'16번 평면에는 코드 포인트가 65,534개 있습니다. 모든 아이콘이 들어갈 연속된 빈 공간을 여기서 먼저 찾습니다.',
+		preview: '실시간 미리보기',
+		promptExample: '터미널에서 두 칸과 다섯 칸으로 표시한 같은 Go 문자',
+		protocol: 'OSC 66 문서',
+		provided:
+			'SSH 이상 실행중인 응용 프로그램은 로컬 폰트에 액세스 할 수 없습니다. 컴파일 중에 SIFM에서 아이콘 코드와 셀 너비를 읽을 수 있습니다. 그것은 다음 OSC 66을 통해 필요한 칸를 요청할 수 있습니다. 단일 행 예제는 아이콘당 최대 7개의 셀을 사용합니다.',
+		providedDemo: 'OSC 66 데모',
+		purpose:
+			'이 발전기를 사용하여 텍스트와 아이콘을 정렬하고, fallback 글꼴을 내보내거나 글꼴 모두 병합합니다. 터미널 개발자는 LitoMore의 두 실험에 대한 테스트 글꼴을 만들 수 있습니다.',
+		range: '유니코드 범위',
+		reference: '참조 글꼴',
+		regularHelp:
+			'모든 아이콘은 두 개의 칸가 걸립니다. 목록에서 아이콘을 줄 수 있습니다.',
+		releaseHelp:
+			'각 코드는 시작 값의 합이며 목록의 아이콘의 위치입니다. 아이콘을 추가하거나 제거하면 다음 코드를 변경할 수 있습니다. 우리는 아이콘에 영구 코드를 할당 할 계획입니다. 그런 다음 글꼴과 아이콘 목록의 동일한 버전을 사용하십시오.',
+		releases: '업데이트하면 무엇이 바뀌나요?',
+		remapped: '이 폰트로 새로운 문자 코드를 사용합니다.',
+		reset: '초기화',
+		restore: '시스템 기본값 사용',
+		sample: '샘플 아이콘',
+		search: '설치된 글꼴 검색',
+		seven: '7칸',
+		size: '아이콘 크기',
+		start: '시작(16진수)',
+		status: '이 페이지의 모든 기능은 실험 단계입니다.',
+		style: '글꼴 유형',
+		suggest: '추천 시작점 사용',
+		system: '시스템 글꼴',
+		systemError:
+			'로컬 폰트는 사용할 수 없습니다. 대신 TTF 또는 OTF 파일을 엽니 다.',
+		terminalCheck: 'OSC 66과의 호환성 확인',
+		terminalCompatibility: '터미널 지원',
+		terminalHelp: '터미널에서 Code 사용',
+		terminalNote:
+			'SIFM.icons의 아이콘 식별자 및 cmap의 glyph 찾기. SIFM.cellWidth에 의해 hmtx의 폭을 나눕니다. OSC 66의 단일 행을 위해 아이콘당 최대 7개의 셀을 사용합니다. 레이아웃과 매개 변수 w에 대한 동일한 번호를 사용합니다.',
+		terminalProtocol:
+			'신청은 OSC 66에 더 많은 칸를 요구할 수 있습니다. 터미널 kitty 및 Contour이 프로토콜을 지원합니다. 터미널 foot은 너비 요청만 지원합니다. 테스트에서 Rex (서버 1.0.1), iTerm2 3.7.11beta2 및 Ghostty 1.4.0는 시퀀스를 무시하고 아이콘을 표시하지 않았다.',
+		terminalResult:
+			'B가 7 이하에 직접 나타나면 너비가 정확합니다. 두 번째 라인이 AB를 표시하면 터미널은 시퀀스를 무시했습니다. 이 경우 텍스트 라벨을 사용합니다.',
+		terminalSupport:
+			'터미널이 추가 셀을 예약 할 수 있는지 확인하기 위해 예 옆에 터미널 호환성 테스트를 엽니 다.',
+		terminalTest:
+			'Bash 또는 Zsh에서이 명령을 실행하여 X 용 5 개의 셀을 예약하십시오. 아이콘 글꼴이 필요하지 않습니다.',
+		terminalWidths:
+			'브라우저는 글꼴에 지정된 너비를 사용합니다. 많은 터미널은 아이콘 당 1개 또는 2개의 칸만 예약합니다. Go 로고와 같은 글꼴 크기로 두 개의 5 개의 셀에 비교합니다.',
+		top: '어센더',
+		tryCode: '미리보기 · Code · 7칸',
+		tryFit: '미리보기 · Fit',
+		two: '두 칸',
+		unitsPerEm: 'em당 단위',
+		unlimited: '제한 없음',
+		unsupported:
+			'Merging는 색깔 glyphs 없이 정체되는 TTF 또는 OTF를 요구합니다.',
+		useReference: '참조 글꼴 메트릭 적용',
+		variantExample: 'Go 아이콘과 기본 설정과 칸당 em 반.',
+		variantHelp:
+			'각 변종은 다른 폭 규칙으로 시작합니다. 당신은 모든 3을 사용자 정의 할 수 있습니다.',
+		versionNotice: '업데이트는 코드 표시를 아이콘으로 변경할 수 있습니다.',
+		warning:
+			'이 코드는 참조 글꼴에도 존재합니다. 이 문자의 Simple Icons에 우선 순위를 부여합니다. 원래의 코드는 변경되지 않습니다.',
+		width: '너비',
+		widthNote:
+			'터미널은 여전히 각 아이콘을 하나의 컬럼으로 취급할 수 있습니다.',
+		x: '소문자 중앙',
+		xHeight: 'x 높이',
 	},
 	footer: {
 		iconMissing: '아이콘이 없나요?',
@@ -31,11 +327,114 @@ const translation: Internationalization = {
 		reportOutdated: '구버전 아이콘 제보하기',
 		submitRequest: '요청하기',
 	},
+	global: {
+		clearSearch: '검색 지우기',
+		close: '닫기',
+		preview: '미리보기',
+		retry: '다시 시도',
+		settings: '설정',
+	},
 	header: {
 		iconPreviewer: '미리보기 생성기',
 		openGraphGenerator: 'OpenGraph 생성기',
 	},
-	languageName: '한국어',
+	magnets: {
+		allIcons: '모든 아이콘',
+		baseBorder: '받침 / 테두리',
+		baseColor: '받침 색상',
+		baseThickness: '받침 두께',
+		bevel: '경사지게',
+		blackWhite: '흑백',
+		brandWhite: '흰 바탕에 브랜드 색',
+		building: '생성 중…',
+		chooseIcon: '아이콘 선택',
+		circle: '원형',
+		circleDesc: '원형 받침',
+		components:
+			'받침이 {}개의 부분으로 나뉘어 있습니다. 테두리를 넓히거나 사각형 또는 원형 받침을 선택해 연결하세요.',
+		customize: '조정 및 내보내기',
+		diameter: '지름',
+		exportCredit: '3MF 내보내기: {}',
+		exportError: '내보내지 못했습니다. 다시 시도하세요.',
+		exporting: '내보내는 중…',
+		exportMagnet: '자석 내보내기',
+		favorites: '추천 아이콘',
+		filled: '닫힌 틈은 받침 색으로 채워집니다.',
+		format3mf: '3MF · 부분별 색상 지정',
+		formatPng: 'PNG · 투명 배경',
+		formatStl: 'STL · 합쳐진 모델',
+		formatSvg: 'SVG · 벡터',
+		front: '정면',
+		frontHint: '정면도 · 내보낸 윤곽과 동일',
+		frontLabel: '{} 자석 정면도',
+		help: '사용 방법',
+		helpBack:
+			'평평한 뒷면에 자석 시트를 붙이세요. 무게는 PLA 기준 추정치입니다.',
+		helpExport:
+			'3MF를 Bambu Studio 프로젝트로 열어 각 Logo part에 색상을 지정하세요. 슬라이싱 전에 프린터 설정을 확인하세요. STL은 색상이 없는 합쳐진 모델입니다.',
+		helpIntro:
+			'아이콘을 고르고 모양, 크기, 색상을 조정하세요. 기본 받침 두께는 3 mm, 양각 높이는 1 mm입니다.',
+		helpOutline:
+			'윤곽 모양은 2.5 mm 테두리를 추가하고 닫힌 틈을 채웁니다. 사각형과 원형에서는 밀리미터 단위로 위치를 조정할 수 있습니다.',
+		horizontal: '수평 이동',
+		horizontalHint: '음수: 왼쪽 · 양수: 오른쪽',
+		icon: '아이콘',
+		iconColor: '아이콘 색상',
+		iconCount: '아이콘: {}',
+		iconScale: '아이콘 비율',
+		longestSide: '가장 긴 변',
+		magnetStyle: '자석 모양',
+		maintainerCredit:
+			'Simple Icons 팀의 {} 님이 ♥를 담아 만들고 유지 관리합니다.',
+		miter: '뾰족하게',
+		modelError: '모델을 만들지 못했습니다. 설정을 조정한 뒤 다시 시도하세요.',
+		name: '3D 자석',
+		next: '다음 페이지',
+		noContours: '모델을 만들 수 있는 닫힌 윤곽이 없습니다.',
+		orbit: '드래그하여 회전 · 스크롤하여 확대',
+		outline: '윤곽',
+		outlineDesc: '아이콘을 따라',
+		outlineHint: '기본값 2.5 mm.',
+		outlineJoin: '모서리 연결',
+		outlineWidth: '테두리 너비',
+		overhang:
+			'아이콘이 받침을 벗어납니다. 비율이나 위치를 조정하거나 받침 모양을 바꾸세요.',
+		parts: '받침 + 아이콘 부분 {}개 · Bambu Studio에서 색상 지정',
+		pathCredit: '경로 분할: {}',
+		pngHint: '투명 배경 · 긴 변 2048 px',
+		position: '아이콘 위치',
+		positionHint: '시각적 중심을 미세 조정합니다.',
+		presets: '색상 프리셋',
+		previewLabel: '자석 3D 미리보기. 드래그하여 회전하세요.',
+		previewUnavailable:
+			'3D 미리보기를 사용할 수 없습니다. 정면 보기로 전환하세요. 내보내기는 가능합니다.',
+		previous: '이전 페이지',
+		printThickness: '인쇄 두께',
+		radius: '모서리 반경',
+		ready: '{} 준비 완료',
+		recenter: '가운데로',
+		reliefHeight: '양각 높이',
+		resetOffsets: '위치 초기화',
+		resetView: '시점 초기화',
+		results: '검색 결과',
+		round: '둥글게',
+		searchIcons: '아이콘 검색',
+		size: '크기',
+		sizeShape: '크기 및 모양',
+		square: '둥근 사각형',
+		squareDesc: '부드러운 모서리',
+		stlHint: '색상 정보 없음 · 밀리미터로 가져오기',
+		svgHint: '밀리미터 실물 크기 · 받침과 아이콘 윤곽',
+		swap: '맞바꾸기',
+		thickness: '두께',
+		trySearch: '다른 브랜드 이름을 검색해 보세요',
+		value: '{} 값',
+		vertical: '수직 이동',
+		verticalHint: '음수: 아래 · 양수: 위',
+		view3d: '3D 보기',
+		weight: '예상 무게',
+		whiteBrand: '브랜드 색 바탕에 흰색',
+	},
 	modal: {
 		aliases: '다른 이름',
 		color: '색상',
@@ -71,17 +470,16 @@ const translation: Internationalization = {
 		height: '높이',
 		invalidSettings:
 			'캔버스 크기는 128–4096 px, 아이콘은 8–256 px, 간격은 0–256 px로 설정하세요. 아이콘과 여백이 캔버스 안에 들어가야 합니다.',
-		loadError: '아이콘을 불러오지 못했습니다. 다시 시도하세요.',
 		loading: '아이콘 불러오는 중…',
 		originalSize: '원본 크기로 내보내기',
 		preview: '미리보기',
 		reset: '초기화',
-		retry: '다시 시도',
 		shuffleIcons: '무작위로 정렬',
 		size: '아이콘 크기',
 		width: '너비',
 	},
 	preview: {
+		available: 'simpleicons.org에서 이용 가능',
 		brand: '브랜드',
 		centered: '아이콘은 (12, 12)를 중심으로 배치해야 합니다.',
 		collinear: '같은 직선 위의 불필요한 선분을 제거하세요.',
@@ -89,6 +487,8 @@ const translation: Internationalization = {
 		downloadSvg: 'SVG 다운로드',
 		exportError: '이미지를 내보내지 못했습니다. 다시 시도하세요.',
 		fix: '수정',
+		iconCount: 'SVG 브랜드 아이콘 {}개',
+		imageTitle: '{} 미리보기',
 		invalidFile: '경로가 포함된 SVG 파일을 업로드하세요.',
 		invalidPath: '크기가 0이 아닌 유효한 SVG 경로를 입력하세요.',
 		loadError: '아이콘을 불러오지 못했습니다. 다시 시도하세요.',

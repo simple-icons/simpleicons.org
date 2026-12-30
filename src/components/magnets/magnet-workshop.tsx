@@ -17,10 +17,9 @@ import {
 import Loading from '#components/gallery/loading.js';
 import {ExternalLink} from '#components/ui/external-link.js';
 import {useSurfaceTheme} from '#components/ui/theme.js';
-import {useColorScheme, useSearcher} from '#hooks';
-import {type Icon, LanguageCode} from '#types';
+import {useColorScheme, useI18n, useSearcher} from '#hooks';
+import {type Icon, type Internationalization, LanguageCode} from '#types';
 import {colorForBackground} from '#utils';
-import componentLabels from '../../i18n/ui.js';
 import {download, downloadPng, stl, threeMf} from './export.js';
 import {
 	type MagnetSettings,
@@ -28,7 +27,6 @@ import {
 	modelSvg,
 	polygonsToPath,
 } from './geometry.js';
-import {type MagnetLabels, useMagnetI18n} from './i18n.js';
 import IconGrid from './icon-grid.js';
 import {fuseForExport} from './model-client.js';
 import Preview from './preview.js';
@@ -59,7 +57,10 @@ function IconImage({
 	);
 }
 
-function localizedModelError(error: string, labels: MagnetLabels) {
+function localizedModelError(
+	error: string,
+	labels: Internationalization['magnets'],
+) {
 	if (!error) return '';
 	if (error.includes('no closed contours')) return labels.noContours;
 	return error.includes('extends beyond the base')
@@ -86,7 +87,8 @@ export default function MagnetWorkshop({
 	readonly slug?: string;
 	readonly onSelectIcon: (icon: Icon) => void;
 }) {
-	const {labels, i18n, gettext, languageCode} = useMagnetI18n();
+	const {i18n, gettext, languageCode} = useI18n();
+	const labels = i18n.magnets;
 	const {colorScheme, isLight} = useColorScheme();
 	const styleLabels = {
 		outline: labels.outline,
@@ -218,7 +220,7 @@ export default function MagnetWorkshop({
 							/>
 							{query.length > 0 && (
 								<button
-									aria-label={componentLabels[languageCode].global.clearSearch}
+									aria-label={i18n.global.clearSearch}
 									className="icon-button"
 									type="button"
 									onClick={() => {
@@ -359,7 +361,7 @@ export default function MagnetWorkshop({
 											type="button"
 											onClick={retryIcon}
 										>
-											{i18n.openGraph.retry}
+											{i18n.global.retry}
 										</button>
 									) : null}
 								</div>
@@ -641,7 +643,7 @@ export default function MagnetWorkshop({
 }
 
 function HelpTooltip() {
-	const {labels} = useMagnetI18n();
+	const labels = useI18n().i18n.magnets;
 	const theme = useSurfaceTheme();
 	const [open, setOpen] = useState(false);
 	const tooltipId = useId();
@@ -691,7 +693,8 @@ function ExportStatus({
 }: {
 	readonly message?: {format?: string; failed?: boolean};
 }) {
-	const {labels, gettext} = useMagnetI18n();
+	const {i18n, gettext} = useI18n();
+	const labels = i18n.magnets;
 	return (
 		<div className="status-message" role="status">
 			{message?.failed
@@ -704,7 +707,8 @@ function ExportStatus({
 }
 
 function PackageCredits() {
-	const {labels, gettext} = useMagnetI18n();
+	const {i18n, gettext} = useI18n();
+	const labels = i18n.magnets;
 	return (
 		<footer className="workshop-footer">
 			<p className="maintainer-credit">

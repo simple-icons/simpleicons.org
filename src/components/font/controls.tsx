@@ -1,12 +1,12 @@
 import {IconRestore} from '@tabler/icons-react';
 import {useMediaQuery} from '@uidotdev/usehooks';
+import {useI18n} from '#hooks';
 import {
 	type Metrics,
 	type Settings,
 	hasValidMetrics,
 	limits,
 } from './engine.js';
-import {useLabels} from './labels.js';
 
 function Slider({
 	label,
@@ -51,7 +51,7 @@ export default function Controls({
 	readonly onChange: (settings: Settings) => void;
 	readonly onReset: () => void;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const isCompact = useMediaQuery('(max-width: 740px), (max-height: 680px)');
 	const {metrics, style, width} = settings;
 	const isCode = style === 'code';

@@ -1,11 +1,11 @@
 import {useEffect, useRef, useState} from 'react';
 import {IconDownload, IconFlask, IconLoader2} from '@tabler/icons-react';
 import AppIcon from '#components/header/app-icon.js';
+import {useI18n} from '#hooks';
 import About from './about.js';
 import {runFontTask} from './client.js';
 import {type Build, type Reference, hasValidSettings} from './engine.js';
 import type {FontFormat} from './export.js';
-import {useLabels} from './labels.js';
 
 export type LoadedFont = Reference & {face?: FontFace; source?: ArrayBuffer};
 export type Preferences = {
@@ -31,7 +31,7 @@ export default function ExportControls({
 	readonly onChange: (value: Preferences) => void;
 	readonly onPreview: (style: 'fit' | 'code') => void;
 }) {
-	const t = useLabels();
+	const t = useI18n().i18n.font;
 	const {family} = build;
 	const {format, merged, preferIcons} = preferences;
 	const [exporting, setExporting] = useState(false);

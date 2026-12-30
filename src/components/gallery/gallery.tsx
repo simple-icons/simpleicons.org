@@ -29,10 +29,10 @@ export default function Gallery() {
 								requestReload((request) => request + 1);
 							}}
 						>
-							{i18n.openGraph.retry}
+							{i18n.global.retry}
 						</Button>
 					}
-					title={icons.error}
+					title={i18n.catalog[icons.error]}
 				/>
 			</div>
 		);
