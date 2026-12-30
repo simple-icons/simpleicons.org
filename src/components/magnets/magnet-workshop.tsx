@@ -68,10 +68,12 @@ function localizedModelError(
 		: labels.modelError;
 }
 
+export const defaultMagnetSlug = 'simpleicons';
+
 function selectedIcon(icons: Icon[], slug?: string) {
 	return (
 		icons.find((icon) => icon.slug === slug) ??
-		icons.find((icon) => icon.slug === 'simpleicons') ??
+		icons.find((icon) => icon.slug === defaultMagnetSlug) ??
 		icons[0]!
 	);
 }

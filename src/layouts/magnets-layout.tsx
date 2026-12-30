@@ -2,7 +2,9 @@ import {useSearchParams} from 'react-router';
 import {useIcons, useIconsLoadRequest} from '#atom';
 import {CatalogLoading} from '#components/gallery/loading.js';
 import SubpageHeader from '#components/header/subpage-header.js';
-import MagnetWorkshop from '#components/magnets/magnet-workshop.js';
+import MagnetWorkshop, {
+	defaultMagnetSlug,
+} from '#components/magnets/magnet-workshop.js';
 import {useColorScheme, useI18n} from '#hooks';
 
 export default function MagnetsLayout() {
@@ -26,7 +28,8 @@ export default function MagnetsLayout() {
 						setParameters(
 							(previous) => {
 								const next = new URLSearchParams(previous);
-								next.set('slug', icon.slug);
+								if (icon.slug === defaultMagnetSlug) next.delete('slug');
+								else next.set('slug', icon.slug);
 								return next;
 							},
 							{replace: true},

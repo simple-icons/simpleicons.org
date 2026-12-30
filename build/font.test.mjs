@@ -21,6 +21,7 @@ import {
 	suggestStart,
 } from '../src/components/font/engine.ts';
 import {exportFont} from '../src/components/font/export.ts';
+import {fontParameters} from '../src/components/font/parameters.ts';
 import {
 	measureMonospace,
 	systemMonospace,
@@ -434,6 +435,36 @@ test('Code defaults to 7 cells for single-row OSC 66', () => {
 	assert.equal(defaults.maxCells, 7);
 	assert.equal(layoutGlyph(siAmg, defaults).advance, 7 * iconMetrics.cell);
 });
+
+for (const [style, slug] of [
+	['regular', 'github'],
+	['fit', 'go'],
+	['code', 'go'],
+]) {
+	test(`${style} URLs omit the default preview icon and cell limit`, () => {
+		const limit = String(defaultSettings(iconMetrics, 'code').maxCells);
+		const previous = new URLSearchParams(
+			'style=code&slug=amg&maxCells=12&q=test',
+		);
+		const expected = style === 'regular' ? {q: 'test'} : {style, q: 'test'};
+		const update = fontParameters(previous, limit, {style, slug, limit});
+		const preview = fontParameters(previous, limit, {style});
+		assert.deepEqual(Object.fromEntries(update), expected);
+		assert.deepEqual(Object.fromEntries(preview), expected);
+	});
+}
+
+for (const limit of ['12', '']) {
+	test(`Code URLs preserve a custom icon and maxCells=${limit}`, () => {
+		const defaults = new URLSearchParams('style=code&slug=go&maxCells=7');
+		const next = fontParameters(defaults, '7', {
+			style: 'code',
+			slug: 'github',
+			limit,
+		});
+		assert.equal(next.toString(), `style=code&slug=github&maxCells=${limit}`);
+	});
+}
 
 test('Code accepts unlimited or a positive integer limit and rejects invalid input', async () => {
 	assert.equal(parseMaxCells(''), Infinity);

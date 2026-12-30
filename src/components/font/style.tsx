@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {IconInfoCircle} from '@tabler/icons-react';
 import {useSearchParams} from 'react-router';
 import {useI18n} from '#hooks';
@@ -13,6 +13,7 @@ import {
 	osc66MaxCells,
 	parseMaxCells,
 } from './engine.js';
+import {defaultPreviewSlug, fontParameters, fontStyle} from './parameters.js';
 
 const osc66Limit = String(osc66MaxCells);
 
@@ -24,13 +25,20 @@ const variants = [
 
 export function useFontStyle(layouts: Record<Variant, Settings>) {
 	const [parameters, setParameters] = useSearchParams();
-	const style = parameters.get('style');
-	const layout =
-		layouts[style === 'fit' || style === 'code' ? style : 'regular'];
+	const style = fontStyle(parameters.get('style') ?? undefined);
+	const layout = layouts[style];
+	const slug = parameters.get('slug') ?? undefined;
+	const savedLimit = parameters.get('maxCells') ?? osc66Limit;
+	const hasInvalidLimit = Number.isNaN(parseMaxCells(savedLimit));
 	// Keep keystrokes synchronous while the router transitions to the share URL.
-	const [limit, setLimit] = useState(
-		() => parameters.get('maxCells') ?? String(layouts.code.maxCells),
-	);
+	const [limit, setLimit] = useState(hasInvalidLimit ? osc66Limit : savedLimit);
+	useEffect(() => {
+		if (!hasInvalidLimit) return;
+		const next = new URLSearchParams(parameters);
+		next.delete('maxCells');
+		setParameters(next, {replace: true});
+	}, [hasInvalidLimit, parameters, setParameters]);
+
 	const settings = useMemo(
 		() =>
 			layout.style === 'code'
@@ -40,41 +48,30 @@ export function useFontStyle(layouts: Record<Variant, Settings>) {
 	);
 
 	function update(key: 'style' | 'maxCells' | 'slug', value: string) {
-		const next = new URLSearchParams(parameters);
-		if (key === 'maxCells') setLimit(value);
-		else if (key === 'style') {
-			if (value === 'code') next.set('maxCells', limit);
-			else next.delete('maxCells');
+		if (key === 'maxCells') {
+			if (/\D/.test(value)) return;
+			setLimit(value);
 		}
 
-		// An empty maxCells parameter explicitly selects Unlimited.
-		if (
-			key === 'maxCells' ||
-			(value && !(key === 'style' && value === 'regular'))
-		)
-			next.set(key, value);
-		else next.delete(key);
+		const nextLimit = key === 'maxCells' ? value : limit;
+		const next = fontParameters(parameters, osc66Limit, {
+			style: key === 'style' ? fontStyle(value) : style,
+			slug: key === 'slug' ? value : slug,
+			limit: Number.isNaN(parseMaxCells(nextLimit)) ? osc66Limit : nextLimit,
+		});
 		setParameters(next, {replace: true});
 	}
 
 	function preview(variant: 'fit' | 'code') {
-		const next = new URLSearchParams(parameters);
-		next.set('style', variant);
-		next.set('slug', 'go');
-		if (variant === 'code') {
-			setLimit(osc66Limit);
-			next.set('maxCells', osc66Limit);
-		} else {
-			next.delete('maxCells');
-		}
-
+		if (variant === 'code') setLimit(osc66Limit);
+		const next = fontParameters(parameters, osc66Limit, {style: variant});
 		setParameters(next, {replace: true});
 	}
 
 	return {
 		settings,
 		limit,
-		slug: parameters.get('slug') ?? undefined,
+		slug: slug ?? defaultPreviewSlug(style),
 		update,
 		preview,
 	};

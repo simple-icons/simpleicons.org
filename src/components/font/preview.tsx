@@ -260,7 +260,7 @@ export default function Preview({
 	reference,
 }: {
 	readonly icons: Icon[];
-	readonly slug: string | undefined;
+	readonly slug: string;
 	readonly onSelect: (value: string) => void;
 	readonly build: Build;
 	readonly reference: string;
@@ -273,9 +273,7 @@ export default function Preview({
 	const [grid, setGrid] = useState(true);
 	const [size, setSize] = useState(18);
 	const isVariable = build.settings.style !== 'regular';
-	const selectedSlug = slug ?? (isVariable ? 'go' : 'github');
-	const selected =
-		icons.find((icon) => icon.slug === selectedSlug) ?? icons[0]!;
+	const selected = icons.find((icon) => icon.slug === slug) ?? icons[0]!;
 	const {family, failed} = usePreview(build, selected);
 	const {metrics} = build.settings;
 	const {ascent, descent, cell, unitsPerEm, capHeight, xHeight} = metrics;
